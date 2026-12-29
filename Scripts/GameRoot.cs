@@ -992,25 +992,42 @@ public partial class GameRoot : Control
 
     private void CalibrationTap()
     {
-        if (_calibrationDone || _lastCalibrationPulseMs == 0 || _calibrationBeat == 0) return;
+        if (_calibrationDone || _lastCalibrationPulseMs == 0 || _calibrationBeat <= 4) return;
         long now = NowMs();
         int slot = _calibrationBeat - 1;
-        if ((uint)slot >= 16 || _calibrationRecorded[slot]) return;
+        if (slot < 4 || slot >= 16 || _calibrationRecorded[slot]) return;
         long errorMs = now - _lastCalibrationPulseMs;
-        if (errorMs < -250 || errorMs > 600) return;
+        if (errorMs < -300 || errorMs > 300) return;
         _calibrationErrors[slot] = errorMs;
         _calibrationRecorded[slot] = true;
         int completed = 0;
-        for (int i = 0; i < _calibrationRecorded.Length; i++)
+        for (int i = 4; i < 16; i++)
             if (_calibrationRecorded[i]) completed++;
-        if (completed == 16)
+        if (completed == 12)
         {
-            double trimmedMean = CalibrationMath.TrimmedMean(_calibrationErrors, 2);
-            _save.Settings.UserOffsetMs = Math.Clamp(trimmedMean, -250.0, 250.0);
-            _conductor!.UserOffsetMs = _save.Settings.UserOffsetMs;
+            double medianError = CalibrationMath.Median(_calibrationErrors.Skip(4).Take(12).ToArray());
+            _save.Settings.UserOffsetMs = Math.Clamp(medianError, -300.0, 300.0);
+            _conductor!.UserOffsetMs = _save.Settings.UserOffsetMs + (_currentTrack?.Chart.Track.AudioOffsetMs ?? 0);
             _save.Save();
             _calibrationDone = true;
-            ShowStatus("Offset estimado e salvo: " + _save.Settings.UserOffsetMs.ToString("+0.0;-0.0;0.0") + " ms");
+            ShowStatus("Mediana das 12 batidas salva: " + _save.Settings.UserOffsetMs.ToString("+0.0;-0.0;0.0") + " ms");
+        }
+    }
+
+    private void HandleCalibrationSlider(Vector2 p)
+    {
+        if (p.Y >= 620 && p.Y <= 710)
+        {
+            double ratio = Math.Clamp((p.X - 85.0) / 270.0, 0.0, 1.0);
+            _save.Settings.UserOffsetMs = Math.Round(-300.0 + ratio * 600.0, 1);
+            _conductor!.UserOffsetMs = _save.Settings.UserOffsetMs + (_currentTrack?.Chart.Track.AudioOffsetMs ?? 0);
+            _save.Save();
+        }
+        else if (p.Y >= 730 && p.Y <= 820)
+        {
+            double ratio = Math.Clamp((p.X - 85.0) / 270.0, 0.0, 1.0);
+            _save.Settings.VisualOffsetMs = Math.Round(-200.0 + ratio * 400.0, 1);
+            _save.Save();
         }
     }
 
@@ -1034,30 +1051,19 @@ public partial class GameRoot : Control
                 HandleSettingsTap(p);
                 break;
             case Screen.Calibration:
-                if (_calibrationBeat >= 16 && !_calibrationDone && _calibrationRecorded[15]
-                    && p.Y > 250 && p.Y < 650)
+                if (_calibrationBeat >= 16 && !_calibrationDone && p.Y > 250 && p.Y < 560)
                 {
                     EnterCalibration();
                     ShowStatus("Nova sequência de calibração iniciada.");
                 }
-                else if (p.Y > 250 && p.Y < 650) CalibrationTap();
-                else if (p.Y >= 660 && p.Y <= 760 && p.X < 150)
-                {
-                    _save.Settings.UserOffsetMs = Math.Clamp(_save.Settings.UserOffsetMs - 1.0, -250.0, 250.0);
-                    _conductor!.UserOffsetMs = _save.Settings.UserOffsetMs;
-                    _save.Save();
-                }
-                else if (p.Y >= 660 && p.Y <= 760 && p.X > 290)
-                {
-                    _save.Settings.UserOffsetMs = Math.Clamp(_save.Settings.UserOffsetMs + 1.0, -250.0, 250.0);
-                    _conductor!.UserOffsetMs = _save.Settings.UserOffsetMs;
-                    _save.Save();
-                }
+                else if (p.Y > 250 && p.Y < 560) CalibrationTap();
+                else HandleCalibrationSlider(p);
                 else if (p.Y > 850) { _screen = Screen.SongSelect; PreviewSelectedTrack(); }
                 break;
             case Screen.Pause:
-                if (p.Y > 425 && p.Y < 575) StartResumeCountdown();
-                else if (p.Y >= 585 && p.Y < 720) { _conductor?.Stop(); _screen = Screen.SongSelect; PreviewSelectedTrack(); }
+                if (p.Y >= 430 && p.Y < 520) StartResumeCountdown();
+                else if (p.Y >= 520 && p.Y < 610) StartSelectedTrack();
+                else if (p.Y >= 610 && p.Y < 715) { _conductor?.Stop(); _screen = Screen.SongSelect; PreviewSelectedTrack(); }
                 break;
             case Screen.Results:
                 if (p.Y > 760 && p.Y < 850) StartSelectedTrack();
@@ -1145,7 +1151,7 @@ public partial class GameRoot : Control
 
     private void HandleSettingsTap(Vector2 p)
     {
-        if (p.Y > 860) { _save.Save(); _screen = Screen.SongSelect; PreviewSelectedTrack(); return; }
+        if (p.Y > 860) { if (p.X < 220) EnterCalibration(); else { _save.Save(); _screen = Screen.SongSelect; PreviewSelectedTrack(); } return; }
         if (p.Y >= 185 && p.Y < 253)
         {
             _save.Settings.ScrollSpeed = Math.Clamp(_save.Settings.ScrollSpeed + (p.X < 220 ? -0.05f : 0.05f), 1.0f, 2.5f);
@@ -1188,11 +1194,9 @@ public partial class GameRoot : Control
         }
         else if (inputEvent is InputEventScreenDrag drag)
         {
-            if (_screen == Screen.Gameplay)
-            {
-                Vector2 p = ToDesign(drag.Position);
-                _inputRouter.TouchMove(drag.Index, p.X, p.Y);
-            }
+            Vector2 p = ToDesign(drag.Position);
+            if (_screen == Screen.Gameplay) _inputRouter.TouchMove(drag.Index, p.X, p.Y);
+            else if (_screen == Screen.Calibration) HandleCalibrationSlider(p);
         }
         else if (inputEvent is InputEventMouseButton mouse && mouse.ButtonIndex == MouseButton.Left)
         {
@@ -1203,12 +1207,13 @@ public partial class GameRoot : Control
                 else if (_screen == Screen.Gameplay) _inputRouter.TouchDown(0, p.X, p.Y);
                 else HandleUiTap(p);
             }
-            else if (_screen == Screen.Gameplay) _inputRouter.TouchUp(0, p.X, p.Y);
+            else if (_screen is Screen.Gameplay or Screen.Pause or Screen.Countdown) _inputRouter.TouchUp(0, p.X, p.Y);
         }
-        else if (inputEvent is InputEventMouseMotion motion && _screen == Screen.Gameplay)
+        else if (inputEvent is InputEventMouseMotion motion)
         {
             Vector2 p = ToDesign(motion.Position);
-            _inputRouter.TouchMove(0, p.X, p.Y);
+            if (_screen == Screen.Gameplay) _inputRouter.TouchMove(0, p.X, p.Y);
+            else if (_screen == Screen.Calibration) HandleCalibrationSlider(p);
         }
         else if (inputEvent is InputEventKey key && _screen == Screen.Gameplay)
         {
@@ -1516,8 +1521,9 @@ public partial class GameRoot : Control
         DrawRect(new Rect2(0, 0, 440, 960), new Color(0.01f, 0.02f, 0.05f, 0.82f));
         DrawText("PAUSADO", 220, 370, 36, Colors.White, HorizontalAlignment.Center);
         DrawText("O RITMO ESPERA POR VOCÊ", 220, 400, 10, TextMuted, HorizontalAlignment.Center);
-        DrawButton(new Rect2(44, 465, 352, 76), "CONTINUAR", Cyan);
-        DrawButton(new Rect2(44, 575, 352, 64), "VOLTAR AO CATÁLOGO", Panel2, TextMuted);
+        DrawButton(new Rect2(44, 440, 352, 68), "CONTINUAR", Cyan);
+        DrawButton(new Rect2(44, 530, 352, 68), "REINICIAR FAIXA", Panel2, Colors.White);
+        DrawButton(new Rect2(44, 620, 352, 68), "VOLTAR AO CATÁLOGO", Panel2, TextMuted);
     }
 
     private void DrawCountdown()
@@ -1576,17 +1582,24 @@ public partial class GameRoot : Control
         DrawCircle(new Vector2(220, 435), 22, Cyan);
         int recordedCount = 0;
         for (int i = 0; i < _calibrationRecorded.Length; i++) if (_calibrationRecorded[i]) recordedCount++;
-        DrawText(_calibrationDone ? "OK" : recordedCount.ToString("00") + " / 16", 220, 555, 27, Colors.White, HorizontalAlignment.Center);
-        string calibrationPrompt = _calibrationDone ? "OFFSET ESTIMADO E SALVO"
-            : _calibrationBeat >= 16 && _calibrationRecorded[15] ? "BATIDAS INCOMPLETAS — TOQUE PARA REPETIR"
+        DrawText(_calibrationDone ? "12 / 12" : recordedCount.ToString("00") + " / 12", 220, 555, 27, Colors.White, HorizontalAlignment.Center);
+        string calibrationPrompt = _calibrationDone ? "MEDIANA DAS 12 BATIDAS SALVA"
+            : _calibrationBeat < 4 ? "4 BATIDAS INICIAIS: AQUECIMENTO"
+            : _calibrationBeat >= 16 ? "TOQUE PARA REPETIR A CALIBRAÇÃO"
             : "TOQUE NO PULSO VISUAL / SONORO";
         DrawText(calibrationPrompt, 220, 590, 9, TextMuted, HorizontalAlignment.Center);
-        DrawText("OFFSET MANUAL", 220, 674, 9, TextMuted, HorizontalAlignment.Center);
-        DrawButton(new Rect2(76, 688, 76, 48), "− 1", Panel2, Colors.White);
-        DrawText(_save.Settings.UserOffsetMs.ToString("+0.0;-0.0;0.0") + " ms", 220, 719, 22, Cyan, HorizontalAlignment.Center);
-        DrawButton(new Rect2(288, 688, 76, 48), "+ 1", Panel2, Colors.White);
-        DrawText("A calibração é uma estimativa do caminho de entrada. Repita", 220, 779, 9, TextMuted, HorizontalAlignment.Center);
-        DrawText("com o fone que pretende usar durante as partidas.", 220, 796, 9, TextMuted, HorizontalAlignment.Center);
+        DrawText("OFFSET DE ÁUDIO  " + _save.Settings.UserOffsetMs.ToString("+0.0;-0.0;0.0") + " ms", 220, 648, 10, Cyan, HorizontalAlignment.Center);
+        DrawRect(new Rect2(85, 666, 270, 5), new Color(Colors.White, 0.22f));
+        DrawCircle(new Vector2(85 + (float)((_save.Settings.UserOffsetMs + 300.0) / 600.0 * 270.0), 668), 9, Cyan);
+        DrawText("−300 ms", 85, 692, 8, TextMuted);
+        DrawText("+300 ms", 355, 692, 8, TextMuted, HorizontalAlignment.Right);
+        DrawText("OFFSET VISUAL  " + _save.Settings.VisualOffsetMs.ToString("+0.0;-0.0;0.0") + " ms", 220, 750, 10, Violet, HorizontalAlignment.Center);
+        DrawRect(new Rect2(85, 768, 270, 5), new Color(Colors.White, 0.22f));
+        DrawCircle(new Vector2(85 + (float)((_save.Settings.VisualOffsetMs + 200.0) / 400.0 * 270.0), 770), 9, Violet);
+        DrawText("−200 ms", 85, 795, 8, TextMuted);
+        DrawText("+200 ms", 355, 795, 8, TextMuted, HorizontalAlignment.Right);
+        DrawText("4 primeiras batidas ignoradas. Mediana das 12 seguintes.", 220, 824, 8, TextMuted, HorizontalAlignment.Center);
+        DrawText("Use o mesmo fone que vai utilizar durante as partidas.", 220, 840, 8, TextMuted, HorizontalAlignment.Center);
         DrawButton(new Rect2(24, 866, 392, 54), "VOLTAR", Panel2, TextMuted);
     }
 
@@ -1604,7 +1617,8 @@ public partial class GameRoot : Control
         DrawSettingRow(629, "MUSIC VOLUME", Math.Round(_save.Settings.MusicVolume * 100) + "%", "TOQUE ESQ / DIR PARA AJUSTAR");
         DrawSettingRow(703, "SFX VOLUME", Math.Round(_save.Settings.SfxVolume * 100) + "%", "TOQUE ESQ / DIR PARA AJUSTAR");
         DrawSettingRow(777, "NOTE THEME", _save.Settings.NoteTheme == 0 ? "NEON" : "PRISM", "TOQUE PARA ALTERNAR A PALETA");
-        DrawButton(new Rect2(24, 872, 392, 48), "SALVAR E VOLTAR", Cyan);
+        DrawButton(new Rect2(24, 866, 190, 54), "CALIBRAR LATÊNCIA", Panel2, Colors.White);
+        DrawButton(new Rect2(226, 866, 190, 54), "SALVAR E VOLTAR", Cyan);
     }
 
     private void DrawSettingRow(float y, string title, string value, string subtitle)
