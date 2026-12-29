@@ -3,6 +3,10 @@ namespace BeatForge.Gameplay;
 /// <summary>Independent per-finger router. No global gesture state is shared between fingers.</summary>
 public sealed class InputRouter
 {
+    public const float LaneLeft = 24.0f;
+    public const float LaneWidth = 98.0f;
+    public const float LaneRight = LaneLeft + LaneWidth * 4.0f;
+    public static bool IsInsidePlayfieldX(float x) => x >= LaneLeft && x < LaneRight;
     private sealed class FingerState
     {
         public bool Active;
@@ -25,14 +29,12 @@ public sealed class InputRouter
 
     public static int LaneFromX(float x)
     {
-        const float left = 24;
-        const float width = 392;
-        return Math.Clamp((int)((x - left) / (width / 4.0f)), 0, 3);
+        return Math.Clamp((int)((x - LaneLeft) / LaneWidth), 0, 3);
     }
 
     public void TouchDown(int fingerIndex, float x, float y)
     {
-        if ((uint)fingerIndex >= _fingers.Length) return;
+        if ((uint)fingerIndex >= _fingers.Length || !IsInsidePlayfieldX(x)) return;
         FingerState state = _fingers[fingerIndex];
         state.Active = true;
         state.Lane = LaneFromX(x);
