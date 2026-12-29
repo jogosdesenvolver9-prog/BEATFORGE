@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "algorithm": "Per-track phase audit generated from the five bundled MP3 files during CI.",
+  "sample_rate_hz": 22050,
+  "tracks": {}
+}
