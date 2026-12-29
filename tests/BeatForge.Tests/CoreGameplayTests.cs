@@ -20,7 +20,7 @@ public sealed class CoreGameplayTests
     [Fact]
     public void BeatGrid_RespectsFirstBeatOffsetAndNextBeat()
     {
-        Assert.Equal(0.5, BeatGrid.Phase(750, 120, 250), 6);
+        Assert.Equal(0.5, BeatGrid.Phase(500, 120, 250), 6);
         Assert.Equal(1250, BeatGrid.NextBeatTimeMs(750, 120, 250), 6);
         Assert.Equal(1, BeatGrid.BeatIndex(750, 120, 250));
     }
