@@ -21,6 +21,7 @@ public sealed class InputRouter
     public event Action<int, int, float, float>? Pressed;
     public event Action<int, int, int, float, float>? Dragged;
     public event Action<int, int, float, float>? Released;
+    public int ActiveFingerCount => _fingers.Count(finger => finger.Active);
 
     public InputRouter()
     {
@@ -36,6 +37,7 @@ public sealed class InputRouter
     {
         if ((uint)fingerIndex >= _fingers.Length || !IsInsidePlayfieldX(x)) return;
         FingerState state = _fingers[fingerIndex];
+        if (state.Active) Released?.Invoke(fingerIndex, state.Lane, state.X, state.Y);
         state.Active = true;
         state.Lane = LaneFromX(x);
         state.X = state.StartX = x;
@@ -48,10 +50,12 @@ public sealed class InputRouter
         if ((uint)fingerIndex >= _fingers.Length) return;
         FingerState state = _fingers[fingerIndex];
         if (!state.Active) return;
-        int nextLane = LaneFromX(x);
+        int nextLane = IsInsidePlayfieldX(x) ? LaneFromX(x) : state.Lane;
+        float deltaX = x - state.X;
+        float deltaY = y - state.Y;
         if (nextLane != state.Lane || Math.Abs(y - state.StartY) >= 34.0f)
         {
-            Dragged?.Invoke(fingerIndex, state.Lane, nextLane, x - state.X, y - state.Y);
+            Dragged?.Invoke(fingerIndex, state.Lane, nextLane, deltaX, deltaY);
             state.Lane = nextLane;
         }
         state.X = x;
