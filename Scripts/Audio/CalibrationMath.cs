@@ -15,6 +15,23 @@ public static class CalibrationMath
         return Math.Max(0.0, rawSongTimeMs - measuredTapErrorMs);
     }
 
+    /// <summary>Median with the average of the two center values for an even sample count.</summary>
+    public static double Median(IReadOnlyList<double> samples)
+    {
+        ArgumentNullException.ThrowIfNull(samples);
+        if (samples.Count == 0) throw new ArgumentException("A calibração não contém amostras.", nameof(samples));
+        double[] ordered = new double[samples.Count];
+        for (int i = 0; i < samples.Count; i++)
+        {
+            if (!double.IsFinite(samples[i]))
+                throw new ArgumentException("A calibração contém um valor não finito.", nameof(samples));
+            ordered[i] = samples[i];
+        }
+        Array.Sort(ordered);
+        int middle = ordered.Length / 2;
+        return (ordered.Length & 1) == 1 ? ordered[middle] : (ordered[middle - 1] + ordered[middle]) * 0.5;
+    }
+
     public static double TrimmedMean(IReadOnlyList<double> samples, int trimEachSide = 2)
     {
         if (samples == null) throw new ArgumentNullException(nameof(samples));
