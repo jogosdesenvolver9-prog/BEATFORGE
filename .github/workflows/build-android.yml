@@ -212,7 +212,7 @@ jobs:
           import subprocess
           import zipfile
           root = pathlib.Path(".")
-          tracked = subprocess.check_output(["git", "ls-files", "-z"]).decode().split("\\0")
+          tracked = subprocess.check_output(["git", "ls-files", "-z"]).decode().split("\0")
           output = pathlib.Path("build/BEATFORGE-source.zip")
           with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=1) as archive:
               for name in tracked:
