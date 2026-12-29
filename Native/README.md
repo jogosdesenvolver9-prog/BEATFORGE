@@ -8,11 +8,13 @@ O importador offline em `Scripts/Import/MusicAnalysisEngine.cs` decodifica MP3/O
 
 ## Compilar Android ARM64
 
-O workflow instala o Android SDK/NDK no runner, baixa `godot-cpp` 4.4 estável e executa:
+O workflow instala SDK/NDK Android no runner, baixa `godot-cpp` 4.4 estável, compila as duas bibliotecas Linux para permitir o import/export no host e compila a biblioteca Android ARM64:
 
 ```bash
 git clone --depth 1 --branch godot-4.4-stable https://github.com/godotengine/godot-cpp.git Native/godot-cpp
 cd Native
+scons -j2 platform=linux target=template_debug arch=x86_64
+scons -j2 platform=linux target=template_release arch=x86_64
 scons -j2 platform=android target=template_release arch=arm64
 ```
 
