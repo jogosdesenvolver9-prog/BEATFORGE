@@ -419,7 +419,7 @@ public static class MusicAnalysisEngine
         }
         double average = scores.Skip(minLag).Take(maxLag - minLag + 1).Average();
         double confidence = Math.Clamp((best - average) / Math.Max(0.03, 1.0 - average), 0.0, 1.0);
-        double bpm = 60.0 * frameRate / bestLag;
+        double bpm = Math.Clamp(60.0 * frameRate / bestLag, 40.0, 240.0);
         return (Math.Round(bpm, 2), confidence, phaseBest);
     }
 
