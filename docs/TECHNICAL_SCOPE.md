@@ -43,3 +43,8 @@ Os charts empacotados foram gerados offline com análise de batida e ataques. O 
 - Executar o workflow GitHub Actions, compilar a extensão Android ARM64 e exportar/inspecionar APK.
 - Testar latência, Bluetooth, interrupções de áudio, rotação/ciclo de vida, multitouch, FPS sustentado e consumo de memória em aparelhos físicos.
 - Criar um editor visual/auditivo de charts e revisar manualmente as notas antes de chamar mapas de competitivos.
+
+
+## Startup/assembly identity — v10.0.0
+
+The Godot .NET assembly identity is pinned to `BeatForge` in ProjectSettings. The root solution and project are `BeatForge.sln` and `BeatForge.csproj`, producing `BeatForge.dll`. The main scene is a GDScript startup guard that instantiates the C# gameplay root after the managed assembly is loaded. This leaves a diagnostic scene if managed startup fails. CI verifies the Debug PE/CLI assembly, runtime-ready marker, and the published Android ARM64 assembly inside the APK.

@@ -9,7 +9,7 @@
     "audio_offset_ms": 0,
     "preview_start_ms": 4052,
     "duration_ms": 32444,
-    "cover_art": "res://Assets/Covers/cover_001.svg",
+    "cover_art": "res://Assets/Covers/cover_005.svg",
     "audio_path": "res://Assets/Audio/imported_003.mp3"
   },
   "analysis": {
@@ -29,7 +29,7 @@
           "type": "tap",
           "end_ms": 58,
           "direction": "up",
-          "accent": 1.0
+          "accent": 1
         },
         {
           "time_ms": 2148,
@@ -85,7 +85,7 @@
           "type": "tap",
           "end_ms": 7070,
           "direction": "up",
-          "accent": 1.0
+          "accent": 1
         },
         {
           "time_ms": 7396,
@@ -133,7 +133,7 @@
           "type": "tap",
           "end_ms": 12016,
           "direction": "up",
-          "accent": 1.0
+          "accent": 1
         },
         {
           "time_ms": 12794,
@@ -237,7 +237,7 @@
           "type": "tap",
           "end_ms": 23870,
           "direction": "up",
-          "accent": 1.0
+          "accent": 1
         },
         {
           "time_ms": 24869,
@@ -282,7 +282,7 @@
           "type": "tap",
           "end_ms": 58,
           "direction": "up",
-          "accent": 1.0
+          "accent": 1
         },
         {
           "time_ms": 708,
@@ -386,7 +386,7 @@
           "type": "tap",
           "end_ms": 6861,
           "direction": "up",
-          "accent": 1.0
+          "accent": 1
         },
         {
           "time_ms": 7210,
@@ -418,7 +418,7 @@
           "type": "tap",
           "end_ms": 8069,
           "direction": "up",
-          "accent": 1.0
+          "accent": 1
         },
         {
           "time_ms": 8591,
@@ -474,7 +474,7 @@
           "type": "tap",
           "end_ms": 12016,
           "direction": "up",
-          "accent": 1.0
+          "accent": 1
         },
         {
           "time_ms": 12794,
@@ -626,7 +626,7 @@
           "type": "tap",
           "end_ms": 23870,
           "direction": "up",
-          "accent": 1.0
+          "accent": 1
         },
         {
           "time_ms": 24381,
@@ -711,7 +711,7 @@
           "type": "tap",
           "end_ms": 58,
           "direction": "up",
-          "accent": 1.0
+          "accent": 1
         },
         {
           "time_ms": 708,
@@ -847,7 +847,7 @@
           "type": "tap",
           "end_ms": 6861,
           "direction": "up",
-          "accent": 1.0
+          "accent": 1
         },
         {
           "time_ms": 7070,
@@ -855,7 +855,7 @@
           "type": "tap",
           "end_ms": 7070,
           "direction": "up",
-          "accent": 1.0
+          "accent": 1
         },
         {
           "time_ms": 7396,
@@ -887,7 +887,7 @@
           "type": "tap",
           "end_ms": 8069,
           "direction": "up",
-          "accent": 1.0
+          "accent": 1
         },
         {
           "time_ms": 8348,
@@ -951,7 +951,7 @@
           "type": "tap",
           "end_ms": 12016,
           "direction": "up",
-          "accent": 1.0
+          "accent": 1
         },
         {
           "time_ms": 12794,
@@ -1167,7 +1167,7 @@
           "type": "tap",
           "end_ms": 23870,
           "direction": "up",
-          "accent": 1.0
+          "accent": 1
         },
         {
           "time_ms": 24381,
@@ -1308,7 +1308,7 @@
           "type": "tap",
           "end_ms": 58,
           "direction": "up",
-          "accent": 1.0
+          "accent": 1
         },
         {
           "time_ms": 58,
@@ -1324,7 +1324,7 @@
           "type": "tap",
           "end_ms": 163,
           "direction": "up",
-          "accent": 1.0
+          "accent": 1
         },
         {
           "time_ms": 708,
@@ -1540,7 +1540,7 @@
           "type": "tap",
           "end_ms": 6861,
           "direction": "up",
-          "accent": 1.0
+          "accent": 1
         },
         {
           "time_ms": 7070,
@@ -1548,7 +1548,7 @@
           "type": "tap",
           "end_ms": 7070,
           "direction": "up",
-          "accent": 1.0
+          "accent": 1
         },
         {
           "time_ms": 7210,
@@ -1604,7 +1604,7 @@
           "type": "tap",
           "end_ms": 8069,
           "direction": "up",
-          "accent": 1.0
+          "accent": 1
         },
         {
           "time_ms": 8185,
@@ -1700,7 +1700,7 @@
           "type": "tap",
           "end_ms": 12016,
           "direction": "up",
-          "accent": 1.0
+          "accent": 1
         },
         {
           "time_ms": 12794,
@@ -1972,7 +1972,7 @@
           "type": "tap",
           "end_ms": 23870,
           "direction": "up",
-          "accent": 1.0
+          "accent": 1
         },
         {
           "time_ms": 24381,

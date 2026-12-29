@@ -13,7 +13,9 @@ on:
       - '**.bfchart'
       - 'project.godot'
       - 'BeatForge.csproj'
-      - 'BEATFORGE.sln'
+      - 'BeatForge.sln'
+      - 'Scripts/StartupGuard.gd'
+      - 'BeatForge.sln'
       - 'Native/**'
       - 'Assets/**'
       - 'ASSET_MANIFEST.json'
@@ -126,6 +128,11 @@ jobs:
           echo "Verified Mono Android templates:"
           ls -lh "$TEMPLATE_DIR"/android_{debug,release}.apk "$TEMPLATE_DIR"/android_source.zip
 
+      - name: Verify startup and C# identity
+        run: |
+          set -euo pipefail
+          python3 tools/verify_startup_contract.py | tee build/startup-contract.log
+
       - name: Verify source assets, manifest, catalog and charts
         run: |
           set -euo pipefail
@@ -175,26 +182,31 @@ jobs:
       - name: Validate root .NET solution
         run: |
           set -euo pipefail
-          test -s BEATFORGE.sln
-          dotnet sln BEATFORGE.sln list 2>&1 | tee build/dotnet-solution-projects.log
+          test -s BeatForge.sln
+          dotnet sln BeatForge.sln list 2>&1 | tee build/dotnet-solution-projects.log
           grep -F "BeatForge.csproj" build/dotnet-solution-projects.log
 
       - name: Validate C# project
         run: |
           set -euo pipefail
-          dotnet build BEATFORGE.sln --configuration Release 2>&1 | tee build/dotnet-build.log
+          dotnet build BeatForge.sln --configuration Release 2>&1 | tee build/dotnet-build.log
 
       - name: Build Debug C# assembly for headless runtime
         run: |
           set -euo pipefail
-          dotnet build BEATFORGE.sln --configuration Debug 2>&1 | tee build/dotnet-debug-build.log
+          dotnet build BeatForge.sln --configuration Debug 2>&1 | tee build/dotnet-debug-build.log
+          python3 tools/verify_managed_assembly.py .godot/mono/temp/bin/Debug/BeatForge.dll | tee build/managed-assembly-verification.log
 
       - name: Headless runtime smoke test
         run: |
           set -euo pipefail
-          "$GODOT_BIN" --headless --path . --quit-after 5 2>&1 | tee build/godot-smoke-test.log
+          "$GODOT_BIN" --headless --verbose --path . --quit-after 5 2>&1 | tee build/godot-smoke-test.log
           if grep -E "ERROR:|SCRIPT ERROR:|Cannot instantiate C# script|Parse Error" build/godot-smoke-test.log; then
             echo "[FAIL] Godot runtime logged an error"
+            exit 1
+          fi
+          if ! grep -q "BEATFORGE_BOOTSTRAP_READY: GameRoot instantiated" build/godot-smoke-test.log; then
+            echo "[FAIL] StartupGuard did not instantiate BeatForge.GameRoot"
             exit 1
           fi
           if ! grep -q "BEATFORGE_RUNTIME_READY: GameRoot._Ready completed" build/godot-smoke-test.log; then
@@ -217,7 +229,11 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p build
-          "$GODOT_BIN" --headless --verbose --path . --export-debug "Android ARM64" build/BEATFORGE-Android-arm64-debug.apk 2>&1 | tee build/android-export.log
+          "$GODOT_BIN" --headless --verbose --path . --export-debug "Android ARM64" build/BEATFORGE-10.0-Android-arm64-debug.apk 2>&1 | tee build/android-export.log
+          if grep -E "ERROR: Export \.NET Project|Failed to build project|no solution file was found|is a C# file but no solution file exists" build/android-export.log; then
+            echo "[FAIL] Godot reported a managed C# export error"
+            exit 1
+          fi
           if grep -E "ERROR: Export \.NET Project|no solution file was found|is a C# file but no solution exists|System\\.InvalidOperationException" build/android-export.log; then
             echo "[FAIL] Godot reported a C#/.NET packaging error during APK export"
             exit 1
@@ -226,18 +242,22 @@ jobs:
       - name: Export standalone Godot content PCK
         run: |
           set -euo pipefail
-          "$GODOT_BIN" --headless --verbose --path . --export-pack "Android ARM64" build/BEATFORGE-content.pck 2>&1 | tee build/pck-export.log
+          "$GODOT_BIN" --headless --verbose --path . --export-pack "Android ARM64" build/BEATFORGE-10.0-content.pck 2>&1 | tee build/pck-export.log
+          if grep -E "ERROR: Export \.NET Project|Failed to build project|no solution file was found|is a C# file but no solution file exists" build/pck-export.log; then
+            echo "[FAIL] Godot reported a managed C# PCK export error"
+            exit 1
+          fi
           if grep -E "ERROR: Export \.NET Project|no solution file was found|is a C# file but no solution exists" build/pck-export.log; then
             echo "[FAIL] Godot reported a C#/.NET packaging error during PCK export"
             exit 1
           fi
-          python3 tools/verify_pck.py build/BEATFORGE-content.pck | tee build/pck-verification.log
-          sha256sum build/BEATFORGE-content.pck | tee build/pck-sha256.txt
+          python3 tools/verify_pck.py build/BEATFORGE-10.0-content.pck | tee build/pck-verification.log
+          sha256sum build/BEATFORGE-10.0-content.pck | tee build/pck-sha256.txt
 
       - name: Inspect APK contents and embedded project resources
         run: |
           set -euo pipefail
-          APK=build/BEATFORGE-Android-arm64-debug.apk
+          APK=build/BEATFORGE-10.0-Android-arm64-debug.apk
           test -s "$APK"
           unzip -l "$APK" | tee build/apk-contents.txt
           python3 tools/verify_apk.py "$APK" | tee build/apk-resource-verification.log
@@ -248,7 +268,7 @@ jobs:
           import zipfile
           root = pathlib.Path(".")
           tracked = subprocess.check_output(["git", "ls-files", "-z"]).decode().split("\0")
-          output = pathlib.Path("build/BEATFORGE-source.zip")
+          output = pathlib.Path("build/BEATFORGE-10.0-source.zip")
           with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=1) as archive:
               for name in tracked:
                   if name and (root / name).is_file():
@@ -260,19 +280,21 @@ jobs:
           print(f"[PASS] source archive: {output} ({output.stat().st_size:,} bytes)")
           PY
           sha256sum "$APK" | tee build/apk-sha256.txt
-          sha256sum build/BEATFORGE-content.pck | tee build/pck-sha256.txt
-          sha256sum build/BEATFORGE-source.zip | tee build/source-sha256.txt
+          sha256sum build/BEATFORGE-10.0-content.pck | tee build/pck-sha256.txt
+          sha256sum build/BEATFORGE-10.0-source.zip | tee build/source-sha256.txt
 
       - name: Upload complete Android delivery
 
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: BEATFORGE-Complete-Android-ARM64-Delivery
+          name: BEATFORGE-10.0-Complete-Android-ARM64-Delivery
           path: |
-            build/BEATFORGE-Android-arm64-debug.apk
-            build/BEATFORGE-content.pck
-            build/BEATFORGE-source.zip
+            build/BEATFORGE-10.0-Android-arm64-debug.apk
+            build/BEATFORGE-10.0-content.pck
+            build/BEATFORGE-10.0-source.zip
+            build/startup-contract.log
+            build/managed-assembly-verification.log
             build/apk-contents.txt
             build/apk-sha256.txt
             build/pck-sha256.txt

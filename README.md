@@ -1,6 +1,12 @@
-# BEATFORGE — jogo musical nativo para Android
+# BEATFORGE 10.0 — jogo musical nativo para Android
 
-Projeto de jogo de ritmo em **Godot 4.4.1 .NET + C# (.NET 8) + GDExtension C++17**. A solução `BEATFORGE.sln` fica na raiz, junto ao `project.godot` e `BeatForge.csproj`, e é necessária para o exportador Android incluir a assembly C#. Não é jogo web: não usa HTML, JavaScript, Canvas ou WebView. A partida e a biblioteca funcionam localmente depois da instalação, sem login, API ou conexão obrigatória.
+Projeto de jogo de ritmo em **Godot 4.4.1 .NET + C# (.NET 8) + GDExtension C++17**. A solução `BeatForge.sln` fica na raiz, junto ao `project.godot` e `BeatForge.csproj`, e é necessária para o exportador Android incluir a assembly C#. Não é jogo web: não usa HTML, JavaScript, Canvas ou WebView. A partida e a biblioteca funcionam localmente depois da instalação, sem login, API ou conexão obrigatória.
+
+## Versão 10.0.0
+
+A identidade .NET está alinhada explicitamente em `project.godot` (`dotnet/project/assembly_name=BeatForge`), `BeatForge.csproj`, `BeatForge.sln` e `BeatForge.dll`. A cena principal inicia por `Scripts/StartupGuard.gd`: se a assembly não carregar, aparece uma tela de diagnóstico e tentativa de recuperação em vez de deixar o jogo em branco. O CI exige a assembly Debug antes do smoke test e exige `BeatForge.dll` mais os metadados .NET dentro do APK.
+
+As três músicas enviadas receberam capas vetoriais originais individuais. Nenhum MP3 foi reencodificado e nenhum chart foi descartado.
 
 ## O que está nesta revisão
 
@@ -63,7 +69,7 @@ dotnet build BeatForge.csproj --configuration Release
 
 ## O que ainda não pode ser chamado de pronto para produção
 
-Esta entrega é um **upgrade substancial do código-fonte**, mas não é um APK final validado. Neste ambiente não há Godot .NET, .NET SDK, SCons ou Android SDK/NDK, portanto não foi possível compilar o projeto C#, importar a cena pela engine, compilar a GDExtension Android, executar o workflow GitHub nem exportar/instalar APK. Os testes xUnit do analisador MP3 estão adicionados ao CI, mas ainda não foram executados aqui.
+Esta entrega é um **upgrade substancial do código-fonte**, mas o APK só é aceito depois de passar pelo teste de inicialização C# e pela verificação do assembly gerenciado dentro do pacote. Ainda é necessário instalar e testar em aparelho Android real para atestar comportamento específico do dispositivo. Neste ambiente não há Godot .NET, .NET SDK, SCons ou Android SDK/NDK, portanto não foi possível compilar o projeto C#, importar a cena pela engine, compilar a GDExtension Android, executar o workflow GitHub nem exportar/instalar APK. Os testes xUnit do analisador MP3 estão adicionados ao CI, mas ainda não foram executados aqui.
 
 Também não houve teste em aparelho Android. Ainda é necessário validar o seletor SAF em aparelhos reais, a reprodução de cada formato no dispositivo, Bluetooth/latência, interrupções do Android, multitouch, safe area, FPS e temperatura. O projeto tem oito estados/telas principais (título, seleção, gameplay, pausa, contagem, resultados, calibração e configurações); tutorial dedicado, perfil/estatísticas/conquistas e editor visual de charts ainda não estão implementados como sistemas completos.
 

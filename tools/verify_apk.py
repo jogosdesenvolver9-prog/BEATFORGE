@@ -64,7 +64,7 @@ def verify_imported_audio(archive: zipfile.ZipFile, names: set[str], resource_pa
 
 
 def main() -> None:
-    apk = Path(sys.argv[1] if len(sys.argv) > 1 else "build/BEATFORGE-Android-arm64-debug.apk")
+    apk = Path(sys.argv[1] if len(sys.argv) > 1 else "build/BEATFORGE-10.0-Android-arm64-debug.apk")
     if not apk.is_file() or apk.stat().st_size == 0:
         fail(f"APK ausente/vazio: {apk}")
 
@@ -86,6 +86,17 @@ def main() -> None:
 
             # Godot's native Android export stores project files directly under assets/.
             # It does not have to contain a standalone .pck file.
+            managed_assembly = "assets/.godot/mono/publish/arm64/BeatForge.dll"
+            require_entry(names, managed_assembly, "assembly C# BeatForge.dll")
+            managed_bytes = archive.read(managed_assembly)
+            if len(managed_bytes) < 4096 or managed_bytes[:2] != b"MZ" or b"BSJB" not in managed_bytes:
+                fail("BeatForge.dll ausente, truncado ou sem assinatura PE/CLI válida")
+            for runtime_file in (
+                "assets/.godot/mono/publish/arm64/BeatForge.deps.json",
+                "assets/.godot/mono/publish/arm64/BeatForge.runtimeconfig.json",
+            ):
+                require_entry(names, runtime_file, "metadado de runtime .NET")
+
             for path, label in (
                 ("assets/project.binary", "configuração binária do projeto"),
                 ("assets/ASSET_MANIFEST.json", "manifesto"),

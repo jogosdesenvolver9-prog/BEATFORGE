@@ -36,7 +36,7 @@
       "preview_start_ms": 5639,
       "audio_path": "res://Assets/Audio/imported_001.mp3",
       "chart_path": "res://Assets/Charts/imported_001.bfchart",
-      "cover_art": "res://Assets/Covers/cover_001.svg",
+      "cover_art": "res://Assets/Covers/cover_003.svg",
       "genre": "Não identificado",
       "favorite": false
     },
@@ -49,7 +49,7 @@
       "preview_start_ms": 3291,
       "audio_path": "res://Assets/Audio/imported_002.mp3",
       "chart_path": "res://Assets/Charts/imported_002.bfchart",
-      "cover_art": "res://Assets/Covers/cover_001.svg",
+      "cover_art": "res://Assets/Covers/cover_004.svg",
       "genre": "Não identificado",
       "favorite": false
     },
@@ -62,7 +62,7 @@
       "preview_start_ms": 4052,
       "audio_path": "res://Assets/Audio/imported_003.mp3",
       "chart_path": "res://Assets/Charts/imported_003.bfchart",
-      "cover_art": "res://Assets/Covers/cover_001.svg",
+      "cover_art": "res://Assets/Covers/cover_005.svg",
       "genre": "Não identificado",
       "favorite": false
     }

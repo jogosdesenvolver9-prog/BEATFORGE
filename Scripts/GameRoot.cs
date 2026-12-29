@@ -14,7 +14,7 @@ namespace BeatForge;
 
 public partial class GameRoot : Control
 {
-    private enum Screen { Title, SongSelect, Gameplay, Pause, Countdown, Results, Calibration, Settings }
+    private enum Screen { Title, SongSelect, Gameplay, Pause, Countdown, Results, Calibration, Settings, BootError }
     private static readonly Color Ink = new(0.025f, 0.035f, 0.070f);
     private static readonly Color Panel = new(0.065f, 0.090f, 0.150f);
     private static readonly Color Panel2 = new(0.095f, 0.125f, 0.200f);
@@ -97,6 +97,7 @@ public partial class GameRoot : Control
     private bool _showFavoritesOnly;
     private double _lastJudgmentErrorMs;
     private string _statusMessage = "";
+    private string _runtimeErrorMessage = "";
     private long _statusUntilMs;
 
     private sealed record ImportCompletion(byte[]? AudioBytes, string? Extension, TrackMeta? Meta,
@@ -111,6 +112,12 @@ public partial class GameRoot : Control
     }
 
     public override void _Ready()
+    {
+        try { InitializeRuntime(); }
+        catch (Exception ex) { EnterRuntimeError("Falha durante a inicialização", ex); }
+    }
+
+    private void InitializeRuntime()
     {
         MouseFilter = MouseFilterEnum.Stop;
         _save.Load();
@@ -152,9 +159,16 @@ public partial class GameRoot : Control
         UpdateDesignTransform(); // valid transform for any input arriving before the first _Draw()
         QueueRedraw();
         GD.Print("BEATFORGE_RUNTIME_READY: GameRoot._Ready completed");
+    
     }
 
     public override void _Process(double delta)
+    {
+        try { ProcessRuntimeFrame(delta); }
+        catch (Exception ex) { EnterRuntimeError("Falha durante a atualização do jogo", ex); }
+    }
+
+    private void ProcessRuntimeFrame(double delta)
     {
         ProcessImportQueue();
         _visualTime = _screen == Screen.Gameplay && _conductor != null
@@ -198,8 +212,45 @@ public partial class GameRoot : Control
         UpdatePreviewLifecycle();
         if (_feedbackUntilMs > 0 && NowMs() > _feedbackUntilMs) _feedback = "";
         QueueRedraw();
+    
     }
 
+
+    private void EnterRuntimeError(string phase, Exception ex)
+    {
+        _runtimeErrorMessage = phase + ": " + ex.GetType().Name + " — " + ex.Message;
+        _screen = Screen.BootError;
+        SetProcess(false);
+        try
+        {
+            _conductor?.Stop();
+            _musicPlayer.Stop();
+            _sfxPlayer.Stop();
+            foreach (AudioStreamPlayer preview in _previewPlayers) preview.Stop();
+        }
+        catch { }
+        GD.PushError("BEATFORGE_RUNTIME_FAILURE: " + _runtimeErrorMessage + "\n" + ex);
+        QueueRedraw();
+    }
+
+    private void DrawBootError()
+    {
+        DrawRect(new Rect2(0, 0, 440, 960), new Color("#070b18"));
+        DrawBrand(54);
+        DrawText("FALHA DE INICIALIZAÇÃO", 220, 255, 21, Pink, HorizontalAlignment.Center);
+        DrawText("O jogo foi protegido para não fechar em silêncio.", 220, 292, 10, TextMuted, HorizontalAlignment.Center);
+        DrawRect(new Rect2(24, 330, 392, 214), Panel);
+        string detail = _runtimeErrorMessage.Length > 150 ? _runtimeErrorMessage.Substring(0, 147) + "..." : _runtimeErrorMessage;
+        string[] chunks = detail.Split('\n');
+        float y = 375;
+        foreach (string chunk in chunks)
+        {
+            DrawText(chunk.Length > 64 ? chunk.Substring(0, 61) + "..." : chunk, 38, y, 9, Colors.White);
+            y += 22;
+        }
+        DrawText("Envie este erro junto com o log da compilação.", 220, 600, 9, TextMuted, HorizontalAlignment.Center);
+        DrawText("BEATFORGE 10.0 · GODOT 4.4.1 .NET", 220, 900, 9, Cyan, HorizontalAlignment.Center);
+    }
     private void SetupAmbientBackground()
     {
         Shader? shader = GD.Load<Shader>("res://Shaders/aurora_background.gdshader");
@@ -1289,6 +1340,13 @@ public partial class GameRoot : Control
 
     public override void _Input(InputEvent inputEvent)
     {
+        if (_screen == Screen.BootError) return;
+        try { HandleInputEvent(inputEvent); }
+        catch (Exception ex) { EnterRuntimeError("Falha ao processar o controle", ex); }
+    }
+
+    private void HandleInputEvent(InputEvent inputEvent)
+    {
         if (inputEvent is InputEventScreenTouch touch)
         {
             Vector2 p = ToDesign(touch.Position);
@@ -1351,6 +1409,7 @@ public partial class GameRoot : Control
             _screen = Screen.SongSelect;
             PreviewSelectedTrack();
         }
+    
     }
 
     private void UpdateDesignTransform()
@@ -1406,6 +1465,7 @@ public partial class GameRoot : Control
             case Screen.Results: DrawResults(); break;
             case Screen.Calibration: DrawCalibration(); break;
             case Screen.Settings: DrawSettings(); break;
+            case Screen.BootError: DrawBootError(); break;
         }
         if (_judgmentFx != null)
         {

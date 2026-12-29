@@ -124,3 +124,14 @@ Não foi adicionado um segundo player Oboe/AAudio em paralelo. Isso teria risco 
 A pasta atual contém o workflow de GitHub Actions que prepara Godot 4.4.1 .NET, .NET 8, Android SDK/NDK e tenta exportar APK ARM64. A execução do workflow não foi feita nesta sessão: não havia repositório BEATFORGE acessível/remote configurado e não havia Godot/.NET/NDK local. Assim, não existe log de build nem APK para compartilhar.
 
 Antes de declarar esta versão pronta para produção, é obrigatório executar o workflow, resolver erros reais de compilação, instalar o APK em Android físico e testar importação/reprodução/sincronismo com diferentes saídas de áudio. O editor visual de charts e a revisão manual das notas também permanecem como trabalho necessário.
+
+
+## Revisão 10.0.0 — identidade C# e recuperação de inicialização
+
+- Projeto declara explicitamente `dotnet/project/assembly_name="BeatForge"`, consistente com `BeatForge.csproj`, `BeatForge.sln` e `BeatForge.dll`.
+- `Scenes/Main.tscn` usa `Scripts/StartupGuard.gd` para carregar dinamicamente `Scripts/GameRoot.cs`. Caso a assembly não esteja disponível, aparece um diagnóstico e botão de nova tentativa em vez de uma tela preta silenciosa.
+- `GameRoot` protege inicialização, atualização e dispatch de input e converte exceções em estado de erro visível/logável.
+- CI valida solução, assembly PE/CLI Debug, instanciação de `GameRoot`, marcador de inicialização, DLL publicado dentro do APK, cinco MP3s, charts e PCK.
+- Versão Android: `10.0.0`, versionCode `1000`.
+
+**Limite:** o sucesso do CI não substitui instalação e teste no aparelho Android real. Bluetooth, latência, permissões, safe area, temperatura e áudio físico precisam ser confirmados no dispositivo.
