@@ -92,6 +92,7 @@ def main() -> None:
                 ("assets/Assets/Catalog.json", "catálogo"),
                 ("assets/Scenes/Main.tscn.remap", "cena principal"),
                 ("assets/Native/beatforge_dsp.gdextension", "descritor GDExtension"),
+                ("assets/Assets/AudioAlignment.json", "alinhamento por faixa"),
             ):
                 require_entry(names, path, label)
 
