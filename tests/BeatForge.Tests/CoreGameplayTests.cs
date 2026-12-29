@@ -8,26 +8,26 @@ namespace BeatForge.Tests;
 public sealed class CoreGameplayTests
 {
     [Theory]
-    [InlineData(0, JudgmentTier.Forged)]
-    [InlineData(22, JudgmentTier.Forged)]
-    [InlineData(22.01, JudgmentTier.Perfect)]
-    [InlineData(45, JudgmentTier.Perfect)]
-    [InlineData(45.01, JudgmentTier.Great)]
-    [InlineData(85, JudgmentTier.Great)]
-    [InlineData(85.01, JudgmentTier.Good)]
-    [InlineData(130, JudgmentTier.Good)]
-    [InlineData(130.01, JudgmentTier.Miss)]
-    public void JudgmentWindows_AreStable(double errorMs, JudgmentTier expected)
+    [InlineData(0, JudgmentTier.Perfect)]
+    [InlineData(35, JudgmentTier.Perfect)]
+    [InlineData(35.01, JudgmentTier.Great)]
+    [InlineData(75, JudgmentTier.Great)]
+    [InlineData(75.01, JudgmentTier.Good)]
+    [InlineData(120, JudgmentTier.Good)]
+    [InlineData(120.01, JudgmentTier.Miss)]
+    public void JudgmentWindows_MatchMobileTimingTargets(double errorMs, JudgmentTier expected)
     {
-        Assert.Equal(expected, new JudgmentSystem().Evaluate(errorMs).Tier);
+        JudgmentSystem system = new();
+        Assert.Equal(expected, system.Evaluate(errorMs).Tier);
+        Assert.Equal(expected, system.Evaluate(-errorMs).Tier);
     }
 
     [Fact]
-    public void NegativeAndPositiveTimingErrorsUseSameWindow()
+    public void NonFiniteTimingCannotReceiveAHit()
     {
         JudgmentSystem system = new();
-        Assert.Equal(system.Evaluate(80).Tier, system.Evaluate(-80).Tier);
-        Assert.Equal(system.Evaluate(21).Tier, system.Evaluate(-21).Tier);
+        Assert.Equal(JudgmentTier.Miss, system.Evaluate(double.NaN).Tier);
+        Assert.Equal(JudgmentTier.Miss, system.Evaluate(double.PositiveInfinity).Tier);
     }
 
     [Fact]
@@ -36,18 +36,19 @@ public sealed class CoreGameplayTests
         SessionStats stats = new(totalNotes: 3, scoreMultiplier: 1.0f);
         stats.Apply(new JudgmentSystem().Evaluate(0));
         stats.Apply(new JudgmentSystem().Evaluate(0));
-        stats.Apply(new JudgmentSystem().Evaluate(131));
+        stats.Apply(new JudgmentSystem().Evaluate(121));
         Assert.Equal(2, stats.MaxCombo);
         Assert.Equal(0, stats.Combo);
         Assert.Equal(66.66666f, stats.Accuracy, 3);
         Assert.Equal(1, stats.Miss);
+        Assert.Equal("D", stats.Rank);
     }
 
     [Fact]
-    public void CalibrationMath_TrimsExtremeOutliers()
+    public void CalibrationMath_UsesMedianAndRejectsOutliers()
     {
         double[] samples = { -240, -10, -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 10, 240 };
-        Assert.Equal(-2.5, CalibrationMath.TrimmedMean(samples, 2), 8);
+        Assert.Equal(-2.5, CalibrationMath.Median(samples), 8);
     }
 
     [Theory]
@@ -88,6 +89,19 @@ public sealed class CoreGameplayTests
     [Fact]
     public void CalibrationMath_RejectsNonFiniteSamples()
     {
-        Assert.Throws<ArgumentException>(() => CalibrationMath.TrimmedMean(new[] { 1.0, double.NaN, 2.0 }));
+        Assert.Throws<ArgumentException>(() => CalibrationMath.Median(new[] { 1.0, double.NaN, 2.0 }));
+    }
+
+    [Fact]
+    public void InputRouter_RejectsTouchesOutsidePlayfield()
+    {
+        InputRouter router = new();
+        int presses = 0;
+        router.Pressed += (_, _, _, _) => presses++;
+        router.TouchDown(0, 23.9f, 400);
+        router.TouchDown(1, 416.0f, 400);
+        router.TouchDown(2, 24.0f, 400);
+        router.TouchDown(3, 415.9f, 400);
+        Assert.Equal(2, presses);
     }
 }
