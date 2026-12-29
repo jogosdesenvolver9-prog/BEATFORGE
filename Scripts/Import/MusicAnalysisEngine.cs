@@ -1,6 +1,7 @@
 using System.Buffers.Binary;
 using System.Globalization;
 using System.Security.Cryptography;
+using BeatForge.Charts;
 using BeatForge.Models;
 using NLayer;
 using NVorbis;
@@ -318,6 +319,25 @@ public static class MusicAnalysisEngine
             double windowCenterMs = (frame * (double)HopSize + FftSize / 2.0) * 1000.0 / AnalysisSampleRate;
             events.Add(new Event(frame, (int)Math.Round(windowCenterMs), strength, b));
             lastFrame = frame;
+        }
+
+        // Spectral-flux peak picking can under-detect heavily compressed, ambient,
+        // or transient-light tracks. Fall back to the independent time-domain PCM
+        // detector rather than rejecting audio that still contains usable attacks.
+        if (events.Count < 8)
+        {
+            List<ChartNote> fallbackNotes = PcmOnsetFallback.Analyze(samples, AnalysisSampleRate);
+            if (fallbackNotes.Count > events.Count)
+            {
+                events = fallbackNotes.Select(note =>
+                {
+                    float[] laneBands = new float[4];
+                    laneBands[Math.Clamp(note.Lane, 0, 3)] = Math.Max(0.05f, note.Accent);
+                    int frame = Math.Max(0, (int)Math.Round(
+                        (note.TimeMs * AnalysisSampleRate / 1000.0 - FftSize / 2.0) / HopSize));
+                    return new Event(frame, (int)note.TimeMs, Math.Max(0.05f, note.Accent), laneBands);
+                }).ToList();
+            }
         }
 
         (double bpm, double confidence, int phase) = EstimateTempo(residual);
