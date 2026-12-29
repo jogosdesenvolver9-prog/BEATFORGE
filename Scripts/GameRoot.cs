@@ -8,6 +8,7 @@ using BeatForge.Gameplay;
 using BeatForge.Models;
 using BeatForge.Save;
 using Godot;
+using FileAccess = Godot.FileAccess;
 
 namespace BeatForge;
 
