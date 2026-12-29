@@ -816,6 +816,32 @@ public partial class GameRoot : Control
 
     private void OnLaneReleased(int finger, int lane, float x, float y)
     {
+        if ((uint)finger >= _holdIndexByFinger.Length) return;
+        if (_screen == Screen.Pause)
+        {
+            // A pointer released while paused must not auto-complete its hold.
+            if (_holdIndexByFinger[finger] >= 0)
+            {
+                int hold = _holdIndexByFinger[finger];
+                _holdIndexByFinger[finger] = -1;
+                _holdNextTickMs[finger] = 0;
+                ResolveNote(hold, _judgment.Evaluate(JudgmentSystem.GoodWindowMs + 1), true);
+            }
+            if (_flickIndexByFinger[finger] >= 0)
+            {
+                int flick = _flickIndexByFinger[finger];
+                _flickIndexByFinger[finger] = -1;
+                ResolveNote(flick, _judgment.Evaluate(JudgmentSystem.GoodWindowMs + 1), true);
+            }
+            if (_slideIndexByFinger[finger] >= 0)
+            {
+                int slide = _slideIndexByFinger[finger];
+                _slideIndexByFinger[finger] = -1;
+                ResolveNote(slide, _judgment.Evaluate(JudgmentSystem.GoodWindowMs + 1), true);
+            }
+            return;
+        }
+        if (_screen != Screen.Gameplay) return;
         if (_holdIndexByFinger[finger] >= 0) CompleteHold(finger, true);
         if (_flickIndexByFinger[finger] >= 0 && _currentChart != null)
         {
