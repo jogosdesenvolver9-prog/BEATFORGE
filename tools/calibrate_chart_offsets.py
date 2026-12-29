@@ -1,0 +1,198 @@
+#!/usr/bin/env python3
+"""Measure chart/audio phase offsets from all five bundled MP3s.
+
+The source MP3 and .bfchart files are read-only. Results are written to
+Assets/AudioAlignment.json and applied at runtime as a separate, confidence-gated layer.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import subprocess
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+SAMPLE_RATE = 22050
+FFT_SIZE = 2048
+HOP = 256
+MAX_OFFSET_MS = 120
+MIN_MATCH_EVENTS = 8
+
+
+def detect_onsets(audio_path: Path) -> np.ndarray:
+    command = [
+        "ffmpeg", "-v", "error", "-i", str(audio_path),
+        "-f", "f32le", "-ac", "1", "-ar", str(SAMPLE_RATE), "pipe:1",
+    ]
+    decoded = subprocess.run(command, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    samples = np.frombuffer(decoded.stdout, dtype="<f4").copy()
+    if samples.size < FFT_SIZE * 4:
+        raise ValueError(f"áudio curto demais para FFT: {audio_path.name}")
+    samples[~np.isfinite(samples)] = 0.0
+    np.clip(samples, -1.0, 1.0, out=samples)
+
+    frames = np.lib.stride_tricks.sliding_window_view(samples, FFT_SIZE)[::HOP]
+    window = np.hanning(FFT_SIZE).astype(np.float32)
+    flux = np.zeros(len(frames), dtype=np.float32)
+    previous = np.zeros(FFT_SIZE // 2 + 1, dtype=np.float32)
+    batch_size = 1024
+
+    for start in range(0, len(frames), batch_size):
+        block = frames[start:start + batch_size] * window[None, :]
+        magnitude = np.abs(np.fft.rfft(block, axis=1)).astype(np.float32)
+        differences = magnitude.copy()
+        differences[0] -= previous
+        if len(magnitude) > 1:
+            differences[1:] -= magnitude[:-1]
+        np.maximum(differences, 0.0, out=differences)
+
+        denominators = np.empty(len(magnitude), dtype=np.float32)
+        denominators[0] = max(float(previous.sum()), 1e-7)
+        if len(magnitude) > 1:
+            denominators[1:] = np.maximum(magnitude[:-1].sum(axis=1), 1e-7)
+        flux[start:start + len(magnitude)] = differences.sum(axis=1) / denominators
+        previous = magnitude[-1].copy()
+
+    maximum = float(flux.max(initial=0.0))
+    if maximum <= 1e-8:
+        return np.empty(0, dtype=np.float64)
+
+    # Local median baseline; one bounded window is used for each scalar frame.
+    baseline = np.empty_like(flux)
+    radius = 12
+    for i in range(len(flux)):
+        baseline[i] = np.median(flux[max(0, i-radius):min(len(flux), i+radius+1)])
+
+    minimum_frames = max(1, round(0.092 * SAMPLE_RATE / HOP))
+    peaks: list[int] = []
+    last_frame = -minimum_frames
+    for frame in range(2, len(flux) - 2):
+        value = flux[frame]
+        threshold = baseline[frame] * 1.55 + maximum * 0.018
+        if value < threshold or value < flux[frame-1] or value <= flux[frame+1]:
+            continue
+        if frame - last_frame < minimum_frames:
+            continue
+        peaks.append(frame)
+        last_frame = frame
+
+    # FFT timestamps use the center of the analysis window.
+    return (np.asarray(peaks, dtype=np.float64) * HOP + FFT_SIZE * 0.5) * 1000.0 / SAMPLE_RATE
+
+
+def nearest_distances(targets: np.ndarray, onsets: np.ndarray) -> np.ndarray:
+    indexes = np.searchsorted(onsets, targets)
+    right = np.clip(indexes, 0, len(onsets)-1)
+    left = np.clip(indexes-1, 0, len(onsets)-1)
+    return np.minimum(np.abs(onsets[right] - targets), np.abs(onsets[left] - targets))
+
+
+def estimate_offset(onsets: np.ndarray, chart_times: np.ndarray) -> dict[str, float | int]:
+    if len(onsets) == 0 or len(chart_times) < MIN_MATCH_EVENTS:
+        return {
+            "audio_offset_ms": 0,
+            "confidence": 0.0,
+            "match_rate": 0.0,
+            "p95_residual_ms": 999.0,
+            "matched_events": 0,
+        }
+
+    best_offset = 0
+    best_score = -1.0
+    best_distances = np.empty(0, dtype=np.float64)
+    # Sign convention: positive offset means SongTime is moved backward.
+    # If the actual transient is later than the chart note, chart+offset matches it.
+    for offset in range(-MAX_OFFSET_MS, MAX_OFFSET_MS + 1, 2):
+        distances = nearest_distances(chart_times + offset, onsets)
+        score = float(np.exp(-0.5 * (distances / 42.0) ** 2).mean())
+        if score > best_score:
+            best_score = score
+            best_offset = offset
+            best_distances = distances
+
+    matched = int(np.count_nonzero(best_distances <= 55.0))
+    match_rate = matched / max(1, len(chart_times))
+    p95 = float(np.percentile(best_distances, 95))
+    confidence = float(np.clip(match_rate * max(0.0, 1.0 - p95 / 150.0), 0.0, 1.0))
+    # Do not apply weak guesses: user device calibration remains the safe fallback.
+    if matched < MIN_MATCH_EVENTS or match_rate < 0.18 or confidence < 0.12:
+        best_offset = 0
+
+    return {
+        "audio_offset_ms": int(best_offset),
+        "confidence": round(confidence, 4),
+        "match_rate": round(match_rate, 4),
+        "p95_residual_ms": round(p95, 2),
+        "matched_events": matched,
+    }
+
+
+def self_test() -> None:
+    onsets = np.arange(500.0, 8500.0, 500.0)
+    result = estimate_offset(onsets, onsets - 34.0)
+    assert result["audio_offset_ms"] == 34, result
+    assert result["confidence"] >= 0.8, result
+    print("[PASS] alignment sign/phase self-test (+34 ms)")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output", type=Path, default=ROOT / "Assets" / "AudioAlignment.json")
+    parser.add_argument("--report", type=Path, default=ROOT / "build" / "chart-alignment-report.json")
+    parser.add_argument("--self-test", action="store_true")
+    args = parser.parse_args()
+    if args.self_test:
+        self_test()
+        return
+
+    catalog = json.loads((ROOT / "Assets" / "Catalog.json").read_text(encoding="utf-8"))
+    result: dict[str, object] = {
+        "version": 1,
+        "algorithm": "22050 Hz mono + 2048 Hann FFT + 256 hop + spectral flux + bounded robust phase search",
+        "sample_rate_hz": SAMPLE_RATE,
+        "tracks": {},
+    }
+    report: list[dict[str, object]] = []
+
+    for track in catalog["tracks"]:
+        track_id = str(track["track_id"])
+        audio_path = ROOT / str(track["audio_path"]).removeprefix("res://")
+        chart_path = ROOT / str(track["chart_path"]).removeprefix("res://")
+        chart = json.loads(chart_path.read_text(encoding="utf-8"))
+        times = sorted({
+            int(note["time_ms"])
+            for difficulty in chart.get("difficulties", {}).values()
+            for note in difficulty.get("notes", [])
+        })
+        if not times:
+            raise ValueError(f"chart sem timestamps: {chart_path.name}")
+
+        onsets = detect_onsets(audio_path)
+        alignment = estimate_offset(onsets, np.asarray(times, dtype=np.float64))
+        entry = {
+            **alignment,
+            "estimated_bpm": round(float(track.get("bpm", 0.0)), 2),
+            "chart_event_count": len(times),
+            "audio_onset_count": len(onsets),
+            "audio_sha256": hashlib.sha256(audio_path.read_bytes()).hexdigest(),
+        }
+        result["tracks"][track_id] = entry
+        report.append({"track_id": track_id, "title": track.get("title", ""), **entry})
+        print(
+            f"[SYNC] {track_id}: offset={entry['audio_offset_ms']:+d} ms, "
+            f"confidence={entry['confidence']:.0%}, match={entry['match_rate']:.0%}, "
+            f"matched={entry['matched_events']}/{len(times)}, onsets={len(onsets)}"
+        )
+
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    args.report.parent.mkdir(parents=True, exist_ok=True)
+    args.report.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"[PASS] alignment map saved: {args.output}")
+
+
+if __name__ == "__main__":
+    main()
