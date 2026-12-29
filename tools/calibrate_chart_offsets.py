@@ -10,6 +10,8 @@ import argparse
 import hashlib
 import json
 import subprocess
+import tempfile
+import wave
 from pathlib import Path
 
 import numpy as np
@@ -142,11 +144,37 @@ def estimate_offset(onsets: np.ndarray, chart_times: np.ndarray) -> dict[str, fl
 
 
 def self_test() -> None:
-    onsets = np.arange(500.0, 8500.0, 500.0)
-    result = estimate_offset(onsets, onsets - 34.0)
-    assert result["audio_offset_ms"] == 34, result
-    assert result["confidence"] >= 0.8, result
-    print("[PASS] alignment sign/phase self-test (+34 ms)")
+    # Verify the sign convention and confidence calculation independently of audio I/O.
+    synthetic_onsets = np.arange(500.0, 8500.0, 500.0)
+    alignment = estimate_offset(synthetic_onsets, synthetic_onsets - 34.0)
+    assert alignment["audio_offset_ms"] == 34, alignment
+    assert alignment["confidence"] >= 0.8, alignment
+
+    # Verify the real ffmpeg + FFT onset path using a deterministic transient train.
+    samples = np.zeros(SAMPLE_RATE * 6, dtype=np.float32)
+    for timestamp in np.arange(0.5, 5.6, 0.5):
+        start = int(timestamp * SAMPLE_RATE)
+        index = np.arange(900, dtype=np.float32)
+        burst = 0.92 * np.exp(-index / 175.0) * np.sin(
+            2.0 * np.pi * 120.0 * index / SAMPLE_RATE
+        )
+        samples[start:start + burst.size] += burst
+    pcm16 = np.round(np.clip(samples, -1.0, 1.0) * 32767.0).astype("<i2")
+
+    with tempfile.TemporaryDirectory(prefix="beatforge-sync-") as directory:
+        fixture = Path(directory) / "synthetic_transients.wav"
+        with wave.open(str(fixture), "wb") as wav_file:
+            wav_file.setnchannels(1)
+            wav_file.setsampwidth(2)
+            wav_file.setframerate(SAMPLE_RATE)
+            wav_file.writeframes(pcm16.tobytes())
+        detected = detect_onsets(fixture)
+        assert len(detected) >= 8, f"onset detector returned only {len(detected)} transients"
+
+    print(
+        f"[PASS] alignment sign/phase (+34 ms) and onset detector "
+        f"({len(detected)} synthetic transients)"
+    )
 
 
 def main() -> None:
@@ -182,6 +210,11 @@ def main() -> None:
             raise ValueError(f"chart sem timestamps: {chart_path.name}")
 
         onsets = detect_onsets(audio_path)
+        if len(onsets) < MIN_MATCH_EVENTS:
+            raise ValueError(
+                f"detector encontrou apenas {len(onsets)} ataques em {audio_path.name}; "
+                "não será gerado um mapa de sincronização vazio"
+            )
         alignment = estimate_offset(onsets, np.asarray(times, dtype=np.float64))
         entry = {
             **alignment,
