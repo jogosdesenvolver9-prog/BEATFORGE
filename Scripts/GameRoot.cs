@@ -982,7 +982,8 @@ public partial class GameRoot : Control
         // The visual pulse uses the same timestamp, so audio and visual references agree.
         double outputDelayMs = (AudioServer.GetTimeToNextMix() + AudioServer.GetOutputLatency()) * 1000.0;
         _lastCalibrationPulseMs = now + (long)Math.Round(Math.Max(0.0, outputDelayMs));
-        _calibrationNextPulseMs = now + 600;
+        _calibrationNextPulseMs += 600;
+        if (_calibrationNextPulseMs <= now) _calibrationNextPulseMs = now + 600;
         _calibrationBeat++;
         _sfxPlayer.Stop();
         if (_sfxPlayer.Stream != null) _sfxPlayer.Play();
@@ -1013,21 +1014,23 @@ public partial class GameRoot : Control
         }
     }
 
-    private void HandleCalibrationSlider(Vector2 p)
+    private void HandleCalibrationSlider(Vector2 p, bool persist = false)
     {
+        bool changed = false;
         if (p.Y >= 620 && p.Y <= 710)
         {
             double ratio = Math.Clamp((p.X - 85.0) / 270.0, 0.0, 1.0);
             _save.Settings.UserOffsetMs = Math.Round(-300.0 + ratio * 600.0, 1);
             _conductor!.UserOffsetMs = _save.Settings.UserOffsetMs + (_currentTrack?.Chart.Track.AudioOffsetMs ?? 0);
-            _save.Save();
+            changed = true;
         }
         else if (p.Y >= 730 && p.Y <= 820)
         {
             double ratio = Math.Clamp((p.X - 85.0) / 270.0, 0.0, 1.0);
             _save.Settings.VisualOffsetMs = Math.Round(-200.0 + ratio * 400.0, 1);
-            _save.Save();
+            changed = true;
         }
+        if (changed && persist) _save.Save();
     }
 
     private void ApplyHaptics(int durationMs)
@@ -1040,8 +1043,9 @@ public partial class GameRoot : Control
         switch (_screen)
         {
             case Screen.Title:
-                _screen = Screen.SongSelect;
-                PreviewSelectedTrack();
+                if (p.Y >= 805 && p.X < 220) EnterCalibration();
+                else if (p.Y >= 805 && p.X >= 220) _screen = Screen.Settings;
+                else { _screen = Screen.SongSelect; PreviewSelectedTrack(); }
                 break;
             case Screen.SongSelect:
                 HandleSongSelectTap(p);
@@ -1195,6 +1199,7 @@ public partial class GameRoot : Control
                 else HandleUiTap(p);
             }
             else if (_screen is Screen.Gameplay or Screen.Pause or Screen.Countdown) _inputRouter.TouchUp(touch.Index, p.X, p.Y);
+            else if (_screen == Screen.Calibration) HandleCalibrationSlider(p, true);
         }
         else if (inputEvent is InputEventScreenDrag drag)
         {
@@ -1212,6 +1217,7 @@ public partial class GameRoot : Control
                 else HandleUiTap(p);
             }
             else if (_screen is Screen.Gameplay or Screen.Pause or Screen.Countdown) _inputRouter.TouchUp(0, p.X, p.Y);
+            else if (_screen == Screen.Calibration) HandleCalibrationSlider(p, true);
         }
         else if (inputEvent is InputEventMouseMotion motion)
         {
@@ -1337,9 +1343,11 @@ public partial class GameRoot : Control
         DrawText("FORGE", 220, 570, 76, Cyan, HorizontalAlignment.Center);
         DrawRect(new Rect2(66, 615, 308, 2), new Color(Cyan, 0.75f));
         DrawText("TAP INTO THE FREQUENCY", 220, 655, 12, TextMuted, HorizontalAlignment.Center);
-        DrawButton(new Rect2(56, 770, 328, 72), "TOCAR PARA ENTRAR", Cyan);
-        DrawText("PORTRAIT RHYTHM EXPERIENCE", 220, 894, 10, TextMuted, HorizontalAlignment.Center);
-        DrawText("NATIVE GODOT · C# · DSP", 220, 914, 9, new Color(TextMuted, 0.55f), HorizontalAlignment.Center);
+        DrawButton(new Rect2(56, 735, 328, 62), "JOGAR", Cyan);
+        DrawButton(new Rect2(56, 815, 156, 56), "CALIBRAR", Panel2, Colors.White);
+        DrawButton(new Rect2(228, 815, 156, 56), "CONFIG", Panel2, Colors.White);
+        DrawText("PORTRAIT RHYTHM EXPERIENCE", 220, 914, 10, TextMuted, HorizontalAlignment.Center);
+        DrawText("NATIVE GODOT · C# · DSP", 220, 934, 9, new Color(TextMuted, 0.55f), HorizontalAlignment.Center);
     }
 
     private void DrawBrand(float y)
@@ -1383,7 +1391,8 @@ public partial class GameRoot : Control
             DrawText(track.Meta.Favorite ? "★" : "☆", 395, y + 24, 17, track.Meta.Favorite ? Lime : TextMuted, HorizontalAlignment.Center);
             string diff = DifficultyNames[_selectedDifficulty].ToUpperInvariant();
             TrackRecord record = _save.GetRecord(track.Meta.TrackId, diff);
-            DrawText(record.Rank + " / " + record.Accuracy.ToString("0.0") + "%", 404, y + 83, 7, selected ? Lime : TextMuted, HorizontalAlignment.Right);
+            string recordText = record.BestScore > 0 ? record.Rank + " / " + record.BestScore.ToString("N0") : "SEM RECORDE";
+            DrawText(recordText, 404, y + 83, 7, selected ? Lime : TextMuted, HorizontalAlignment.Right);
             if (selected) DrawText("●", 395, y + 47, 8, Cyan, HorizontalAlignment.Center);
         }
         if (filtered.Count == 0)
