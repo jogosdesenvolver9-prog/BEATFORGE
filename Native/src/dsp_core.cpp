@@ -51,6 +51,12 @@ std::vector<Onset> analyze_pcm(const float* samples, int64_t count, int sample_r
     std::vector<float> previous(bins, 0.0f);
     std::vector<float> flux;
     std::vector<float> sub_energy, mid_energy, high_energy;
+    std::vector<float> window(kFftSize);
+    std::vector<float> median_window;
+    median_window.reserve(25);
+    for (int i = 0; i < kFftSize; ++i) {
+        window[i] = 0.5f - 0.5f * std::cos(2.0f * kPi * i / (kFftSize - 1));
+    }
     std::vector<std::complex<float>> spectrum(kFftSize);
     const int64_t frames = 1 + (count - kFftSize) / kHop;
     flux.reserve(static_cast<size_t>(frames));
@@ -58,7 +64,7 @@ std::vector<Onset> analyze_pcm(const float* samples, int64_t count, int sample_r
     mid_energy.reserve(static_cast<size_t>(frames));
     high_energy.reserve(static_cast<size_t>(frames));
 
-    // // Frequency bands match the mobile reactive HUD: sub 20–150 Hz, mid 150–2 kHz, high 2–8 kHz.
+    // Frequency bands match the mobile reactive HUD: sub 20–150 Hz, mid 150–2 kHz, high 2–8 kHz.
     for (int64_t frame = 0; frame < frames; ++frame) {
         const int64_t base = frame * kHop;
         for (int i = 0; i < kFftSize; ++i) {
