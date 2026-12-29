@@ -659,22 +659,27 @@ public partial class GameRoot : Control
             _nextSpawnIndex++;
         }
 
+        // Timeline miss resolution never depends on the render pool or frame rate.
+        while (_nextMissIndex < notes.Count && notes[_nextMissIndex].TimeMs < songMs - JudgmentSystem.GoodWindowMs)
+        {
+            int missed = _nextMissIndex++;
+            if (!_judged[missed] && !_holdStarted[missed])
+                ResolveNote(missed, _judgment.Evaluate(-JudgmentSystem.GoodWindowMs - 1), true);
+        }
+
+        double visualSongMs = songMs + _save.Settings.VisualOffsetMs;
         NotePool.VisualNote[] visuals = _notePool.Items;
         for (int i = 0; i < visuals.Length; i++)
         {
             NotePool.VisualNote visual = visuals[i];
             if (!visual.Active) continue;
             ChartNote note = notes[visual.ChartIndex];
-            double deltaMs = note.TimeMs - songMs;
+            double deltaMs = note.TimeMs - visualSongMs;
             float speed = 0.42f * _save.Settings.ScrollSpeed;
             visual.Y = JudgmentLineY() - (float)(deltaMs * speed);
             visual.Height = note.Type == "hold" ? Math.Max(22, (float)((note.EndMs - note.TimeMs) * speed)) : 19;
             visual.Alpha = _save.Settings.FadeOut ? Math.Clamp((float)(deltaMs / 430.0), 0.12f, 1.0f) : 1.0f;
 
-            if (!_judged[visual.ChartIndex] && !_holdStarted[visual.ChartIndex] && deltaMs < -JudgmentSystem.GoodWindowMs)
-            {
-                ResolveNote(visual.ChartIndex, _judgment.Evaluate(-JudgmentSystem.GoodWindowMs - 1), true);
-            }
             if (_judged[visual.ChartIndex]) visual.Active = false;
         }
         UpdateHolds(songMs);
@@ -838,17 +843,13 @@ public partial class GameRoot : Control
             _ => Pink
         };
         ShowFeedback(label, _feedbackColor);
-        if (result.Tier != JudgmentTier.Miss && _hitPlayer.Stream != null)
-        {
-            _hitPlayer.Stop();
-            _hitPlayer.Play();
-        }
-        if (result.Tier == JudgmentTier.Forged || result.Tier == JudgmentTier.Perfect)
+        if (result.Tier != JudgmentTier.Miss) PlayHitSfx();
+        if (result.Tier == JudgmentTier.Perfect)
         {
             int lane = _currentChart.Notes[index].Lane;
             _shockTimes[_shockCursor] = NowMs();
             _shockLanes[_shockCursor] = lane;
-            _shockStrength[_shockCursor] = result.Tier == JudgmentTier.Forged ? 1.0f : 0.72f;
+            _shockStrength[_shockCursor] = 1.0f;
             _shockCursor = (_shockCursor + 1) % _shockTimes.Length;
             ApplyHaptics(12);
         }
@@ -873,6 +874,14 @@ public partial class GameRoot : Control
         _stats.Apply(_holdStartJudgment[finger]);
         ShowFeedback("HOLD CLEAR", Lime);
         ReleaseVisual(index);
+    }
+
+    private void PlayHitSfx()
+    {
+        AudioStreamPlayer player = _hitPlayers[_hitCursor];
+        _hitCursor = (_hitCursor + 1) % _hitPlayers.Length;
+        player.Stop();
+        player.Play();
     }
 
     private void ReleaseVisual(int chartIndex)
@@ -900,12 +909,12 @@ public partial class GameRoot : Control
         if (_screen != Screen.Gameplay) return;
         _conductor?.Pause();
         _screen = Screen.Pause;
-        _inputRouter.Reset();
         ApplyHaptics(18);
     }
 
     private void StartResumeCountdown()
     {
+        _countdownStartsTrack = false;
         _countdownStartMs = NowMs();
         _countdownValue = 3;
         _screen = Screen.Countdown;
@@ -1158,7 +1167,7 @@ public partial class GameRoot : Control
             if (p.X < 220) _save.Settings.SfxVolume = Math.Clamp(_save.Settings.SfxVolume - 0.05f, 0, 1);
             else _save.Settings.SfxVolume = Math.Clamp(_save.Settings.SfxVolume + 0.05f, 0, 1);
             _sfxPlayer.VolumeDb = Mathf.LinearToDb(Mathf.Max(0.001f, _save.Settings.SfxVolume));
-            _hitPlayer.VolumeDb = _sfxPlayer.VolumeDb;
+            foreach (AudioStreamPlayer player in _hitPlayers) player.VolumeDb = _sfxPlayer.VolumeDb;
         }
         else if (p.Y >= 777 && p.Y < 860) _save.Settings.NoteTheme = 1 - _save.Settings.NoteTheme;
         _save.Save();
@@ -1421,6 +1430,7 @@ public partial class GameRoot : Control
             DrawText("MAPA AUTOMÁTICO · NÃO REVISADO", 22, 91, 8, new Color(TextMuted, 0.9f));
         DrawText(_stats.Score.ToString("00000000"), 220, 125, 25, Colors.White, HorizontalAlignment.Center);
         DrawText("SCORE", 220, 145, 8, TextMuted, HorizontalAlignment.Center);
+        DrawText(_stats.Accuracy.ToString("0.00") + "% ACC", 405, 145, 9, Cyan, HorizontalAlignment.Right);
         DrawText(_stats.Combo.ToString() + "×", 220, 207, 43, _stats.Combo > 0 ? Cyan : TextMuted, HorizontalAlignment.Center);
         DrawText("COMBO", 220, 226, 8, TextMuted, HorizontalAlignment.Center);
         DrawRect(new Rect2(22, 250, 396, 8), new Color(0.13f, 0.17f, 0.26f));
@@ -1530,12 +1540,12 @@ public partial class GameRoot : Control
         DrawText("MAX COMBO  " + _stats.MaxCombo + "×", 220, 458, 12, TextMuted, HorizontalAlignment.Center);
 
         DrawRect(new Rect2(24, 488, 392, 112), Panel);
-        string[] labels = { "FORGED", "PERFECT", "GREAT", "GOOD", "MISS" };
-        int[] values = { _stats.Forged, _stats.Perfect, _stats.Great, _stats.Good, _stats.Miss };
-        Color[] colors = { Cyan, Colors.White, Violet, Lime, Pink };
+        string[] labels = { "PERFECT", "GREAT", "GOOD", "MISS" };
+        int[] values = { _stats.Perfect, _stats.Great, _stats.Good, _stats.Miss };
+        Color[] colors = { Colors.White, Violet, Lime, Pink };
         for (int i = 0; i < labels.Length; i++)
         {
-            float x = 24 + i * 78.4f + 39;
+            float x = 24 + i * 98.0f + 49;
             DrawText(values[i].ToString(), x, 540, 21, colors[i], HorizontalAlignment.Center);
             DrawText(labels[i], x, 566, 8, TextMuted, HorizontalAlignment.Center);
         }
