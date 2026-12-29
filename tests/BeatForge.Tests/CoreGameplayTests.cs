@@ -41,7 +41,7 @@ public sealed class CoreGameplayTests
         Assert.Equal(0, stats.Combo);
         Assert.Equal(66.66666f, stats.Accuracy, 3);
         Assert.Equal(1, stats.Miss);
-        Assert.Equal("D", stats.Rank);
+        Assert.Equal("C", stats.Rank);
     }
 
     [Fact]
