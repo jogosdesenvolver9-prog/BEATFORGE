@@ -27,3 +27,5 @@ environment/defaults/default_clear_color=Color(0.0235, 0.0353, 0.0667, 1)
 driver/enable_input=false
 driver/output_latency=15
 
+
+; CI trigger: initial Android ARM64 build
