@@ -176,10 +176,24 @@ jobs:
           set -euo pipefail
           dotnet build BeatForge.csproj --configuration Release 2>&1 | tee build/dotnet-build.log
 
+      - name: Build Debug C# assembly for headless runtime
+        run: |
+          set -euo pipefail
+          dotnet build BeatForge.csproj --configuration Debug 2>&1 | tee build/dotnet-debug-build.log
+
       - name: Headless runtime smoke test
         run: |
           set -euo pipefail
           "$GODOT_BIN" --headless --path . --quit-after 5 2>&1 | tee build/godot-smoke-test.log
+          if grep -E "ERROR:|SCRIPT ERROR:|Cannot instantiate C# script|Parse Error" build/godot-smoke-test.log; then
+            echo "[FAIL] Godot runtime logged an error"
+            exit 1
+          fi
+          if ! grep -q "BEATFORGE_RUNTIME_READY: GameRoot._Ready completed" build/godot-smoke-test.log; then
+            echo "[FAIL] GameRoot did not finish _Ready()"
+            exit 1
+          fi
+          echo "[PASS] Godot instantiated the C# main scene and completed GameRoot._Ready()" | tee -a build/godot-smoke-test.log
 
       - name: Create ephemeral debug keystore for test APK
         run: |
