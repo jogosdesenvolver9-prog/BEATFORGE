@@ -151,6 +151,7 @@ public partial class GameRoot : Control
         SetupAudioImportDialog();
         UpdateDesignTransform(); // valid transform for any input arriving before the first _Draw()
         QueueRedraw();
+        GD.Print("BEATFORGE_RUNTIME_READY: GameRoot._Ready completed");
     }
 
     public override void _Process(double delta)
