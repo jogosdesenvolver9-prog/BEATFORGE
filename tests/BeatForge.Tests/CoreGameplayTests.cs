@@ -1,4 +1,5 @@
 using BeatForge.Audio;
+using BeatForge.Charts;
 using BeatForge.Gameplay;
 using Xunit;
 
