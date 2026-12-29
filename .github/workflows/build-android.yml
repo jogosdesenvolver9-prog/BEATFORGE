@@ -13,6 +13,7 @@ on:
       - '**.bfchart'
       - 'project.godot'
       - 'BeatForge.csproj'
+      - 'BEATFORGE.sln'
       - 'Native/**'
       - 'Assets/**'
       - 'ASSET_MANIFEST.json'
@@ -171,15 +172,22 @@ jobs:
           "$GODOT_BIN" --headless --editor --path . --import --quit 2>&1 | tee build/godot-import.log
           "$GODOT_BIN" --headless --editor --path . --build-solutions --quit 2>&1 | tee build/godot-build-solutions.log
 
+      - name: Validate root .NET solution
+        run: |
+          set -euo pipefail
+          test -s BEATFORGE.sln
+          dotnet sln BEATFORGE.sln list 2>&1 | tee build/dotnet-solution-projects.log
+          grep -F "BeatForge.csproj" build/dotnet-solution-projects.log
+
       - name: Validate C# project
         run: |
           set -euo pipefail
-          dotnet build BeatForge.csproj --configuration Release 2>&1 | tee build/dotnet-build.log
+          dotnet build BEATFORGE.sln --configuration Release 2>&1 | tee build/dotnet-build.log
 
       - name: Build Debug C# assembly for headless runtime
         run: |
           set -euo pipefail
-          dotnet build BeatForge.csproj --configuration Debug 2>&1 | tee build/dotnet-debug-build.log
+          dotnet build BEATFORGE.sln --configuration Debug 2>&1 | tee build/dotnet-debug-build.log
 
       - name: Headless runtime smoke test
         run: |
@@ -210,11 +218,19 @@ jobs:
           set -euo pipefail
           mkdir -p build
           "$GODOT_BIN" --headless --verbose --path . --export-debug "Android ARM64" build/BEATFORGE-Android-arm64-debug.apk 2>&1 | tee build/android-export.log
+          if grep -E "ERROR: Export \.NET Project|no solution file was found|is a C# file but no solution exists|System\\.InvalidOperationException" build/android-export.log; then
+            echo "[FAIL] Godot reported a C#/.NET packaging error during APK export"
+            exit 1
+          fi
 
       - name: Export standalone Godot content PCK
         run: |
           set -euo pipefail
           "$GODOT_BIN" --headless --verbose --path . --export-pack "Android ARM64" build/BEATFORGE-content.pck 2>&1 | tee build/pck-export.log
+          if grep -E "ERROR: Export \.NET Project|no solution file was found|is a C# file but no solution exists" build/pck-export.log; then
+            echo "[FAIL] Godot reported a C#/.NET packaging error during PCK export"
+            exit 1
+          fi
           python3 tools/verify_pck.py build/BEATFORGE-content.pck | tee build/pck-verification.log
           sha256sum build/BEATFORGE-content.pck | tee build/pck-sha256.txt
 

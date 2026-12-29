@@ -1,6 +1,6 @@
 # BEATFORGE — jogo musical nativo para Android
 
-Projeto de jogo de ritmo em **Godot 4.4.1 .NET + C# (.NET 8) + GDExtension C++17**. Não é jogo web: não usa HTML, JavaScript, Canvas ou WebView. A partida e a biblioteca funcionam localmente depois da instalação, sem login, API ou conexão obrigatória.
+Projeto de jogo de ritmo em **Godot 4.4.1 .NET + C# (.NET 8) + GDExtension C++17**. A solução `BEATFORGE.sln` fica na raiz, junto ao `project.godot` e `BeatForge.csproj`, e é necessária para o exportador Android incluir a assembly C#. Não é jogo web: não usa HTML, JavaScript, Canvas ou WebView. A partida e a biblioteca funcionam localmente depois da instalação, sem login, API ou conexão obrigatória.
 
 ## O que está nesta revisão
 

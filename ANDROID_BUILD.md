@@ -1,6 +1,6 @@
 # Build Android ARM64 — BEATFORGE
 
-O projeto Godot fica na raiz do repositório: `project.godot`, `BeatForge.csproj`, `Assets/`, `Scenes/`, `Scripts/`, `Native/`, `tests/` e `tools/`. Não mova esses diretórios para um subprojeto.
+O projeto Godot fica na raiz do repositório: `project.godot`, `BEATFORGE.sln`, `BeatForge.csproj`, `Assets/`, `Scenes/`, `Scripts/`, `Native/`, `tests/` e `tools/`. Não mova esses diretórios para um subprojeto.
 
 ## SDK e NDK Android
 
@@ -17,6 +17,8 @@ O SDK/NDK **não é copiado para o repositório**. Eles ocupam muito espaço, de
 Isso evita colocar centenas de megabytes/GB de ferramentas no histórico Git. Para desenvolvimento local, instale as mesmas versões no Android Studio/SDK Manager e configure o caminho no EditorSettings do Godot.
 
 ## Exportação .NET
+
+O arquivo `BEATFORGE.sln` precisa permanecer ao lado de `project.godot` e `BeatForge.csproj`. O plugin de exportação C# do Godot procura essa solução; sem ela, o APK pode ser criado contendo os arquivos `.cs` como texto, mas sem a assembly executável do jogo. O CI valida a solução e exige `assets/.godot/mono/publish/arm64/BeatForge.dll` com assinatura PE/CLI dentro do APK.
 
 O preset `Android ARM64` usa os templates Mono .NET pré-compilados do mesmo Godot 4.4.1. O workflow normaliza os APKs `android_monoDebug.apk` e `android_monoRelease.apk` para os nomes padrão que o exportador procura (`android_debug.apk` e `android_release.apk`). O Gradle Build fica desativado para esse caminho de templates prontos; não configure os overrides de min/target SDK exclusivos de Gradle.
 

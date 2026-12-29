@@ -96,6 +96,12 @@ def main() -> None:
             ):
                 require_entry(names, path, label)
 
+            managed_assembly = "assets/.godot/mono/publish/arm64/BeatForge.dll"
+            require_entry(names, managed_assembly, "assembly C# do jogo")
+            managed_bytes = archive.read(managed_assembly)
+            if len(managed_bytes) < 4096 or not managed_bytes.startswith(b"MZ") or b"BSJB" not in managed_bytes:
+                fail("BeatForge.dll está vazio, truncado ou não parece uma assembly .NET PE/CLI")
+
             arm64_libs = sorted(
                 name for name in names
                 if name.startswith("lib/arm64-v8a/") and name.endswith(".so")
@@ -143,6 +149,7 @@ def main() -> None:
             print(f"[PASS] {len(tracks)} músicas, {len(tracks) * len(EXPECTED_DIFFICULTIES)} dificuldades e charts .bfchart incluídos")
             print(f"[PASS] {len(EXPECTED_TRACKS)} MP3s e {len(EXPECTED_SFX)} SFXs importados e referenciados")
             print("[PASS] Manifesto, catálogo, cena principal e descritor GDExtension incluídos")
+            print("[PASS] Assembly .NET BeatForge.dll presente e com assinatura PE/CLI")
             print("[PASS] Runtime Godot e GDExtension ARM64 encontrados")
             print("[PASS] Arquivos de teste e ferramentas de desenvolvimento excluídos")
             print("Bibliotecas ARM64: " + ", ".join(arm64_libs))
