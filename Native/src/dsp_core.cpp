@@ -8,7 +8,7 @@
 namespace beatforge {
 namespace {
 constexpr int kFftSize = 2048;
-constexpr int kHop = 512;
+constexpr int kHop = 256;
 constexpr float kPi = 3.14159265358979323846f;
 
 void fft(std::vector<std::complex<float>>& a) {
@@ -35,7 +35,7 @@ void fft(std::vector<std::complex<float>>& a) {
     }
 }
 
-float median(std::vector<float> values) {
+float median_in_place(std::vector<float>& values) {
     if (values.empty()) return 0.0f;
     const size_t mid = values.size() / 2;
     std::nth_element(values.begin(), values.begin() + mid, values.end());
@@ -58,15 +58,15 @@ std::vector<Onset> analyze_pcm(const float* samples, int64_t count, int sample_r
     mid_energy.reserve(static_cast<size_t>(frames));
     high_energy.reserve(static_cast<size_t>(frames));
 
+    // // Frequency bands match the mobile reactive HUD: sub 20–150 Hz, mid 150–2 kHz, high 2–8 kHz.
     for (int64_t frame = 0; frame < frames; ++frame) {
         const int64_t base = frame * kHop;
         for (int i = 0; i < kFftSize; ++i) {
-            const float window = 0.5f - 0.5f * std::cos(2.0f * kPi * i / (kFftSize - 1));
             const float source = samples[base + i];
             // Imported PCM may contain NaN/Inf or over-range values. Sanitize before
             // the FFT so a single malformed sample cannot poison the full spectrum.
             const float safe_sample = std::isfinite(source) ? std::clamp(source, -1.0f, 1.0f) : 0.0f;
-            spectrum[i] = std::complex<float>(safe_sample * window, 0.0f);
+            spectrum[i] = std::complex<float>(safe_sample * window[i], 0.0f);
         }
         fft(spectrum);
         float f = 0.0f, sub = 0.0f, mid = 0.0f, high = 0.0f;
@@ -76,9 +76,9 @@ std::vector<Onset> analyze_pcm(const float* samples, int64_t count, int sample_r
             f += positive;
             previous[b] = mag;
             const float hz = static_cast<float>(b) * sample_rate / kFftSize;
-            if (hz < 140.0f) sub += mag;
-            else if (hz < 2400.0f) mid += mag;
-            else high += mag;
+            if (hz < 150.0f) sub += mag;
+            else if (hz < 2000.0f) mid += mag;
+            else if (hz <= 8000.0f) high += mag;
         }
         flux.push_back(f);
         sub_energy.push_back(sub);
@@ -91,8 +91,9 @@ std::vector<Onset> analyze_pcm(const float* samples, int64_t count, int sample_r
     for (size_t i = 0; i < flux.size(); ++i) {
         const size_t begin = i > 12 ? i - 12 : 0;
         const size_t end = std::min(flux.size(), i + 13);
-        std::vector<float> local(flux.begin() + begin, flux.begin() + end);
-        baseline.push_back(median(std::move(local)));
+        median_window.clear();
+        for (size_t j = begin; j < end; ++j) median_window.push_back(flux[j]);
+        baseline.push_back(median_in_place(median_window));
     }
 
     float max_flux = *std::max_element(flux.begin(), flux.end());
