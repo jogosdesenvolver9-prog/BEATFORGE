@@ -4,5 +4,7 @@ compatibility_minimum = "4.4"
 reloadable = true
 
 [libraries]
+linux.debug.x86_64 = "res://Native/bin/linux/libbeatforge_dsp.linux.template_debug.x86_64.so"
+linux.release.x86_64 = "res://Native/bin/linux/libbeatforge_dsp.linux.template_release.x86_64.so"
 android.debug.arm64 = "res://Native/bin/android/libbeatforge_dsp.android.template_release.arm64.so"
 android.release.arm64 = "res://Native/bin/android/libbeatforge_dsp.android.template_release.arm64.so"
