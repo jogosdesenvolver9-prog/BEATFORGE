@@ -8,6 +8,61 @@ namespace BeatForge.Tests;
 public sealed class CoreGameplayTests
 {
     [Theory]
+    [InlineData(120.0, 0.0, 0.0)]
+    [InlineData(120.0, 250.0, 0.5)]
+    [InlineData(120.0, 500.0, 0.0)]
+    [InlineData(60.0, 750.0, 0.75)]
+    public void BeatGrid_PhaseUsesAudioClock(double bpm, double songMs, double expected)
+    {
+        Assert.Equal(expected, BeatGrid.Phase(songMs, bpm), 6);
+    }
+
+    [Fact]
+    public void BeatGrid_RespectsFirstBeatOffsetAndNextBeat()
+    {
+        Assert.Equal(0.5, BeatGrid.Phase(750, 120, 250), 6);
+        Assert.Equal(1250, BeatGrid.NextBeatTimeMs(750, 120, 250), 6);
+        Assert.Equal(1, BeatGrid.BeatIndex(750, 120, 250));
+    }
+
+    [Fact]
+    public void AudioAlignmentDatabase_UsesConfidentAndClampedOffsets()
+    {
+        AudioAlignmentDatabase database = new();
+        Assert.True(database.LoadJson("""
+        {
+          "version": 1,
+          "tracks": {
+            "trusted": { "audio_offset_ms": 42, "confidence": 0.88, "match_rate": 0.91, "p95_residual_ms": 19, "matched_events": 40, "estimated_bpm": 120 },
+            "weak": { "audio_offset_ms": 75, "confidence": 0.12, "match_rate": 0.20, "p95_residual_ms": 130, "matched_events": 4, "estimated_bpm": 120 },
+            "clamped": { "audio_offset_ms": 400, "confidence": 1.0, "match_rate": 1.0, "p95_residual_ms": 0, "matched_events": 10, "estimated_bpm": 128 }
+          }
+        }
+        """));
+        Assert.Equal(42, database.GetOffsetMs("trusted"));
+        Assert.Equal(0, database.GetOffsetMs("weak"));
+        Assert.Equal(120, database.GetOffsetMs("clamped"));
+        Assert.Equal(0.88, database.GetConfidence("trusted"), 6);
+        Assert.False(database.LoadJson("{ not json"));
+        Assert.Equal(0, database.GetOffsetMs("trusted"));
+    }
+
+    [Fact]
+    public void InputRouter_CountsIndependentActiveFingers()
+    {
+        InputRouter router = new();
+        router.TouchDown(0, 50, 400);
+        router.TouchDown(1, 150, 400);
+        router.TouchDown(2, 250, 400);
+        Assert.Equal(3, router.ActiveFingerCount);
+        router.TouchUp(1, 150, 400);
+        Assert.Equal(2, router.ActiveFingerCount);
+        router.Reset();
+        Assert.Equal(0, router.ActiveFingerCount);
+    }
+
+
+    [Theory]
     [InlineData(0, JudgmentTier.Perfect)]
     [InlineData(35, JudgmentTier.Perfect)]
     [InlineData(35.01, JudgmentTier.Great)]
