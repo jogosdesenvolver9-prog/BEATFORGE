@@ -29,3 +29,12 @@ A workflow valida catálogo/manifesto/charts, executa teste DSP nativo e testes 
 ## Acesso ao artefato
 
 Abra o repositório no GitHub → Actions → selecione a execução `BEATFORGE Android ARM64` concluída com sucesso → seção Artifacts → baixe `BEATFORGE-Android-arm64-debug-and-logs`.
+
+## Artefatos completos do CI
+
+Uma execução aprovada publica:
+- `BEATFORGE-Android-arm64-debug.apk`: APK Android ARM64 para teste.
+- `BEATFORGE-content.pck`: PCK Godot separado para inspeção/atualizações de conteúdo. O APK ainda incorpora sua própria cópia dos recursos sob `assets/`.
+- `BEATFORGE-source.zip`: árvore-fonte completa, mantendo projeto, cinco MP3s e os cinco charts no diretório raiz esperado.
+
+O CI gera `Assets/AudioAlignment.json` a partir dos MP3s reais, procurando uma correção global de fase por faixa contra picos espectrais. O processo é conservador: correções com baixa confiança são descartadas e os arquivos .bfchart originais não são regravados. A calibração no dispositivo continua necessária, especialmente com Bluetooth.
