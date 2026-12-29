@@ -806,7 +806,7 @@ public partial class GameRoot : Control
         _feedbackColor = result.Tier switch
         {
             JudgmentTier.Forged => Cyan,
-            JudgmentTier.Perfect => Color.White,
+            JudgmentTier.Perfect => Colors.White,
             JudgmentTier.Great => Violet,
             JudgmentTier.Good => Lime,
             _ => Pink
@@ -1266,7 +1266,7 @@ public partial class GameRoot : Control
         if (_statusMessage.Length > 0 && NowMs() < _statusUntilMs)
         {
             DrawRect(new Rect2(22, 22, 396, 62), Panel2);
-            DrawText(_statusMessage, 38, 60, 12, Color.White);
+            DrawText(_statusMessage, 38, 60, 12, Colors.White);
         }
     }
 
@@ -1289,7 +1289,7 @@ public partial class GameRoot : Control
         DrawBrand(54);
         DrawText("THE RHYTHM", 220, 380, 15, Cyan, HorizontalAlignment.Center);
         DrawText("IS YOURS", 220, 412, 15, Pink, HorizontalAlignment.Center);
-        DrawText("BEAT", 220, 500, 76, Color.White, HorizontalAlignment.Center);
+        DrawText("BEAT", 220, 500, 76, Colors.White, HorizontalAlignment.Center);
         DrawText("FORGE", 220, 570, 76, Cyan, HorizontalAlignment.Center);
         DrawRect(new Rect2(66, 615, 308, 2), new Color(Cyan, 0.75f));
         DrawText("TAP INTO THE FREQUENCY", 220, 655, 12, TextMuted, HorizontalAlignment.Center);
@@ -1300,7 +1300,7 @@ public partial class GameRoot : Control
 
     private void DrawBrand(float y)
     {
-        DrawText("BEAT", 24, y, 20, Color.White);
+        DrawText("BEAT", 24, y, 20, Colors.White);
         DrawText("FORGE", 81, y, 20, Cyan);
         DrawText("/ RHYTHM SYSTEM", 172, y, 9, TextMuted);
         DrawRect(new Rect2(24, y + 15, 392, 1), new Color(Cyan, 0.24f));
@@ -1309,7 +1309,7 @@ public partial class GameRoot : Control
     private void DrawSongSelect()
     {
         DrawBrand(52);
-        DrawText("SONG SELECT", 24, 128, 30, Color.White);
+        DrawText("SONG SELECT", 24, 128, 30, Colors.White);
         DrawText("ESCOLHA SUA PRÓXIMA SEQUÊNCIA", 24, 153, 10, TextMuted);
         DrawText(_showFavoritesOnly ? "★ FAVORITOS" : "TODAS AS FAIXAS", 416, 171, 9, Cyan, HorizontalAlignment.Right);
 
@@ -1332,7 +1332,7 @@ public partial class GameRoot : Control
             DrawRect(new Rect2(22, y, 396, 96), selected ? new Color(0.10f, 0.19f, 0.29f) : Panel);
             DrawRect(new Rect2(22, y, 4, 96), selected ? Cyan : new Color(0.24f, 0.31f, 0.47f));
             DrawCoverMark(new Rect2(38, y + 14, 68, 68), i, track.Cover);
-            DrawText(track.Meta.Title.ToUpperInvariant(), 120, y + 36, 15, Color.White);
+            DrawText(track.Meta.Title.ToUpperInvariant(), 120, y + 36, 15, Colors.White);
             DrawText(track.Meta.Artist, 120, y + 55, 9, TextMuted);
             string bpmText = track.Meta.Bpm > 0 ? track.Meta.Bpm.ToString("0.0") + " BPM" : "BPM A ANALISAR";
             DrawText(bpmText + "  ·  " + FormatDuration(track.Meta.DurationMs), 120, y + 77, 9, Cyan);
@@ -1346,9 +1346,9 @@ public partial class GameRoot : Control
             DrawText(_showFavoritesOnly ? "NENHUMA FAVORITA — TOQUE NA ESTRELA DE UMA FAIXA" : "IMPORTAR UMA MÚSICA PARA COMEÇAR", 220, 337, 10, TextMuted, HorizontalAlignment.Center);
 
         DrawRect(new Rect2(22, 510, 396, 44), Panel2);
-        DrawText("‹  ANTERIOR", 105, 538, 9, _songListPage > 0 ? Color.White : TextMuted, HorizontalAlignment.Center);
+        DrawText("‹  ANTERIOR", 105, 538, 9, _songListPage > 0 ? Colors.White : TextMuted, HorizontalAlignment.Center);
         DrawText((Math.Min(_songListPage + 1, pageCount)).ToString() + " / " + pageCount.ToString(), 220, 538, 9, Cyan, HorizontalAlignment.Center);
-        DrawText("PRÓXIMA  ›", 335, 538, 9, _songListPage + 1 < pageCount ? Color.White : TextMuted, HorizontalAlignment.Center);
+        DrawText("PRÓXIMA  ›", 335, 538, 9, _songListPage + 1 < pageCount ? Colors.White : TextMuted, HorizontalAlignment.Center);
 
         DrawText("DIFFICULTY", 24, 592, 11, TextMuted);
         TrackRuntime? selectedTrackForChips = _trackCount > 0 ? _tracks[Math.Clamp(_selectedTrack, 0, _trackCount - 1)] : null;
@@ -1357,7 +1357,7 @@ public partial class GameRoot : Control
             Rect2 chip = new(21 + i * 101, 610, 94, 64);
             DrawRect(chip, i == _selectedDifficulty ? new Color(0.13f, 0.32f, 0.40f) : Panel);
             DrawRect(new Rect2(chip.Position.X, chip.Position.Y + 60, chip.Size.X, 4), i == _selectedDifficulty ? LaneColors[i] : new Color(0.23f, 0.28f, 0.39f));
-            DrawText(DifficultyNames[i].ToUpperInvariant(), chip.Position.X + 47, 638, 9, i == _selectedDifficulty ? Color.White : TextMuted, HorizontalAlignment.Center);
+            DrawText(DifficultyNames[i].ToUpperInvariant(), chip.Position.X + 47, 638, 9, i == _selectedDifficulty ? Colors.White : TextMuted, HorizontalAlignment.Center);
             int level = selectedTrackForChips != null && selectedTrackForChips.Chart.Difficulties.TryGetValue(DifficultyNames[i], out DifficultyChart? d)
                 ? d.Level : new[] { 2, 5, 9, 12 }[i];
             DrawText("LV " + level, chip.Position.X + 47, 657, 8, TextMuted, HorizontalAlignment.Center);
@@ -1389,11 +1389,11 @@ public partial class GameRoot : Control
     {
         if (_currentTrack == null || _currentChart == null || _stats == null) return;
         DrawRect(new Rect2(0, 0, 440, 960), new Color(0.025f, 0.038f, 0.078f));
-        DrawText(_currentTrack.Meta.Title.ToUpperInvariant(), 22, 48, 14, Color.White);
+        DrawText(_currentTrack.Meta.Title.ToUpperInvariant(), 22, 48, 14, Colors.White);
         DrawText(DifficultyNames[_selectedDifficulty].ToUpperInvariant() + "  ·  " + _currentTrack.Meta.Bpm.ToString("0.0") + " BPM", 22, 69, 9, TextMuted);
         if (_currentTrack.Chart.Analysis.AutomaticChart && !_currentTrack.Chart.Analysis.ManuallyVerified)
             DrawText("MAPA AUTOMÁTICO · NÃO REVISADO", 22, 91, 8, new Color(TextMuted, 0.9f));
-        DrawText(_stats.Score.ToString("00000000"), 220, 125, 25, Color.White, HorizontalAlignment.Center);
+        DrawText(_stats.Score.ToString("00000000"), 220, 125, 25, Colors.White, HorizontalAlignment.Center);
         DrawText("SCORE", 220, 145, 8, TextMuted, HorizontalAlignment.Center);
         DrawText(_stats.Combo.ToString() + "×", 220, 207, 43, _stats.Combo > 0 ? Cyan : TextMuted, HorizontalAlignment.Center);
         DrawText("COMBO", 220, 226, 8, TextMuted, HorizontalAlignment.Center);
@@ -1424,8 +1424,8 @@ public partial class GameRoot : Control
             Vector2 center = new(laneLeft + shockLane * laneWidth + laneWidth / 2, lineY + 1);
             float radius = 10 + age * 0.11f;
             DrawCircle(center, radius, new Color(LaneColors[_shockLanes[shock]], fade * _shockStrength[shock]), false, 2.0f, true);
-            DrawLine(center + new Vector2(-radius, -4), center + new Vector2(-radius - 7, -11), new Color(Color.White, fade), 1.2f, true);
-            DrawLine(center + new Vector2(radius, -4), center + new Vector2(radius + 7, -11), new Color(Color.White, fade), 1.2f, true);
+            DrawLine(center + new Vector2(-radius, -4), center + new Vector2(-radius - 7, -11), new Color(Colors.White, fade), 1.2f, true);
+            DrawLine(center + new Vector2(radius, -4), center + new Vector2(radius + 7, -11), new Color(Colors.White, fade), 1.2f, true);
         }
         DrawText("JUDGMENT LINE", 220, lineY + 37, 8, TextMuted, HorizontalAlignment.Center);
 
@@ -1451,9 +1451,9 @@ public partial class GameRoot : Control
             else
             {
                 DrawRect(new Rect2(x, y, width, 17), new Color(color, visual.Alpha));
-                DrawRect(new Rect2(x + 4, y + 2, width - 8, 2), new Color(Color.White, 0.75f * visual.Alpha));
-                if (note.Type == "flick") DrawText("↟", x + width / 2, y + 15, 15, Color.White, HorizontalAlignment.Center);
-                else if (note.Type == "slide") DrawText("↗", x + width / 2, y + 15, 14, Color.White, HorizontalAlignment.Center);
+                DrawRect(new Rect2(x + 4, y + 2, width - 8, 2), new Color(Colors.White, 0.75f * visual.Alpha));
+                if (note.Type == "flick") DrawText("↟", x + width / 2, y + 15, 15, Colors.White, HorizontalAlignment.Center);
+                else if (note.Type == "slide") DrawText("↗", x + width / 2, y + 15, 14, Colors.White, HorizontalAlignment.Center);
             }
         }
 
@@ -1478,7 +1478,7 @@ public partial class GameRoot : Control
     private void DrawPauseOverlay()
     {
         DrawRect(new Rect2(0, 0, 440, 960), new Color(0.01f, 0.02f, 0.05f, 0.82f));
-        DrawText("PAUSADO", 220, 370, 36, Color.White, HorizontalAlignment.Center);
+        DrawText("PAUSADO", 220, 370, 36, Colors.White, HorizontalAlignment.Center);
         DrawText("O RITMO ESPERA POR VOCÊ", 220, 400, 10, TextMuted, HorizontalAlignment.Center);
         DrawButton(new Rect2(44, 465, 352, 76), "CONTINUAR", Cyan);
         DrawButton(new Rect2(44, 575, 352, 64), "VOLTAR AO CATÁLOGO", Panel2, TextMuted);
@@ -1488,17 +1488,17 @@ public partial class GameRoot : Control
     {
         DrawRect(new Rect2(0, 0, 440, 960), new Color(0.01f, 0.02f, 0.05f, 0.72f));
         DrawText(_countdownValue > 0 ? _countdownValue.ToString() : "GO!", 220, 500, 92, Cyan, HorizontalAlignment.Center);
-        DrawText("PREPARE-SE", 220, 555, 12, Color.White, HorizontalAlignment.Center);
+        DrawText("PREPARE-SE", 220, 555, 12, Colors.White, HorizontalAlignment.Center);
     }
 
     private void DrawResults()
     {
         if (_stats == null || _currentTrack == null) return;
         DrawBrand(52);
-        DrawText("RESULTS", 24, 132, 32, Color.White);
-        DrawText(_stats.Rank, 220, 270, 82, _stats.Rank.StartsWith('S') ? Cyan : Color.White, HorizontalAlignment.Center);
+        DrawText("RESULTS", 24, 132, 32, Colors.White);
+        DrawText(_stats.Rank, 220, 270, 82, _stats.Rank.StartsWith('S') ? Cyan : Colors.White, HorizontalAlignment.Center);
         DrawText("FINAL RANK", 220, 298, 9, TextMuted, HorizontalAlignment.Center);
-        DrawText(_stats.Score.ToString("N0"), 220, 365, 33, Color.White, HorizontalAlignment.Center);
+        DrawText(_stats.Score.ToString("N0"), 220, 365, 33, Colors.White, HorizontalAlignment.Center);
         DrawText("SCORE", 220, 389, 9, TextMuted, HorizontalAlignment.Center);
         DrawText(_stats.Accuracy.ToString("0.00") + "% ACCURACY", 220, 430, 17, Cyan, HorizontalAlignment.Center);
         DrawText("MAX COMBO  " + _stats.MaxCombo + "×", 220, 458, 12, TextMuted, HorizontalAlignment.Center);
@@ -1506,7 +1506,7 @@ public partial class GameRoot : Control
         DrawRect(new Rect2(24, 488, 392, 112), Panel);
         string[] labels = { "FORGED", "PERFECT", "GREAT", "GOOD", "MISS" };
         int[] values = { _stats.Forged, _stats.Perfect, _stats.Great, _stats.Good, _stats.Miss };
-        Color[] colors = { Cyan, Color.White, Violet, Lime, Pink };
+        Color[] colors = { Cyan, Colors.White, Violet, Lime, Pink };
         for (int i = 0; i < labels.Length; i++)
         {
             float x = 24 + i * 78.4f + 39;
@@ -1515,7 +1515,7 @@ public partial class GameRoot : Control
         }
         DrawText("TIMING DISTRIBUTION", 24, 640, 10, TextMuted);
         DrawRect(new Rect2(24, 656, 392, 105), new Color(0.045f, 0.065f, 0.11f));
-        DrawLine(new Vector2(220, 663), new Vector2(220, 752), new Color(Color.White, 0.35f), 1);
+        DrawLine(new Vector2(220, 663), new Vector2(220, 752), new Color(Colors.White, 0.35f), 1);
         DrawText("EARLY", 32, 675, 8, Violet);
         DrawText("LATE", 408, 675, 8, Pink, HorizontalAlignment.Right);
         for (int i = 0; i < _stats.TimingSampleCount; i++)
@@ -1531,7 +1531,7 @@ public partial class GameRoot : Control
     private void DrawCalibration()
     {
         DrawBrand(52);
-        DrawText("AUDIO / VISUAL", 24, 145, 29, Color.White);
+        DrawText("AUDIO / VISUAL", 24, 145, 29, Colors.White);
         DrawText("CALIBRAÇÃO DE LATÊNCIA", 24, 173, 10, TextMuted);
         long pulseAge = _lastCalibrationPulseMs == 0 ? long.MaxValue : NowMs() - _lastCalibrationPulseMs;
         float pulse = pulseAge >= 240 ? 0.0f : Math.Clamp(1.0f - pulseAge / 240.0f, 0.0f, 1.0f);
@@ -1540,15 +1540,15 @@ public partial class GameRoot : Control
         DrawCircle(new Vector2(220, 435), 22, Cyan);
         int recordedCount = 0;
         for (int i = 0; i < _calibrationRecorded.Length; i++) if (_calibrationRecorded[i]) recordedCount++;
-        DrawText(_calibrationDone ? "OK" : recordedCount.ToString("00") + " / 16", 220, 555, 27, Color.White, HorizontalAlignment.Center);
+        DrawText(_calibrationDone ? "OK" : recordedCount.ToString("00") + " / 16", 220, 555, 27, Colors.White, HorizontalAlignment.Center);
         string calibrationPrompt = _calibrationDone ? "OFFSET ESTIMADO E SALVO"
             : _calibrationBeat >= 16 && _calibrationRecorded[15] ? "BATIDAS INCOMPLETAS — TOQUE PARA REPETIR"
             : "TOQUE NO PULSO VISUAL / SONORO";
         DrawText(calibrationPrompt, 220, 590, 9, TextMuted, HorizontalAlignment.Center);
         DrawText("OFFSET MANUAL", 220, 674, 9, TextMuted, HorizontalAlignment.Center);
-        DrawButton(new Rect2(76, 688, 76, 48), "− 1", Panel2, Color.White);
+        DrawButton(new Rect2(76, 688, 76, 48), "− 1", Panel2, Colors.White);
         DrawText(_save.Settings.UserOffsetMs.ToString("+0.0;-0.0;0.0") + " ms", 220, 719, 22, Cyan, HorizontalAlignment.Center);
-        DrawButton(new Rect2(288, 688, 76, 48), "+ 1", Panel2, Color.White);
+        DrawButton(new Rect2(288, 688, 76, 48), "+ 1", Panel2, Colors.White);
         DrawText("A calibração é uma estimativa do caminho de entrada. Repita", 220, 779, 9, TextMuted, HorizontalAlignment.Center);
         DrawText("com o fone que pretende usar durante as partidas.", 220, 796, 9, TextMuted, HorizontalAlignment.Center);
         DrawButton(new Rect2(24, 866, 392, 54), "VOLTAR", Panel2, TextMuted);
@@ -1557,7 +1557,7 @@ public partial class GameRoot : Control
     private void DrawSettings()
     {
         DrawBrand(52);
-        DrawText("CONFIGURAÇÕES", 24, 133, 30, Color.White);
+        DrawText("CONFIGURAÇÕES", 24, 133, 30, Colors.White);
         DrawText("MODIFICADORES E RESPOSTA DO JOGO", 24, 160, 9, TextMuted);
         DrawSettingRow(185, "SCROLL SPEED", _save.Settings.ScrollSpeed.ToString("0.00") + "×", "TOQUE ESQ / DIR PARA AJUSTAR");
         DrawSettingRow(259, "MIRROR", _save.Settings.Mirror ? "ON" : "OFF", "INVERTE A ORDEM DAS PISTAS");
@@ -1574,7 +1574,7 @@ public partial class GameRoot : Control
     private void DrawSettingRow(float y, string title, string value, string subtitle)
     {
         DrawRect(new Rect2(24, y, 392, 68), Panel);
-        DrawText(title, 40, y + 28, 13, Color.White);
+        DrawText(title, 40, y + 28, 13, Colors.White);
         DrawText(value, 400, y + 30, 15, Cyan, HorizontalAlignment.Right);
         DrawText(subtitle, 40, y + 54, 8, TextMuted);
     }
@@ -1582,7 +1582,7 @@ public partial class GameRoot : Control
     private void DrawButton(Rect2 rect, string label, Color fill, Color? textColor = null)
     {
         DrawRect(rect, fill);
-        DrawRect(new Rect2(rect.Position.X, rect.Position.Y, rect.Size.X, 2), new Color(Color.White, 0.22f));
+        DrawRect(new Rect2(rect.Position.X, rect.Position.Y, rect.Size.X, 2), new Color(Colors.White, 0.22f));
         DrawText(label, rect.Position.X + rect.Size.X / 2, rect.Position.Y + rect.Size.Y / 2 + 5, 13, textColor ?? Ink, HorizontalAlignment.Center);
     }
 
