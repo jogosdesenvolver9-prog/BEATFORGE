@@ -1,0 +1,186 @@
+name: BEATFORGE Android ARM64
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [ main, master ]
+  push:
+    branches: [ main, master ]
+    paths:
+      - '**.cs'
+      - '**.cpp'
+      - '**.hpp'
+      - '**.bfchart'
+      - 'project.godot'
+      - 'BeatForge.csproj'
+      - 'Native/**'
+      - 'Assets/**'
+      - 'ASSET_MANIFEST.json'
+      - '.gitignore'
+      - 'Scenes/**'
+      - 'Shaders/**'
+      - 'export_presets.cfg'
+      - 'tools/**'
+      - 'tests/**'
+      - '.github/workflows/build-android.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Prepare build log directory
+        run: mkdir -p build
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK and NDK
+        run: |
+          yes | sdkmanager --licenses >/dev/null
+          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0" "cmake;3.10.2.4988404" "ndk;23.2.8568313"
+          echo "ANDROID_HOME=$ANDROID_SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_ROOT=$ANDROID_SDK_ROOT/ndk/23.2.8568313" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_HOME=$ANDROID_SDK_ROOT/ndk/23.2.8568313" >> "$GITHUB_ENV"
+
+      - name: Configure Godot Android export paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.config/godot"
+          cat > "$HOME/.config/godot/editor_settings-4.tres" <<EOF
+          [gd_resource type="EditorSettings" format=3]
+          [resource]
+          export/android/java_sdk_path = "$JAVA_HOME"
+          export/android/android_sdk_path = "$ANDROID_SDK_ROOT"
+          EOF
+          test -x "$JAVA_HOME/bin/java"
+          test -x "$ANDROID_SDK_ROOT/platform-tools/adb"
+
+      - name: Install native build tools
+        run: |
+          python3 -m pip install --user scons
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.local/bin:$PATH"
+          sudo apt-get update
+          sudo apt-get install -y clang build-essential unzip wget ffmpeg
+          python3 --version
+          scons --version
+
+      - name: Download Godot 4.4.1 .NET editor and export templates
+        run: |
+          mkdir -p "$HOME/godot" "$HOME/.local/share/godot/export_templates/4.4.1.stable.mono"
+          wget -q https://github.com/godotengine/godot-builds/releases/download/4.4.1-stable/Godot_v4.4.1-stable_mono_linux_x86_64.zip -O /tmp/godot.zip
+          unzip -q /tmp/godot.zip -d "$HOME/godot"
+          wget -q https://github.com/godotengine/godot-builds/releases/download/4.4.1-stable/Godot_v4.4.1-stable_mono_export_templates.tpz -O /tmp/templates.tpz
+          mkdir -p /tmp/godot_templates
+          unzip -q /tmp/templates.tpz -d /tmp/godot_templates
+          cp -R /tmp/godot_templates/templates/. "$HOME/.local/share/godot/export_templates/4.4.1.stable.mono/"
+          GODOT_BIN=$(find "$HOME/godot" -maxdepth 3 -type f -name 'Godot*mono*.x86_64' -print -quit)
+          test -n "$GODOT_BIN" || { echo "Godot .NET executable not found"; find "$HOME/godot" -maxdepth 4 -type f -print; exit 1; }
+          chmod +x "$GODOT_BIN"
+          echo "Godot executable: $GODOT_BIN"
+          "$GODOT_BIN" --version
+          echo "GODOT_BIN=$GODOT_BIN" >> "$GITHUB_ENV"
+
+      - name: Verify source assets, manifest, catalog and charts
+        run: |
+          set -euo pipefail
+          python3 tools/verify_assets.py | tee build/asset-verification.log
+          python3 tools/validate_charts.py | tee build/chart-validation.log
+
+      - name: Fetch Godot C++ bindings (pinned 4.4 stable)
+        run: git clone --depth 1 --branch godot-4.4-stable https://github.com/godotengine/godot-cpp.git Native/godot-cpp
+
+      - name: Run native DSP unit test
+        run: |
+          set -euo pipefail
+          bash tests/run_dsp_core_test.sh 2>&1 | tee build/dsp-core-test.log
+
+      - name: Run pure C# gameplay and calibration tests
+        run: |
+          set -euo pipefail
+          dotnet test tests/BeatForge.Tests/BeatForge.Tests.csproj --configuration Release --logger "console;verbosity=normal" 2>&1 | tee build/dotnet-tests.log
+
+      - name: Compile Linux editor DSP extension
+        working-directory: Native
+        run: |
+          set -euo pipefail
+          scons platform=linux target=template_debug arch=x86_64 2>&1 | tee ../build/native-linux-debug.log
+          scons platform=linux target=template_release arch=x86_64 2>&1 | tee ../build/native-linux-release.log
+
+      - name: Compile Android ARM64 DSP extension
+        working-directory: Native
+        run: |
+          set -euo pipefail
+          scons platform=android target=template_release arch=arm64 2>&1 | tee ../build/native-android-release.log
+          scons platform=android target=template_debug arch=arm64 2>&1 | tee ../build/native-android-debug.log
+
+      - name: Import and validate Godot project
+        run: |
+          set -euo pipefail
+          "$GODOT_BIN" --headless --editor --path . --import --quit 2>&1 | tee build/godot-import.log
+          "$GODOT_BIN" --headless --editor --path . --build-solutions --quit 2>&1 | tee build/godot-build-solutions.log
+
+      - name: Validate C# project
+        run: |
+          set -euo pipefail
+          dotnet build BeatForge.csproj --configuration Release 2>&1 | tee build/dotnet-build.log
+
+      - name: Headless runtime smoke test
+        run: |
+          set -euo pipefail
+          "$GODOT_BIN" --headless --path . --quit-after 5 2>&1 | tee build/godot-smoke-test.log
+
+      - name: Create ephemeral debug keystore for test APK
+        run: |
+          set -euo pipefail
+          keytool -genkeypair -noprompt -keystore "$RUNNER_TEMP/beatforge-debug.keystore" \
+            -storepass android -keypass android -alias androiddebugkey \
+            -dname "CN=Android Debug,O=BeatForge,C=US" -keyalg RSA -keysize 2048 -validity 10000
+          echo "GODOT_ANDROID_KEYSTORE_DEBUG_PATH=$RUNNER_TEMP/beatforge-debug.keystore" >> "$GITHUB_ENV"
+          echo "GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey" >> "$GITHUB_ENV"
+          echo "GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android" >> "$GITHUB_ENV"
+
+      - name: Export signed Android test APK
+        run: |
+          set -euo pipefail
+          mkdir -p build
+          "$GODOT_BIN" --headless --verbose --path . --export-debug "Android ARM64" build/BEATFORGE-Android-arm64-debug.apk 2>&1 | tee build/android-export.log
+
+      - name: Inspect APK contents and embedded project resources
+        run: |
+          set -euo pipefail
+          APK=build/BEATFORGE-Android-arm64-debug.apk
+          test -s "$APK"
+          unzip -l "$APK" | tee build/apk-contents.txt
+          python3 tools/verify_apk.py "$APK" | tee build/apk-resource-verification.log
+          sha256sum "$APK" | tee build/apk-sha256.txt
+
+      - name: Upload APK and verification logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: BEATFORGE-Android-arm64-debug-and-logs
+          path: |
+            build/BEATFORGE-Android-arm64-debug.apk
+            build/apk-contents.txt
+            build/apk-sha256.txt
+            build/*.log
+          if-no-files-found: warn
