@@ -735,8 +735,13 @@ public partial class GameRoot : Control
         UpdateHolds(songMs);
         if (_stats.Integrity <= 0 && !_save.Settings.NoFail) FinishSong();
         else if (_finishGraceDeadlineMs > 0 && NowMs() >= _finishGraceDeadlineMs) FinishSong();
-        _beatPulse = BeatGrid.Pulse(songMs, _currentChart.Track.Bpm, _currentChart.Analysis.PhaseOffsetMs);
-        _beatIndex = BeatGrid.BeatIndex(songMs, _currentChart.Track.Bpm, _currentChart.Analysis.PhaseOffsetMs);
+        // _currentChart is the selected DifficultyChart (notes only).
+        // Tempo/analysis metadata belongs to the selected TrackRuntime.Chart document.
+        ChartDocument activeDocument = _currentTrack.Chart;
+        double beatBpm = activeDocument.Track.Bpm;
+        double beatPhaseOffsetMs = activeDocument.Analysis.PhaseOffsetMs;
+        _beatPulse = BeatGrid.Pulse(songMs, beatBpm, beatPhaseOffsetMs);
+        _beatIndex = BeatGrid.BeatIndex(songMs, beatBpm, beatPhaseOffsetMs);
         _energyPulse = Math.Max(_energyPulse * 0.92f, FindUpcomingAccent(songMs));
     }
 
