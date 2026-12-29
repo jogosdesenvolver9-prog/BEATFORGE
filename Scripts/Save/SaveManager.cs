@@ -2,6 +2,7 @@ using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Godot;
+using FileAccess = System.IO.FileAccess;
 
 namespace BeatForge.Save;
 
