@@ -82,11 +82,18 @@ jobs:
 
       - name: Install native build tools
         run: |
+          set -euo pipefail
           python3 -m pip install --user scons
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
           export PATH="$HOME/.local/bin:$PATH"
-          sudo apt-get update
-          sudo apt-get install -y clang build-essential unzip wget ffmpeg
+          # ubuntu-22.04 hosted runners already ship the compiler and archive tools;
+          # verify them instead of refreshing apt indexes during every Android build.
+          command -v clang++
+          command -v g++
+          command -v make
+          command -v unzip
+          command -v wget
+          command -v ffmpeg
           python3 --version
           scons --version
 
