@@ -122,15 +122,15 @@ jobs:
         working-directory: Native
         run: |
           set -euo pipefail
-          scons platform=linux target=template_debug arch=x86_64 2>&1 | tee ../build/native-linux-debug.log
-          scons platform=linux target=template_release arch=x86_64 2>&1 | tee ../build/native-linux-release.log
+          scons -j2 platform=linux target=template_debug arch=x86_64 2>&1 | tee ../build/native-linux-debug.log
+          scons -j2 platform=linux target=template_release arch=x86_64 2>&1 | tee ../build/native-linux-release.log
 
       - name: Compile Android ARM64 DSP extension
         working-directory: Native
         run: |
           set -euo pipefail
-          scons platform=android target=template_release arch=arm64 2>&1 | tee ../build/native-android-release.log
-          scons platform=android target=template_debug arch=arm64 2>&1 | tee ../build/native-android-debug.log
+          scons -j2 platform=android target=template_release arch=arm64 2>&1 | tee ../build/native-android-release.log
+          scons -j2 platform=android target=template_debug arch=arm64 2>&1 | tee ../build/native-android-debug.log
 
       - name: Import and validate Godot project
         run: |
