@@ -137,6 +137,7 @@ jobs:
           python3 tools/calibrate_chart_offsets.py --self-test
           python3 tools/calibrate_chart_offsets.py --output Assets/AudioAlignment.json --report build/chart-alignment-report.json
           python3 -m json.tool Assets/AudioAlignment.json >/dev/null
+          python3 tools/verify_audio_alignment.py | tee build/audio-alignment-verification.log
 
       - name: Fetch Godot C++ bindings (pinned 4.4 stable)
         run: git clone --depth 1 --branch godot-4.4-stable https://github.com/godotengine/godot-cpp.git Native/godot-cpp
