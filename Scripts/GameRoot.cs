@@ -67,7 +67,6 @@ public partial class GameRoot : Control
     private ShaderMaterial? _ambientMaterial;
     private float _beatPulse;
     private long _beatIndex;
-    private readonly long[] _calibrationPulseTimes = new long[16];
     private bool[] _judged = Array.Empty<bool>();
     private bool[] _holdStarted = Array.Empty<bool>();
     private readonly int[] _holdIndexByFinger = new int[16];
@@ -1116,7 +1115,7 @@ public partial class GameRoot : Control
         {
             double ratio = Math.Clamp((p.X - 85.0) / 270.0, 0.0, 1.0);
             _save.Settings.UserOffsetMs = Math.Round(-300.0 + ratio * 600.0, 1);
-            _conductor!.UserOffsetMs = _save.Settings.UserOffsetMs + (_currentTrack?.Chart.Track.AudioOffsetMs ?? 0);
+            _conductor!.UserOffsetMs = EffectiveAudioOffsetMs;
             changed = true;
         }
         else if (p.Y >= 730 && p.Y <= 820)
