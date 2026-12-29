@@ -99,18 +99,24 @@ jobs:
           "$GODOT_BIN" --version
           echo "GODOT_BIN=$GODOT_BIN" >> "$GITHUB_ENV"
 
-      - name: Install Android Gradle build template
+      - name: Normalize Godot Mono Android export templates
         shell: bash
         run: |
           set -euo pipefail
-          TEMPLATE="$HOME/.local/share/godot/export_templates/4.4.1.stable.mono/android_source.zip"
-          test -s "$TEMPLATE" || { echo "Missing Android Gradle source template: $TEMPLATE"; find "$HOME/.local/share/godot/export_templates" -maxdepth 3 -type f -print; exit 1; }
-          mkdir -p android/build
-          unzip -q "$TEMPLATE" -d android/build
-          printf '4.4.1.stable.mono\\n' > android/.build_version
-          chmod +x android/build/gradlew
-          test -f android/build/gradlew
-          test -s android/build/build.gradle
+          TEMPLATE_DIR="$HOME/.local/share/godot/export_templates/4.4.1.stable.mono"
+          # The official Mono TPZ names its platform templates android_mono*.apk.
+          # Godot's Mono export preset looks up the standard android_debug/release names.
+          test -s "$TEMPLATE_DIR/android_source.zip"
+          if [ ! -s "$TEMPLATE_DIR/android_debug.apk" ] && [ -s "$TEMPLATE_DIR/android_monoDebug.apk" ]; then
+            cp "$TEMPLATE_DIR/android_monoDebug.apk" "$TEMPLATE_DIR/android_debug.apk"
+          fi
+          if [ ! -s "$TEMPLATE_DIR/android_release.apk" ] && [ -s "$TEMPLATE_DIR/android_monoRelease.apk" ]; then
+            cp "$TEMPLATE_DIR/android_monoRelease.apk" "$TEMPLATE_DIR/android_release.apk"
+          fi
+          test -s "$TEMPLATE_DIR/android_debug.apk"
+          test -s "$TEMPLATE_DIR/android_release.apk"
+          echo "Verified Mono Android templates:"
+          ls -lh "$TEMPLATE_DIR"/android_{debug,release}.apk "$TEMPLATE_DIR"/android_source.zip
 
       - name: Verify source assets, manifest, catalog and charts
         run: |
