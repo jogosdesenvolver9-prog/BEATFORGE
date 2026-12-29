@@ -39,7 +39,8 @@ public partial class GameRoot : Control
     private int _songListPage;
     private const int VisibleSongRows = 3;
     private readonly AudioStreamPlayer _sfxPlayer = new();
-    private readonly AudioStreamPlayer _hitPlayer = new();
+    private readonly AudioStreamPlayer[] _hitPlayers = new AudioStreamPlayer[8];
+    private int _hitCursor;
     private AudioEffectSpectrumAnalyzerInstance? _spectrumInstance;
     private ColorRect? _judgmentFx;
     private ShaderMaterial? _judgmentMaterial;
@@ -75,6 +76,8 @@ public partial class GameRoot : Control
     private double _feedbackUntilMs;
     private long _countdownStartMs;
     private int _countdownValue;
+    private bool _countdownStartsTrack;
+    private int _nextMissIndex;
     private long _lastCalibrationPulseMs;
     private long _calibrationNextPulseMs;
     private int _calibrationBeat;
@@ -115,7 +118,6 @@ public partial class GameRoot : Control
         AddChild(_musicPlayer);
         _musicPlayer.Finished += OnMusicFinished;
         AddChild(_sfxPlayer);
-        AddChild(_hitPlayer);
         foreach (AudioStreamPlayer preview in _previewPlayers) AddChild(preview);
         _musicPlayer.VolumeDb = Mathf.LinearToDb(Mathf.Max(0.001f, _save.Settings.MusicVolume));
         _sfxPlayer.VolumeDb = Mathf.LinearToDb(Mathf.Max(0.001f, _save.Settings.SfxVolume));
@@ -123,8 +125,13 @@ public partial class GameRoot : Control
         AudioStream? click = GD.Load<AudioStream>("res://Assets/Sfx/calibration_click.wav");
         if (click != null) _sfxPlayer.Stream = click;
         AudioStream? hit = GD.Load<AudioStream>("res://Assets/Sfx/hit.wav");
-        if (hit != null) _hitPlayer.Stream = hit;
-        _hitPlayer.VolumeDb = Mathf.LinearToDb(Mathf.Max(0.001f, _save.Settings.SfxVolume));
+        for (int i = 0; i < _hitPlayers.Length; i++)
+        {
+            AudioStreamPlayer player = new() { Stream = hit };
+            AddChild(player);
+            player.VolumeDb = Mathf.LinearToDb(Mathf.Max(0.001f, _save.Settings.SfxVolume));
+            _hitPlayers[i] = player;
+        }
         SetupSpectrumAnalyzer();
         SetupJudgmentShader();
 
@@ -149,12 +156,27 @@ public partial class GameRoot : Control
         else if (_screen == Screen.Countdown)
         {
             long elapsed = NowMs() - _countdownStartMs;
-            _countdownValue = Math.Max(0, 3 - (int)(elapsed / 1000));
-            if (elapsed >= 3000)
+            if (_countdownStartsTrack)
             {
-                _conductor?.Resume();
-                _screen = Screen.Gameplay;
-                _countdownValue = 0;
+                _countdownValue = Math.Max(0, 2 - (int)(elapsed / 1000));
+                if (elapsed >= 2000 && _currentTrack?.Audio != null)
+                {
+                    _conductor?.Play(_currentTrack.Audio, 0, _save.Settings.Overclock ? 1.25f : 1.0f);
+                    _countdownStartsTrack = false;
+                    _screen = Screen.Gameplay;
+                    _countdownValue = 0;
+                    ApplyHaptics(20);
+                }
+            }
+            else
+            {
+                _countdownValue = Math.Max(0, 3 - (int)(elapsed / 1000));
+                if (elapsed >= 3000)
+                {
+                    _conductor?.Resume();
+                    _screen = Screen.Gameplay;
+                    _countdownValue = 0;
+                }
             }
         }
         else if (_screen == Screen.Calibration) UpdateCalibrationPulse();
@@ -195,9 +217,9 @@ public partial class GameRoot : Control
     private void UpdateSpectrumReactiveFx()
     {
         if (_spectrumInstance == null) return;
-        Vector2 sub = _spectrumInstance.GetMagnitudeForFrequencyRange(35.0f, 140.0f);
+        Vector2 sub = _spectrumInstance.GetMagnitudeForFrequencyRange(20.0f, 150.0f);
         Vector2 mid = _spectrumInstance.GetMagnitudeForFrequencyRange(140.0f, 2400.0f);
-        Vector2 high = _spectrumInstance.GetMagnitudeForFrequencyRange(2400.0f, 10000.0f);
+        Vector2 high = _spectrumInstance.GetMagnitudeForFrequencyRange(2000.0f, 8000.0f);
         float bass = Math.Clamp((sub.X + sub.Y) * 2.8f, 0.0f, 1.0f);
         float mids = Math.Clamp((mid.X + mid.Y) * 1.8f, 0.0f, 1.0f);
         float treble = Math.Clamp((high.X + high.Y) * 1.4f, 0.0f, 1.0f);
@@ -613,13 +635,16 @@ public partial class GameRoot : Control
         _finishGraceDeadlineMs = 0;
         _notePool.ReleaseAll();
         _nextSpawnIndex = 0;
+        _nextMissIndex = 0;
         float scoreMultiplier = _save.Settings.Overclock ? 0.8f : 1.0f;
         _stats = new SessionStats(_currentChart.Notes.Count, scoreMultiplier);
         _conductor.UserOffsetMs = _save.Settings.UserOffsetMs + _currentTrack.Chart.Track.AudioOffsetMs;
-        _conductor.Play(_currentTrack.Audio, 0, _save.Settings.Overclock ? 1.25f : 1.0f);
-        _screen = Screen.Gameplay;
+        _conductor.Stop();
+        _countdownStartsTrack = true;
+        _countdownStartMs = NowMs();
+        _countdownValue = 2;
+        _screen = Screen.Countdown;
         _feedback = "";
-        ApplyHaptics(20);
     }
 
     private void UpdateGameplay()
