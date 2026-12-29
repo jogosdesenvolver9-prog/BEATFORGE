@@ -12,12 +12,12 @@ public sealed class AudioConductor
 {
     private readonly AudioStreamPlayer _player;
     private double _cachedOutputLatencySeconds;
-    private long _lastLatencyRefreshMs;
+    private ulong _lastLatencyRefreshMs;
     private double _lastSongTimeMs;
     private double _pausedSongTimeMs;
     private bool _clockPaused;
     private bool _startupClockArmed;
-    private long _playRequestedAtUsec;
+    private ulong _playRequestedAtUsec;
     private double _startupDelayMs;
     private double _startupSongPositionMs;
 
@@ -126,7 +126,7 @@ public sealed class AudioConductor
 
     private void RefreshOutputLatency(bool force)
     {
-        long now = Time.GetTicksMsec();
+        ulong now = Time.GetTicksMsec();
         if (!force && now - _lastLatencyRefreshMs < 3000) return;
         _cachedOutputLatencySeconds = Math.Max(0.0, AudioServer.GetOutputLatency());
         _lastLatencyRefreshMs = now;
