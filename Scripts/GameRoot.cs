@@ -63,6 +63,8 @@ public partial class GameRoot : Control
     private SessionStats? _stats;
     private AudioConductor? _conductor;
     private readonly AudioAlignmentDatabase _alignment = new();
+    private Texture2D? _brandMark;
+    private ShaderMaterial? _ambientMaterial;
     private float _beatPulse;
     private long _beatIndex;
     private readonly long[] _calibrationPulseTimes = new long[16];
@@ -114,6 +116,8 @@ public partial class GameRoot : Control
         MouseFilter = MouseFilterEnum.Stop;
         _save.Load();
         LoadAudioAlignment();
+        _brandMark = GD.Load<Texture2D>("res://Assets/UI/beatforge_mark.svg");
+        SetupAmbientBackground();
         for (int i = 0; i < 16; i++)
         {
             _holdIndexByFinger[i] = -1;
@@ -156,6 +160,8 @@ public partial class GameRoot : Control
         _visualTime = _screen == Screen.Gameplay && _conductor != null
             ? _conductor.SongTimeMs / 1000.0
             : NowMs() / 1000.0;
+        _ambientMaterial?.SetShaderParameter("clock_time", (float)_visualTime);
+        _ambientMaterial?.SetShaderParameter("beat_energy", _beatPulse);
         if (_screen == Screen.Gameplay)
         {
             UpdateGameplay();
@@ -192,6 +198,23 @@ public partial class GameRoot : Control
         UpdatePreviewLifecycle();
         if (_feedbackUntilMs > 0 && NowMs() > _feedbackUntilMs) _feedback = "";
         QueueRedraw();
+    }
+
+    private void SetupAmbientBackground()
+    {
+        Shader? shader = GD.Load<Shader>("res://Shaders/aurora_background.gdshader");
+        if (shader == null) return;
+        _ambientMaterial = new ShaderMaterial { Shader = shader };
+        ColorRect background = new()
+        {
+            Color = Colors.White,
+            MouseFilter = MouseFilterEnum.Ignore,
+            ZIndex = -100,
+            ShowBehindParent = true,
+            Material = _ambientMaterial
+        };
+        AddChild(background);
+        background.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.FullRect);
     }
 
     private void LoadAudioAlignment()
@@ -1409,6 +1432,7 @@ public partial class GameRoot : Control
     private void DrawTitle()
     {
         DrawBrand(54);
+        if (_brandMark != null) DrawTextureRect(_brandMark, new Rect2(184, 230, 72, 72), false);
         DrawText("THE RHYTHM", 220, 380, 15, Cyan, HorizontalAlignment.Center);
         DrawText("IS YOURS", 220, 412, 15, Pink, HorizontalAlignment.Center);
         DrawText("BEAT", 220, 500, 76, Colors.White, HorizontalAlignment.Center);
@@ -1424,8 +1448,9 @@ public partial class GameRoot : Control
 
     private void DrawBrand(float y)
     {
-        DrawText("BEAT", 24, y, 20, Colors.White);
-        DrawText("FORGE", 81, y, 20, Cyan);
+        if (_brandMark != null) DrawTextureRect(_brandMark, new Rect2(22, y - 18, 22, 22), false);
+        DrawText("BEAT", 50, y, 20, Colors.White);
+        DrawText("FORGE", 107, y, 20, Cyan);
         DrawText("/ RHYTHM SYSTEM", 172, y, 9, TextMuted);
         DrawRect(new Rect2(24, y + 15, 392, 1), new Color(Cyan, 0.24f));
     }
