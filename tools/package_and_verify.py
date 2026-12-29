@@ -24,7 +24,7 @@ def main() -> None:
     args = parser.parse_args()
     output = Path(args.output).expanduser().resolve()
 
-    for tool in ("verify_assets.py", "validate_charts.py"):
+    for tool in ("verify_assets.py", "validate_charts.py", "verify_audio_alignment.py"):
         subprocess.run([sys.executable, str(ROOT / "tools" / tool)], cwd=ROOT, check=True)
     subprocess.run(["bash", str(ROOT / "tests" / "run_dsp_core_test.sh")], cwd=ROOT, check=True)
     for script in sorted((ROOT / "tools").glob("*.py")):
@@ -54,7 +54,7 @@ def main() -> None:
             raise SystemExit(f"[FAIL] ZIP corrompido no membro {bad}")
         names = set(archive.namelist())
         required = {
-            "project.godot", "BeatForge.csproj", "ASSET_MANIFEST.json",
+            "project.godot", "BeatForge.csproj", "ASSET_MANIFEST.json", "Assets/AudioAlignment.json",
             ".github/workflows/build-android.yml", "Assets/Catalog.json",
         }
         missing = required - names
