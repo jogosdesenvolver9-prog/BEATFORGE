@@ -49,18 +49,24 @@ def detect_onsets(audio_path: Path) -> np.ndarray:
             differences[1:] -= magnitude[:-1]
         np.maximum(differences, 0.0, out=differences)
 
-        denominators = np.empty(len(magnitude), dtype=np.float32)
-        denominators[0] = max(float(previous.sum()), 1e-7)
+        # Symmetric normalization prevents near-silent previous frames from making
+        # the onset ratio explode. The very first frame has no predecessor and is
+        # explicitly excluded below instead of dominating the global threshold.
+        current_energy = magnitude.sum(axis=1)
+        previous_energy = np.empty(len(magnitude), dtype=np.float32)
+        previous_energy[0] = previous.sum()
         if len(magnitude) > 1:
-            denominators[1:] = np.maximum(magnitude[:-1].sum(axis=1), 1e-7)
+            previous_energy[1:] = magnitude[:-1].sum(axis=1)
+        denominators = np.maximum(1e-4, (current_energy + previous_energy) * 0.5)
         flux[start:start + len(magnitude)] = differences.sum(axis=1) / denominators
         previous = magnitude[-1].copy()
 
-    maximum = float(flux.max(initial=0.0))
-    if maximum <= 1e-8:
+    if flux.size:
+        flux[0] = 0.0  # no valid spectral difference exists before the first frame
+    robust_maximum = float(np.quantile(flux, 0.995)) if flux.size else 0.0
+    if robust_maximum <= 1e-8:
         return np.empty(0, dtype=np.float64)
 
-    # Local median baseline; one bounded window is used for each scalar frame.
     baseline = np.empty_like(flux)
     radius = 12
     for i in range(len(flux)):
@@ -71,7 +77,7 @@ def detect_onsets(audio_path: Path) -> np.ndarray:
     last_frame = -minimum_frames
     for frame in range(2, len(flux) - 2):
         value = flux[frame]
-        threshold = baseline[frame] * 1.55 + maximum * 0.018
+        threshold = baseline[frame] * 1.50 + robust_maximum * 0.025
         if value < threshold or value < flux[frame-1] or value <= flux[frame+1]:
             continue
         if frame - last_frame < minimum_frames:
@@ -79,7 +85,6 @@ def detect_onsets(audio_path: Path) -> np.ndarray:
         peaks.append(frame)
         last_frame = frame
 
-    # FFT timestamps use the center of the analysis window.
     return (np.asarray(peaks, dtype=np.float64) * HOP + FFT_SIZE * 0.5) * 1000.0 / SAMPLE_RATE
 
 
@@ -103,8 +108,8 @@ def estimate_offset(onsets: np.ndarray, chart_times: np.ndarray) -> dict[str, fl
     best_offset = 0
     best_score = -1.0
     best_distances = np.empty(0, dtype=np.float64)
-    # Sign convention: positive offset means SongTime is moved backward.
-    # If the actual transient is later than the chart note, chart+offset matches it.
+    # Positive offset moves SongTimeMs backward. If a real transient appears
+    # later than a chart note, chart_time + offset should meet that transient.
     for offset in range(-MAX_OFFSET_MS, MAX_OFFSET_MS + 1, 2):
         distances = nearest_distances(chart_times + offset, onsets)
         score = float(np.exp(-0.5 * (distances / 42.0) ** 2).mean())
@@ -113,11 +118,17 @@ def estimate_offset(onsets: np.ndarray, chart_times: np.ndarray) -> dict[str, fl
             best_offset = offset
             best_distances = distances
 
-    matched = int(np.count_nonzero(best_distances <= 55.0))
+    matched_distances = best_distances[best_distances <= 55.0]
+    matched = int(matched_distances.size)
     match_rate = matched / max(1, len(chart_times))
-    p95 = float(np.percentile(best_distances, 95))
-    confidence = float(np.clip(match_rate * max(0.0, 1.0 - p95 / 150.0), 0.0, 1.0))
-    # Do not apply weak guesses: user device calibration remains the safe fallback.
+    # Unmatched chart notes are not timing residuals: many valid musical notes
+    # are not strong enough to appear in a generic spectral-flux onset detector.
+    # Measure residual quality only on events that actually matched a detected
+    # transient, while keeping match_rate as the penalty for unmatched events.
+    p95 = float(np.percentile(matched_distances, 95)) if matched else 999.0
+    timing_quality = float(np.exp(-p95 / 65.0)) if matched else 0.0
+    confidence = float(np.clip(match_rate * timing_quality, 0.0, 1.0))
+
     if matched < MIN_MATCH_EVENTS or match_rate < 0.18 or confidence < 0.12:
         best_offset = 0
 
