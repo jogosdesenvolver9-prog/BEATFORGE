@@ -118,13 +118,6 @@ jobs:
           set -euo pipefail
           dotnet test tests/BeatForge.Tests/BeatForge.Tests.csproj --configuration Release --logger "console;verbosity=normal" 2>&1 | tee build/dotnet-tests.log
 
-      - name: Compile Linux editor DSP extension
-        working-directory: Native
-        run: |
-          set -euo pipefail
-          scons -j2 platform=linux target=template_debug arch=x86_64 2>&1 | tee ../build/native-linux-debug.log
-          scons -j2 platform=linux target=template_release arch=x86_64 2>&1 | tee ../build/native-linux-release.log
-
       - name: Compile Android ARM64 DSP extension
         working-directory: Native
         run: |
