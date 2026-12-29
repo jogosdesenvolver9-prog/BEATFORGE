@@ -15,7 +15,7 @@ public sealed class DspBeatAnalyzer
             return PcmOnsetFallback.Analyze(samples, sampleRate);
         }
 
-        GodotObject analyzer = ClassDB.Instantiate("DspBeatAnalyzer");
+        GodotObject analyzer = ClassDB.Instantiate("DspBeatAnalyzer").AsGodotObject();
         try
         {
             // C# maps Godot's PackedFloat32Array Variant to System.Single[].
