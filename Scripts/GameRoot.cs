@@ -62,6 +62,10 @@ public partial class GameRoot : Control
     private DifficultyChart? _currentChart;
     private SessionStats? _stats;
     private AudioConductor? _conductor;
+    private readonly AudioAlignmentDatabase _alignment = new();
+    private float _beatPulse;
+    private long _beatIndex;
+    private readonly long[] _calibrationPulseTimes = new long[16];
     private bool[] _judged = Array.Empty<bool>();
     private bool[] _holdStarted = Array.Empty<bool>();
     private readonly int[] _holdIndexByFinger = new int[16];
@@ -108,6 +112,7 @@ public partial class GameRoot : Control
     {
         MouseFilter = MouseFilterEnum.Stop;
         _save.Load();
+        LoadAudioAlignment();
         for (int i = 0; i < 16; i++)
         {
             _holdIndexByFinger[i] = -1;
@@ -147,7 +152,9 @@ public partial class GameRoot : Control
     public override void _Process(double delta)
     {
         ProcessImportQueue();
-        _visualTime = NowMs() / 1000.0;
+        _visualTime = _screen == Screen.Gameplay && _conductor != null
+            ? _conductor.SongTimeMs / 1000.0
+            : NowMs() / 1000.0;
         if (_screen == Screen.Gameplay)
         {
             UpdateGameplay();
@@ -185,6 +192,26 @@ public partial class GameRoot : Control
         if (_feedbackUntilMs > 0 && NowMs() > _feedbackUntilMs) _feedback = "";
         QueueRedraw();
     }
+
+    private void LoadAudioAlignment()
+    {
+        const string path = "res://Assets/AudioAlignment.json";
+        if (!FileAccess.FileExists(path)) return;
+        FileAccess? file = FileAccess.Open(path, FileAccess.ModeFlags.Read);
+        if (file == null) return;
+        string json = file.GetAsText();
+        file.Close();
+        if (!_alignment.LoadJson(json))
+            GD.PushWarning("AudioAlignment.json inválido; usando os offsets do chart e da calibração do dispositivo.");
+    }
+
+    private double CurrentTrackAlignmentOffsetMs
+        => _currentTrack == null ? 0.0 : _alignment.GetOffsetMs(_currentTrack.Meta.TrackId);
+
+    private double EffectiveAudioOffsetMs
+        => _save.Settings.UserOffsetMs
+            + (_currentTrack?.Chart.Track.AudioOffsetMs ?? 0)
+            + CurrentTrackAlignmentOffsetMs;
 
     private void SetupSpectrumAnalyzer()
     {
@@ -638,7 +665,7 @@ public partial class GameRoot : Control
         _nextMissIndex = 0;
         float scoreMultiplier = _save.Settings.Overclock ? 0.8f : 1.0f;
         _stats = new SessionStats(_currentChart.Notes.Count, scoreMultiplier);
-        _conductor.UserOffsetMs = _save.Settings.UserOffsetMs + _currentTrack.Chart.Track.AudioOffsetMs;
+        _conductor.UserOffsetMs = EffectiveAudioOffsetMs;
         _conductor.Stop();
         _countdownStartsTrack = true;
         _countdownStartMs = NowMs();
@@ -685,6 +712,8 @@ public partial class GameRoot : Control
         UpdateHolds(songMs);
         if (_stats.Integrity <= 0 && !_save.Settings.NoFail) FinishSong();
         else if (_finishGraceDeadlineMs > 0 && NowMs() >= _finishGraceDeadlineMs) FinishSong();
+        _beatPulse = BeatGrid.Pulse(songMs, _currentChart.Track.Bpm, _currentChart.Analysis.PhaseOffsetMs);
+        _beatIndex = BeatGrid.BeatIndex(songMs, _currentChart.Track.Bpm, _currentChart.Analysis.PhaseOffsetMs);
         _energyPulse = Math.Max(_energyPulse * 0.92f, FindUpcomingAccent(songMs));
     }
 
@@ -967,6 +996,7 @@ public partial class GameRoot : Control
         _calibrationBeat = 0;
         _calibrationDone = false;
         Array.Clear(_calibrationErrors);
+        Array.Clear(_calibrationPulseTimes);
         _lastCalibrationPulseMs = 0;
         Array.Clear(_calibrationRecorded);
         _calibrationNextPulseMs = NowMs() + 1200;
@@ -982,6 +1012,9 @@ public partial class GameRoot : Control
         // The visual pulse uses the same timestamp, so audio and visual references agree.
         double outputDelayMs = (AudioServer.GetTimeToNextMix() + AudioServer.GetOutputLatency()) * 1000.0;
         _lastCalibrationPulseMs = now + (long)Math.Round(Math.Max(0.0, outputDelayMs));
+        int pulseSlot = _calibrationBeat;
+        if ((uint)pulseSlot < _calibrationPulseTimes.Length)
+            _calibrationPulseTimes[pulseSlot] = _lastCalibrationPulseMs;
         _calibrationNextPulseMs += 600;
         if (_calibrationNextPulseMs <= now) _calibrationNextPulseMs = now + 600;
         _calibrationBeat++;
@@ -992,12 +1025,24 @@ public partial class GameRoot : Control
 
     private void CalibrationTap()
     {
-        if (_calibrationDone || _lastCalibrationPulseMs == 0 || _calibrationBeat <= 4) return;
+        if (_calibrationDone || _calibrationBeat <= 4) return;
         long now = NowMs();
-        int slot = _calibrationBeat - 1;
-        if (slot < 4 || slot >= 16 || _calibrationRecorded[slot]) return;
-        long errorMs = now - _lastCalibrationPulseMs;
-        if (errorMs < -300 || errorMs > 300) return;
+        int slot = -1;
+        long bestAbsoluteError = long.MaxValue;
+        int latestAvailable = Math.Min(15, _calibrationBeat - 1);
+        // Assign each tap to the closest unused pulse, not necessarily the most recent one.
+        for (int candidate = 4; candidate <= latestAvailable; candidate++)
+        {
+            if (_calibrationRecorded[candidate] || _calibrationPulseTimes[candidate] == 0) continue;
+            long absoluteError = Math.Abs(now - _calibrationPulseTimes[candidate]);
+            if (absoluteError < bestAbsoluteError)
+            {
+                bestAbsoluteError = absoluteError;
+                slot = candidate;
+            }
+        }
+        if (slot < 0 || bestAbsoluteError > 300) return;
+        long errorMs = now - _calibrationPulseTimes[slot];
         _calibrationErrors[slot] = errorMs;
         _calibrationRecorded[slot] = true;
         int completed = 0;
@@ -1007,7 +1052,7 @@ public partial class GameRoot : Control
         {
             double medianError = CalibrationMath.Median(_calibrationErrors.Skip(4).Take(12).ToArray());
             _save.Settings.UserOffsetMs = Math.Clamp(medianError, -300.0, 300.0);
-            _conductor!.UserOffsetMs = _save.Settings.UserOffsetMs + (_currentTrack?.Chart.Track.AudioOffsetMs ?? 0);
+            _conductor!.UserOffsetMs = EffectiveAudioOffsetMs;
             _save.Save();
             _calibrationDone = true;
             ShowStatus("Mediana das 12 batidas salva: " + _save.Settings.UserOffsetMs.ToString("+0.0;-0.0;0.0") + " ms");
@@ -1388,6 +1433,11 @@ public partial class GameRoot : Control
             DrawText(track.Meta.Artist, 120, y + 55, 9, TextMuted);
             string bpmText = track.Meta.Bpm > 0 ? track.Meta.Bpm.ToString("0.0") + " BPM" : "BPM A ANALISAR";
             DrawText(bpmText + "  ·  " + FormatDuration(track.Meta.DurationMs), 120, y + 77, 9, Cyan);
+            double syncConfidence = _alignment.GetConfidence(track.Meta.TrackId);
+            string syncLabel = syncConfidence >= 0.18
+                ? "SYNC " + (syncConfidence * 100.0).ToString("0") + "%"
+                : "SYNC AUTO · DEVICE CAL";
+            DrawText(syncLabel, 120, y + 89, 7, syncConfidence >= 0.18 ? Lime : TextMuted);
             DrawText(track.Meta.Favorite ? "★" : "☆", 395, y + 24, 17, track.Meta.Favorite ? Lime : TextMuted, HorizontalAlignment.Center);
             string diff = DifficultyNames[_selectedDifficulty].ToUpperInvariant();
             TrackRecord record = _save.GetRecord(track.Meta.TrackId, diff);
@@ -1444,8 +1494,13 @@ public partial class GameRoot : Control
         DrawRect(new Rect2(0, 0, 440, 960), new Color(0.025f, 0.038f, 0.078f));
         DrawText(_currentTrack.Meta.Title.ToUpperInvariant(), 22, 48, 14, Colors.White);
         DrawText(DifficultyNames[_selectedDifficulty].ToUpperInvariant() + "  ·  " + _currentTrack.Meta.Bpm.ToString("0.0") + " BPM", 22, 69, 9, TextMuted);
+        double syncConfidence = _alignment.GetConfidence(_currentTrack.Meta.TrackId);
+        string syncLabel = syncConfidence >= 0.18
+            ? "SYNC " + (syncConfidence * 100.0).ToString("0") + "% · OFFSET " + CurrentTrackAlignmentOffsetMs.ToString("+0;-0;0") + " ms"
+            : "SYNC AUTO · CALIBRAÇÃO DO DISPOSITIVO ATIVA";
+        DrawText(syncLabel, 22, 91, 8, syncConfidence >= 0.18 ? Lime : TextMuted);
         if (_currentTrack.Chart.Analysis.AutomaticChart && !_currentTrack.Chart.Analysis.ManuallyVerified)
-            DrawText("MAPA AUTOMÁTICO · NÃO REVISADO", 22, 91, 8, new Color(TextMuted, 0.9f));
+            DrawText("MAPA AUTOMÁTICO · NÃO REVISADO", 22, 107, 8, new Color(TextMuted, 0.9f));
         DrawText(_stats.Score.ToString("00000000"), 220, 125, 25, Colors.White, HorizontalAlignment.Center);
         DrawText("SCORE", 220, 145, 8, TextMuted, HorizontalAlignment.Center);
         DrawText(_stats.Accuracy.ToString("0.00") + "% ACC", 405, 145, 9, Cyan, HorizontalAlignment.Right);
@@ -1467,8 +1522,11 @@ public partial class GameRoot : Control
             DrawText((lane + 1).ToString("00"), x + 48, 812, 9, new Color(0.54f, 0.63f, 0.78f, 0.65f), HorizontalAlignment.Center);
         }
         DrawRect(new Rect2(24, lineY, 392, 3), new Color(Cyan, 0.9f));
-        DrawRect(new Rect2(24, lineY - 5, 392, 1), new Color(Cyan, 0.16f));
-        DrawCircle(new Vector2(220, lineY + 1), 16 + _energyPulse * 13, new Color(Cyan, 0.06f + _energyPulse * 0.10f));
+        DrawRect(new Rect2(24, lineY - 5, 392, 1), new Color(Cyan, 0.16f + _beatPulse * 0.20f));
+        DrawCircle(new Vector2(220, lineY + 1), 16 + _energyPulse * 13 + _beatPulse * 8,
+            new Color(Cyan, 0.06f + _energyPulse * 0.10f + _beatPulse * 0.10f));
+        DrawText("BEAT " + ((_beatIndex % 4 + 4) % 4 + 1).ToString(), 220, lineY - 22, 8,
+            new Color(Cyan, 0.40f + _beatPulse * 0.55f), HorizontalAlignment.Center);
         for (int shock = 0; shock < _shockTimes.Length; shock++)
         {
             long age = NowMs() - _shockTimes[shock];
