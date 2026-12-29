@@ -1,0 +1,31 @@
+# Build Android ARM64 — BEATFORGE
+
+O projeto Godot fica na raiz do repositório: `project.godot`, `BeatForge.csproj`, `Assets/`, `Scenes/`, `Scripts/`, `Native/`, `tests/` e `tools/`. Não mova esses diretórios para um subprojeto.
+
+## SDK e NDK Android
+
+O SDK/NDK **não é copiado para o repositório**. Eles ocupam muito espaço, dependem do sistema operacional e são instalados de forma reproduzível no runner do GitHub Actions. A workflow fixa:
+
+- JDK 17
+- Android Platform 34
+- Android Build Tools 34.0.0
+- Android NDK 23.2.8568313
+- CMake 3.10.2.4988404
+- Godot 4.4.1 .NET / .NET SDK 8
+- godot-cpp branch `godot-4.4-stable`
+
+Isso evita colocar centenas de megabytes/GB de ferramentas no histórico Git. Para desenvolvimento local, instale as mesmas versões no Android Studio/SDK Manager e configure o caminho no EditorSettings do Godot.
+
+## Exportação .NET
+
+O preset `Android ARM64` usa os templates Mono .NET pré-compilados do mesmo Godot 4.4.1. O workflow normaliza os APKs `android_monoDebug.apk` e `android_monoRelease.apk` para os nomes padrão que o exportador procura (`android_debug.apk` e `android_release.apk`). O Gradle Build fica desativado para esse caminho de templates prontos; não configure os overrides de min/target SDK exclusivos de Gradle.
+
+O APK de CI é assinado com uma chave debug efêmera e serve apenas para teste. Não use essa chave para publicar na Play Store. Uma publicação real exige uma chave de release privada e configuração de assinatura protegida por GitHub Secrets.
+
+## Verificações antes do APK
+
+A workflow valida catálogo/manifesto/charts, executa teste DSP nativo e testes C#, compila a GDExtension Android ARM64, importa o projeto Godot, compila C#, executa um smoke test headless e então exporta/inspeciona o APK. O APK só é considerado gerado quando o artefato `BEATFORGE-Android-arm64-debug.apk` aparece no job e passa em `tools/verify_apk.py`.
+
+## Acesso ao artefato
+
+Abra o repositório no GitHub → Actions → selecione a execução `BEATFORGE Android ARM64` concluída com sucesso → seção Artifacts → baixe `BEATFORGE-Android-arm64-debug-and-logs`.
