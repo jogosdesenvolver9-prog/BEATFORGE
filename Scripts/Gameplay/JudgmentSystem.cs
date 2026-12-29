@@ -63,7 +63,7 @@ public sealed class SessionStats
         Accuracy = (float)(_weightedAccuracy / TotalNotes * 100.0);
     }
 
-    public string Rank => Accuracy >= 99.50f ? "S+" : Accuracy >= 97.00f ? "S" : Accuracy >= 93.00f ? "A" : Accuracy >= 85.00f ? "B" : Accuracy >= 70.00f ? "C" : "D";
+    public string Rank => Accuracy >= 99.50f ? "S+" : Accuracy >= 97.00f ? "S" : Accuracy >= 93.00f ? "A" : Accuracy >= 85.00f ? "B" : "C";
     public int Resolved => _resolved;
     public void AddHoldTick() { Score += 25; Combo++; MaxCombo = Math.Max(MaxCombo, Combo); }
 }
