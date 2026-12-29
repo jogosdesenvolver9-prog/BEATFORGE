@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Text.Json;
 using BeatForge.Models;
 using Godot;
+using FileAccess = Godot.FileAccess;
 
 namespace BeatForge.Charts;
 
