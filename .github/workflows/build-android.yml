@@ -28,7 +28,7 @@ on:
       - '.github/workflows/build-android.yml'
 
 concurrency:
-  group: beatforge-${{ github.workflow }}-${{ github.ref }}
+  group: beatforge-v10-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
