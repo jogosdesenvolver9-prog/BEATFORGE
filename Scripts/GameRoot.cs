@@ -87,6 +87,7 @@ public partial class GameRoot : Control
     private int _calibrationBeat;
     private readonly double[] _calibrationErrors = new double[16];
     private readonly bool[] _calibrationRecorded = new bool[16];
+    private readonly long[] _calibrationPulseTimes = new long[16];
     private bool _calibrationDone;
     private float _designScale = 1.0f;
     private Vector2 _designOffset = Vector2.Zero;
