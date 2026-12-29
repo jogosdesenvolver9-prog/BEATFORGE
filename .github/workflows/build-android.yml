@@ -83,6 +83,9 @@ jobs:
           python3 --version
           scons --version
 
+      - name: Install NumPy for MP3/chart phase audit
+        run: python3 -m pip install --user "numpy==1.26.4"
+
       - name: Download Godot 4.4.1 .NET editor and export templates
         run: |
           mkdir -p "$HOME/godot" "$HOME/.local/share/godot/export_templates/4.4.1.stable.mono"
@@ -123,6 +126,13 @@ jobs:
           set -euo pipefail
           python3 tools/verify_assets.py | tee build/asset-verification.log
           python3 tools/validate_charts.py | tee build/chart-validation.log
+
+      - name: Verify chart/audio phase and generate alignment map
+        run: |
+          set -euo pipefail
+          python3 tools/calibrate_chart_offsets.py --self-test
+          python3 tools/calibrate_chart_offsets.py --output Assets/AudioAlignment.json --report build/chart-alignment-report.json
+          python3 -m json.tool Assets/AudioAlignment.json >/dev/null
 
       - name: Fetch Godot C++ bindings (pinned 4.4 stable)
         run: git clone --depth 1 --branch godot-4.4-stable https://github.com/godotengine/godot-cpp.git Native/godot-cpp
@@ -182,6 +192,13 @@ jobs:
           mkdir -p build
           "$GODOT_BIN" --headless --verbose --path . --export-debug "Android ARM64" build/BEATFORGE-Android-arm64-debug.apk 2>&1 | tee build/android-export.log
 
+      - name: Export standalone Godot content PCK
+        run: |
+          set -euo pipefail
+          "$GODOT_BIN" --headless --verbose --path . --export-pack "Android ARM64" build/BEATFORGE-content.pck 2>&1 | tee build/pck-export.log
+          python3 tools/verify_pck.py build/BEATFORGE-content.pck | tee build/pck-verification.log
+          sha256sum build/BEATFORGE-content.pck | tee build/pck-sha256.txt
+
       - name: Inspect APK contents and embedded project resources
         run: |
           set -euo pipefail
@@ -189,16 +206,38 @@ jobs:
           test -s "$APK"
           unzip -l "$APK" | tee build/apk-contents.txt
           python3 tools/verify_apk.py "$APK" | tee build/apk-resource-verification.log
+          # Package the complete tracked root-level source tree without generated build output.
+          python3 - <<'PY'
+          import pathlib
+          import subprocess
+          import zipfile
+          root = pathlib.Path(".")
+          tracked = subprocess.check_output(["git", "ls-files", "-z"]).decode().split("\\0")
+          output = pathlib.Path("build/BEATFORGE-source.zip")
+          with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=1) as archive:
+              for name in tracked:
+                  if name and (root / name).is_file():
+                      archive.write(root / name, name)
+          print(f"[PASS] source archive: {output} ({output.stat().st_size:,} bytes)")
+          PY
           sha256sum "$APK" | tee build/apk-sha256.txt
+          sha256sum build/BEATFORGE-content.pck | tee build/pck-sha256.txt
+          sha256sum build/BEATFORGE-source.zip | tee build/source-sha256.txt
 
-      - name: Upload APK and verification logs
+      - name: Upload complete Android delivery
+
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: BEATFORGE-Android-arm64-debug-and-logs
+          name: BEATFORGE-Complete-Android-ARM64-Delivery
           path: |
             build/BEATFORGE-Android-arm64-debug.apk
+            build/BEATFORGE-content.pck
+            build/BEATFORGE-source.zip
             build/apk-contents.txt
             build/apk-sha256.txt
+            build/pck-sha256.txt
+            build/source-sha256.txt
+            build/*.json
             build/*.log
           if-no-files-found: warn
