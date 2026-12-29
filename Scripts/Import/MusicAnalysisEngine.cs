@@ -20,7 +20,15 @@ public static class MusicAnalysisEngine
     private const int HopSize = 256;
     private const int MaxDurationSeconds = 8 * 60;
 
-    private sealed record Event(int Frame, int TimeMs, float Strength, float[] Bands);
+    private readonly record struct BandEnergy(float B0, float B1, float B2, float B3)
+    {
+        public float this[int index] => index switch
+        {
+            0 => B0, 1 => B1, 2 => B2, 3 => B3, _ => 0.0f
+        };
+    }
+
+    private sealed record Event(int Frame, int TimeMs, float Strength, BandEnergy Bands);
     private sealed record Analysis(List<Event> Events, double Bpm, double Confidence, int PhaseMs, int SampleCount);
 
     public sealed record ImportResult(string TrackId, long DurationMs, double Bpm, double TempoConfidence,
@@ -259,7 +267,7 @@ public static class MusicAnalysisEngine
         if (samples.Length < FftSize) throw new InvalidDataException("Áudio curto demais para análise espectral.");
         int frames = 1 + (samples.Length - FftSize) / HopSize;
         float[] flux = new float[frames];
-        float[][] bands = new float[frames][];
+        BandEnergy[] bands = new BandEnergy[frames];
         double[] real = new double[FftSize];
         double[] imag = new double[FftSize];
         double[] previousMagnitude = new double[FftSize / 2 + 1];
@@ -288,14 +296,21 @@ public static class MusicAnalysisEngine
                 previousSum += previousMagnitude[bin];
             }
             flux[frame] = (float)(positiveFlux / Math.Max(1e-5, previousSum));
-            float[] laneBands = new float[4];
+            float b0 = 0, b1 = 0, b2 = 0, b3 = 0;
             for (int band = 0; band < 4; band++)
             {
                 double energy = 0;
                 foreach (int bin in bandBins[band]) energy += currentMagnitude[bin] * currentMagnitude[bin];
-                laneBands[band] = (float)Math.Sqrt(energy / Math.Max(1, bandBins[band].Length));
+                float value = (float)Math.Sqrt(energy / Math.Max(1, bandBins[band].Length));
+                switch (band)
+                {
+                    case 0: b0 = value; break;
+                    case 1: b1 = value; break;
+                    case 2: b2 = value; break;
+                    case 3: b3 = value; break;
+                }
             }
-            bands[frame] = laneBands;
+            bands[frame] = new BandEnergy(b0, b1, b2, b3);
             Array.Copy(currentMagnitude, previousMagnitude, currentMagnitude.Length);
         }
 
@@ -313,7 +328,7 @@ public static class MusicAnalysisEngine
             float strength = residual[frame];
             if (strength < globalThreshold || strength < residual[frame - 1] || strength <= residual[frame + 1]) continue;
             if (frame - lastFrame < minimumSeparation) continue;
-            float[] b = bands[frame];
+            BandEnergy b = bands[frame];
             // FFT windows are left-aligned (not centered). Convert the window index to
             // its center timestamp so detected attacks are not systematically early.
             double windowCenterMs = (frame * (double)HopSize + FftSize / 2.0) * 1000.0 / AnalysisSampleRate;
@@ -331,8 +346,13 @@ public static class MusicAnalysisEngine
             {
                 events = fallbackNotes.Select(note =>
                 {
-                    float[] laneBands = new float[4];
-                    laneBands[Math.Clamp(note.Lane, 0, 3)] = Math.Max(0.05f, note.Accent);
+                    int lane = Math.Clamp(note.Lane, 0, 3);
+                    float accent = Math.Max(0.05f, note.Accent);
+                    BandEnergy laneBands = new(
+                        lane == 0 ? accent : 0.0f,
+                        lane == 1 ? accent : 0.0f,
+                        lane == 2 ? accent : 0.0f,
+                        lane == 3 ? accent : 0.0f);
                     int frame = Math.Max(0, (int)Math.Round(
                         (note.TimeMs * AnalysisSampleRate / 1000.0 - FftSize / 2.0) / HopSize));
                     return new Event(frame, (int)note.TimeMs, Math.Max(0.05f, note.Accent), laneBands);
@@ -435,6 +455,7 @@ public static class MusicAnalysisEngine
             ("Hard", 0.32, 145, 9),
             ("Forge", 0.12, 100, 12)
         };
+        float strengthReference = Math.Max(1e-5f, Quantile(strengths, 0.95));
         Dictionary<string, DifficultyChart> difficulties = new(StringComparer.Ordinal);
         foreach (var profile in profiles)
         {
@@ -447,7 +468,7 @@ public static class MusicAnalysisEngine
             {
                 if (onset.Strength < threshold || onset.TimeMs - lastTime < profile.GapMs || onset.TimeMs > durationMs - 180) continue;
                 int lane = SelectLane(onset.Bands, laneCounts, lastLane);
-                float accent = Math.Clamp(onset.Strength / Math.Max(1e-5f, Quantile(strengths, 0.95)), 0.12f, 1.0f);
+                float accent = Math.Clamp(onset.Strength / strengthReference, 0.12f, 1.0f);
                 notes.Add(new ChartNote { TimeMs = onset.TimeMs, Lane = lane, Type = "tap", EndMs = onset.TimeMs, Accent = accent });
                 lastTime = onset.TimeMs;
                 lastLane = lane;
@@ -508,7 +529,7 @@ public static class MusicAnalysisEngine
         };
     }
 
-    private static int SelectLane(float[] bandEnergy, int[] laneCounts, int previousLane)
+    private static int SelectLane(BandEnergy bandEnergy, int[] laneCounts, int previousLane)
     {
         int[] order = Enumerable.Range(0, 4).OrderByDescending(i => bandEnergy[i]).ToArray();
         int preferred = order[0] != previousLane ? order[0] : order.First(i => i != previousLane);
