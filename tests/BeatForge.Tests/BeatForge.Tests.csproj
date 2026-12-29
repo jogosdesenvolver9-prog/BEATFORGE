@@ -18,6 +18,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="../../Scripts/Gameplay/JudgmentSystem.cs" Link="Source/JudgmentSystem.cs" />
+    <Compile Include="../../Scripts/Gameplay/InputRouter.cs" Link="Source/InputRouter.cs" />
     <Compile Include="../../Scripts/Audio/CalibrationMath.cs" Link="Source/CalibrationMath.cs" />
     <Compile Include="../../Scripts/Models/ChartModels.cs" Link="Source/ChartModels.cs" />
     <Compile Include="../../Scripts/Import/MusicAnalysisEngine.cs" Link="Source/MusicAnalysisEngine.cs" />
