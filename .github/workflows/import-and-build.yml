@@ -1,0 +1,66 @@
+name: BEATFORGE - Import source and start Android build
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'BEATFORGE_PROFESSIONAL_SOURCE.zip'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  import-and-dispatch:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Validate and extract BEATFORGE source archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          ARCHIVE="BEATFORGE_PROFESSIONAL_SOURCE.zip"
+          test -s "$ARCHIVE" || { echo "Source archive not found: $ARCHIVE"; exit 1; }
+          unzip -tq "$ARCHIVE"
+          mkdir -p /tmp/beatforge-source
+          unzip -q "$ARCHIVE" -d /tmp/beatforge-source
+          test -s /tmp/beatforge-source/project.godot || { echo "project.godot missing from archive root"; find /tmp/beatforge-source -maxdepth 2 -type f | head -80; exit 1; }
+          cp -a /tmp/beatforge-source/. .
+          rm -f "$ARCHIVE"
+          test -s .github/workflows/build-android.yml
+          test -s project.godot
+          echo "Source archive extracted successfully."
+
+      - name: Commit complete source tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No source changes to commit."
+          else
+            git commit -m "Import audited BEATFORGE native Godot source"
+            git push origin HEAD:main
+          fi
+
+      - name: Dispatch Android ARM64 build
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3 4 5; do
+            if gh workflow run build-android.yml --ref main; then
+              echo "Android build workflow dispatched."
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "Could not dispatch build workflow. It can be started manually from Actions."
+          exit 1
