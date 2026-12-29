@@ -1050,14 +1050,19 @@ public partial class GameRoot : Control
                 HandleSettingsTap(p);
                 break;
             case Screen.Calibration:
-                if (_calibrationBeat >= 16 && !_calibrationDone && p.Y > 250 && p.Y < 560)
+                if (p.Y > 850)
+                {
+                    _save.Save();
+                    _screen = Screen.SongSelect;
+                    PreviewSelectedTrack();
+                }
+                else if (_calibrationBeat >= 16 && !_calibrationDone && p.Y > 250 && p.Y < 560)
                 {
                     EnterCalibration();
                     ShowStatus("Nova sequência de calibração iniciada.");
                 }
                 else if (p.Y > 250 && p.Y < 560) CalibrationTap();
                 else HandleCalibrationSlider(p);
-                else if (p.Y > 850) { _screen = Screen.SongSelect; PreviewSelectedTrack(); }
                 break;
             case Screen.Pause:
                 if (p.Y >= 430 && p.Y < 520) StartResumeCountdown();
