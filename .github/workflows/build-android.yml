@@ -24,6 +24,10 @@ on:
       - 'tests/**'
       - '.github/workflows/build-android.yml'
 
+concurrency:
+  group: beatforge-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
@@ -218,6 +222,10 @@ jobs:
               for name in tracked:
                   if name and (root / name).is_file():
                       archive.write(root / name, name)
+              # This JSON is generated during CI and therefore is not in git ls-files.
+              alignment = root / "Assets/AudioAlignment.json"
+              if alignment.is_file() and "Assets/AudioAlignment.json" not in tracked:
+                  archive.write(alignment, "Assets/AudioAlignment.json")
           print(f"[PASS] source archive: {output} ({output.stat().st_size:,} bytes)")
           PY
           sha256sum "$APK" | tee build/apk-sha256.txt
