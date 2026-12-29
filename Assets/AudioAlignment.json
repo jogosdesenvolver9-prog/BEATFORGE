@@ -1,6 +1,62 @@
 {
   "version": 1,
-  "algorithm": "Per-track phase audit generated from the five bundled MP3 files during CI.",
+  "algorithm": "22050 Hz mono decode; 2048 Hann FFT; 256 hop; symmetric spectral-flux normalization; local-median peak picking; bounded +/-120 ms chart/audio phase search; confidence from matched-event residuals",
   "sample_rate_hz": 22050,
-  "tracks": {}
+  "tracks": {
+    "bf_track_001": {
+      "audio_offset_ms": -50,
+      "confidence": 0.4985,
+      "match_rate": 0.7581,
+      "p95_residual_ms": 27.25,
+      "matched_events": 652,
+      "estimated_bpm": 107.67,
+      "chart_event_count": 860,
+      "audio_onset_count": 1068,
+      "audio_sha256": "ef5b8b3a4e11667579aa370ad7c25154eb04809177b0f6d489b3370ed3a550e5"
+    },
+    "bf_track_002": {
+      "audio_offset_ms": -52,
+      "confidence": 0.6424,
+      "match_rate": 0.8476,
+      "p95_residual_ms": 18.02,
+      "matched_events": 267,
+      "estimated_bpm": 172.27,
+      "chart_event_count": 315,
+      "audio_onset_count": 280,
+      "audio_sha256": "e5dd66a8562773b1dd9baf67c7e50219281e32b662a3e5303e24fb8660408346"
+    },
+    "bf_track_imported_001": {
+      "audio_offset_ms": -44,
+      "confidence": 0.5108,
+      "match_rate": 0.6275,
+      "p95_residual_ms": 13.37,
+      "matched_events": 64,
+      "estimated_bpm": 112.35,
+      "chart_event_count": 102,
+      "audio_onset_count": 70,
+      "audio_sha256": "17724853545295f76cd156936ef52b015824181fd59898cf36553b8b4e6d0790"
+    },
+    "bf_track_imported_002": {
+      "audio_offset_ms": -44,
+      "confidence": 0.4354,
+      "match_rate": 0.8272,
+      "p95_residual_ms": 41.71,
+      "matched_events": 67,
+      "estimated_bpm": 161.50,
+      "chart_event_count": 81,
+      "audio_onset_count": 73,
+      "audio_sha256": "62c8959eb0aa712aae5a8d3720d3b9e7d27bbb5db0d374ed0035349796b2019c"
+    },
+    "bf_track_imported_003": {
+      "audio_offset_ms": -40,
+      "confidence": 0.3150,
+      "match_rate": 0.5810,
+      "p95_residual_ms": 39.78,
+      "matched_events": 61,
+      "estimated_bpm": 120.19,
+      "chart_event_count": 105,
+      "audio_onset_count": 64,
+      "audio_sha256": "bb898f6562c74dc4360e669bf6f724d77396c14f4a294f488e515d84f1dda85f"
+    }
+  }
 }
