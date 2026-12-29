@@ -1,0 +1,71 @@
+{
+  "asset_manifest_version": 1,
+  "tracks": [
+    {
+      "track_id": "bf_track_001",
+      "asset": "Assets/Audio/track_001.mp3",
+      "resource_path": "res://Assets/Audio/track_001.mp3",
+      "source_upload": "ssstik.io_1798510850073.mp3",
+      "verified_reupload_filename": "songs.io_1798510850073.mp3",
+      "bytes": 5160587,
+      "sha256": "ef5b8b3a4e11667579aa370ad7c25154eb04809177b0f6d489b3370ed3a550e5",
+      "duration_seconds": 322.533875,
+      "duration_ms": 322534
+    },
+    {
+      "track_id": "bf_track_002",
+      "asset": "Assets/Audio/track_002.mp3",
+      "resource_path": "res://Assets/Audio/track_002.mp3",
+      "source_upload": "ssstik.io_1798510830621.mp3",
+      "verified_reupload_filename": "songs.io_1798510830621.mp3",
+      "bytes": 1001056,
+      "sha256": "e5dd66a8562773b1dd9baf67c7e50219281e32b662a3e5303e24fb8660408346",
+      "duration_seconds": 62.537143,
+      "duration_ms": 62537
+    },
+    {
+      "track_id": "bf_track_imported_001",
+      "asset": "Assets/Audio/imported_001.mp3",
+      "resource_path": "res://Assets/Audio/imported_001.mp3",
+      "source_upload": "ssstik.io_1798517502934.mp3",
+      "bytes": 722695,
+      "sha256": "17724853545295f76cd156936ef52b015824181fd59898cf36553b8b4e6d0790",
+      "duration_seconds": 45.139592,
+      "duration_ms": 45140
+    },
+    {
+      "track_id": "bf_track_imported_002",
+      "asset": "Assets/Audio/imported_002.mp3",
+      "resource_path": "res://Assets/Audio/imported_002.mp3",
+      "source_upload": "ssstik.io_1798517487830.mp3",
+      "bytes": 421347,
+      "sha256": "62c8959eb0aa712aae5a8d3720d3b9e7d27bbb5db0d374ed0035349796b2019c",
+      "duration_seconds": 26.331375,
+      "duration_ms": 26331
+    },
+    {
+      "track_id": "bf_track_imported_003",
+      "asset": "Assets/Audio/imported_003.mp3",
+      "resource_path": "res://Assets/Audio/imported_003.mp3",
+      "source_upload": "ssstik.io_1798517468477.mp3",
+      "bytes": 519567,
+      "sha256": "bb898f6562c74dc4360e669bf6f724d77396c14f4a294f488e515d84f1dda85f",
+      "duration_seconds": 32.444082,
+      "duration_ms": 32444
+    }
+  ],
+  "sound_effects": [
+    {
+      "asset": "Assets/Sfx/calibration_click.wav",
+      "resource_path": "res://Assets/Sfx/calibration_click.wav",
+      "bytes": 4894,
+      "sha256": "b9f46d52d81b621b40eb8f233366a99496939929d87f3537f9cad9a515ff90a2"
+    },
+    {
+      "asset": "Assets/Sfx/hit.wav",
+      "resource_path": "res://Assets/Sfx/hit.wav",
+      "bytes": 3130,
+      "sha256": "d2e8643bb9532231bbf22d4c1bdbee70f09e462dad33fe78d9d8daa54f706a81"
+    }
+  ]
+}

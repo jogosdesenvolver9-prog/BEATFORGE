@@ -1,0 +1,14 @@
+.godot/
+.mono/
+.vs/
+bin/
+obj/
+build/
+Native/godot-cpp/
+Native/bin/
+*.csproj.user
+*.sln.docstates
+*.tmp
+*.bak
+__pycache__/
+*.pyc

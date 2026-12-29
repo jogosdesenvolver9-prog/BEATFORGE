@@ -1,0 +1,29 @@
+; BEATFORGE — native portrait rhythm game
+; Godot 4.4.1 .NET / C# 8 / Android arm64
+config_version=5
+
+[application]
+config/name="BEATFORGE"
+config/description="Competitive portrait rhythm game"
+run/max_fps=120
+run/main_scene="res://Scenes/Main.tscn"
+config/features=PackedStringArray("4.4", "C#")
+
+[display]
+window/size/viewport_width=540
+window/size/viewport_height=960
+window/size/window_width_override=540
+window/size/window_height_override=960
+window/stretch/mode="canvas_items"
+window/handheld/orientation=1
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="mobile"
+textures/default_filters/use_nearest_mipmap_filter=false
+environment/defaults/default_clear_color=Color(0.0235, 0.0353, 0.0667, 1)
+
+[audio]
+driver/enable_input=false
+driver/output_latency=15
+

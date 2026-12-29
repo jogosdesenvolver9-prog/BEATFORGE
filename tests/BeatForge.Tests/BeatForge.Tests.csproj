@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="NLayer" Version="3.1.1" />
+    <PackageReference Include="NVorbis" Version="0.10.5" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../../Scripts/Gameplay/JudgmentSystem.cs" Link="Source/JudgmentSystem.cs" />
+    <Compile Include="../../Scripts/Audio/CalibrationMath.cs" Link="Source/CalibrationMath.cs" />
+    <Compile Include="../../Scripts/Models/ChartModels.cs" Link="Source/ChartModels.cs" />
+    <Compile Include="../../Scripts/Import/MusicAnalysisEngine.cs" Link="Source/MusicAnalysisEngine.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="../../Assets/Audio/imported_001.mp3" Link="Fixtures/imported_001.mp3" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../Assets/Audio/imported_002.mp3" Link="Fixtures/imported_002.mp3" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../Assets/Audio/imported_003.mp3" Link="Fixtures/imported_003.mp3" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="Fixtures/rhythm_test.ogg" Link="Fixtures/rhythm_test.ogg" CopyToOutputDirectory="PreserveNewest" />
+    <Compile Include="../../Scripts/Charts/PcmOnsetFallback.cs" Link="Source/PcmOnsetFallback.cs" />
+  </ItemGroup>
+</Project>

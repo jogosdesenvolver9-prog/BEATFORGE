@@ -1,0 +1,6868 @@
+{
+  "format": "beatforge.bfchart",
+  "format_version": 1,
+  "track": {
+    "track_id": "bf_track_002",
+    "title": "Faixa 02",
+    "artist": "Não identificado nos metadados do arquivo",
+    "bpm": 172.27,
+    "audio_offset_ms": 0,
+    "preview_start_ms": 6251,
+    "duration_ms": 62537,
+    "cover_art": "res://Assets/Covers/cover_002.svg",
+    "audio_path": "res://Assets/Audio/track_002.mp3"
+  },
+  "analysis": {
+    "method": "offline librosa beat tracking + onset detection + sub/mid/high spectral bands",
+    "sample_rate_hz": 22050,
+    "automatic_chart": true,
+    "manually_verified": false,
+    "note": "Automatic chart draft; human timing and lane review plus device calibration are required before ranked play. Full MP3 duration corrected from container metadata. AUDIT FIX: the Forge tier originally collapsed to an exact duplicate of Hard (both density/strength gates were no-ops for this short, sparse track — see audit report). 41 eighth-note-grid subdivision notes were deterministically inserted into Forge only, on gaps of >=1 beat at the current BPM estimate; this is grid interpolation on an already-estimated tempo, not new spectral re-analysis, and still needs manual review."
+  },
+  "difficulties": {
+    "Easy": {
+      "level": 2,
+      "notes": [
+        {
+          "time_ms": 372,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 372,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 1045,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 1045,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 1765,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 1765,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 2461,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 2461,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 3181,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 3181,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 3878,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 3878,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 4574,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 4574,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 5294,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 5294,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 6037,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 6037,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 6734,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 6734,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 7430,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 7430,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 8150,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 8150,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 8870,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 8870,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 9567,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 9567,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 10286,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 10286,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 10983,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 10983,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 11703,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 11703,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 12399,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 12399,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 13096,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 13096,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 13816,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 13816,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 14536,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 14536,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 15232,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 15232,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 15952,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 15952,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 16649,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 16649,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 17369,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 17369,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 18065,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 18065,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 18785,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 18785,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 19482,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 19482,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 20201,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 20201,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 20898,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 20898,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 21618,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 21618,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 22314,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 22314,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 23034,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 23034,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 23731,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 23731,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 24451,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 24451,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 25147,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 25147,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 25867,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 25867,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 26564,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 26564,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 27283,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 27283,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 27980,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 27980,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 28723,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 28723,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 29420,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 29420,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 30116,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 30116,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 30813,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 30813,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 31556,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 31556,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 32253,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 32253,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 32972,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 32972,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 33669,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 33669,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 34389,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 34389,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 35085,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 35085,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 35782,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 35782,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 36502,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 36502,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 37198,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 37198,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 37918,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 37918,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 38638,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 38638,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 39335,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 39335,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 40054,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 40054,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 40751,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 40751,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 41471,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 41471,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 42167,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 42167,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 42887,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 42887,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 43584,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 43584,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 44304,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 44304,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 45000,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 45000,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 45720,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 45720,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 46417,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 46417,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 47113,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 47113,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 47833,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 47833,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 48553,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 48553,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 49250,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 49250,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 49969,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 49969,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 50666,
+          "lane": 0,
+          "type": "tap",
+          "end_ms": 50666,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 51386,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 51386,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 52082,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 52082,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 52802,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 52802,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 53499,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 53499,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 54219,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 54219,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 54915,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 54915,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 55658,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 55658,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 56332,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 56332,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 57051,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 57051,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 57771,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 57771,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 58468,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 58468,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 59188,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 59188,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 59907,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 59907,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 60604,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 60604,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 61324,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 61324,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 62020,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 62020,
+          "direction": "up",
+          "accent": 0.58
+        }
+      ]
+    },
+    "Normal": {
+      "level": 5,
+      "notes": [
+        {
+          "time_ms": 372,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 372,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 697,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 697,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 1045,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 1045,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 1393,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 1393,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 1765,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 1765,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 2113,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 2113,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 2461,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 2461,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 2810,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 2810,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 3181,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 3181,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 3529,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 3529,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 3878,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 3878,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 4226,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 4226,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 4574,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 4574,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 4946,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 4946,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 5294,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 5294,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 5666,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 5666,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 6037,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 6037,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 6385,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 6385,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 6734,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 6734,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 7082,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 7082,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 7430,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 7430,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 7779,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 7779,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 8150,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 8150,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 8499,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 8499,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 8870,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 8870,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 9218,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 9218,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 9567,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 9567,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 9915,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 9915,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 10286,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 10286,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 10635,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 10635,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 10983,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 10983,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 11331,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 11331,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 11703,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 11703,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 12051,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 12051,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 12399,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 12399,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 12748,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 12748,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 13096,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 13096,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 13468,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 13468,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 13816,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 13816,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 14164,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 14164,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 14536,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 14536,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 14884,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 14884,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 15232,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 15232,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 15581,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 15581,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 15952,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 15952,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 16300,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 16300,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 16649,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 16649,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 17020,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 17020,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 17369,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 17369,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 17717,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 17717,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 18065,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 18065,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 18413,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 18413,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 18785,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 18785,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 19133,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 19133,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 19482,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 19482,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 19853,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 19853,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 20201,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 20201,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 20573,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 20573,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 20898,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 20898,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 21269,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 21269,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 21618,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 21618,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 21966,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 21966,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 22314,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 22314,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 22663,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 22663,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 23034,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 23034,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 23382,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 23382,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 23731,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 23731,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 24079,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 24079,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 24451,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 24451,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 24799,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 24799,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 25147,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 25147,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 25496,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 25496,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 25867,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 25867,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 26215,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 26215,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 26564,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 26564,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 26912,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 26912,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 27283,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 27283,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 27632,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 27632,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 27980,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 27980,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 28352,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 28352,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 28723,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 28723,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 29071,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 29071,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 29420,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 29420,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 29768,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 29768,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 30116,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 30116,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 30465,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 30465,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 30813,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 30813,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 31184,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 31184,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 31556,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 31556,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 31904,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 31904,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 32253,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 32253,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 32601,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 32601,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 32972,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 32972,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 33321,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 33321,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 33669,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 33669,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 34017,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 34017,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 34389,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 34389,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 34737,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 34737,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 35085,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 35085,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 35434,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 35434,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 35782,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 35782,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 36153,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 36153,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 36502,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 36502,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 36850,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 36850,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 37198,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 37198,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 37570,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 37570,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 37918,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 37918,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 38266,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 38266,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 38638,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 38638,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 38986,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 38986,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 39335,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 39335,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 39683,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 39683,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 40054,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 40054,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 40403,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 40403,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 40751,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 40751,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 41099,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 41099,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 41471,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 41471,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 41819,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 41819,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 42167,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 42167,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 42516,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 42516,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 42887,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 42887,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 43236,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 43236,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 43584,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 43584,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 43955,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 43955,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 44304,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 44304,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 44652,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 44652,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 45000,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 45000,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 45372,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 45372,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 45720,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 45720,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 46068,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 46068,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 46417,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 46417,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 46765,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 46765,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 47113,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 47113,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 47485,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 47485,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 47833,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 47833,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 48181,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 48181,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 48553,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 48553,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 48901,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 48901,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 49250,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 49250,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 49598,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 49598,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 49969,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 49969,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 50318,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 50318,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 50666,
+          "lane": 0,
+          "type": "tap",
+          "end_ms": 50666,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 51014,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 51014,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 51386,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 51386,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 51734,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 51734,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 52082,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 52082,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 52431,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 52431,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 52802,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 52802,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 53150,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 53150,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 53499,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 53499,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 53870,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 53870,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 54219,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 54219,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 54567,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 54567,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 54915,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 54915,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 55287,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 55287,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 55658,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 55658,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 56007,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 56007,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 56332,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 56332,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 56703,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 56703,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 57051,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 57051,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 57400,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 57400,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 57771,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 57771,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 58120,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 58120,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 58468,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 58468,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 58839,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 58839,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 59188,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 59188,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 59536,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 59536,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 59907,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 59907,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 60256,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 60256,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 60604,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 60604,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 60952,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 60952,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 61324,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 61324,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 61672,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 61672,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 62020,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 62020,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 62369,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 62369,
+          "direction": "up",
+          "accent": 0.58
+        }
+      ]
+    },
+    "Hard": {
+      "level": 9,
+      "notes": [
+        {
+          "time_ms": 186,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 186,
+          "direction": "up",
+          "accent": 0.235
+        },
+        {
+          "time_ms": 372,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 372,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 697,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 697,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 1045,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 1045,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 1242,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 1242,
+          "direction": "up",
+          "accent": 0.194
+        },
+        {
+          "time_ms": 1393,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 1393,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 1602,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 1602,
+          "direction": "up",
+          "accent": 0.296
+        },
+        {
+          "time_ms": 1765,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 1765,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 2113,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 2113,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 2461,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 2461,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 2624,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 2624,
+          "direction": "up",
+          "accent": 0.228
+        },
+        {
+          "time_ms": 2810,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 2810,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 3181,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 3181,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 3379,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 3379,
+          "direction": "up",
+          "accent": 0.231
+        },
+        {
+          "time_ms": 3529,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 3529,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 3878,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 3878,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 4087,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 4087,
+          "direction": "up",
+          "accent": 0.279
+        },
+        {
+          "time_ms": 4226,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 4226,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 4574,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 4574,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 4783,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 4783,
+          "direction": "up",
+          "accent": 0.246
+        },
+        {
+          "time_ms": 4946,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 4946,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 5155,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 5155,
+          "direction": "up",
+          "accent": 0.213
+        },
+        {
+          "time_ms": 5294,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 5294,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 5666,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 5666,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 5851,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 5851,
+          "direction": "up",
+          "accent": 0.267
+        },
+        {
+          "time_ms": 6037,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 6037,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 6200,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 6200,
+          "direction": "up",
+          "accent": 0.237
+        },
+        {
+          "time_ms": 6385,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 6385,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 6536,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 6536,
+          "direction": "up",
+          "accent": 0.292
+        },
+        {
+          "time_ms": 6734,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 6734,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 6920,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 6920,
+          "direction": "up",
+          "accent": 0.251
+        },
+        {
+          "time_ms": 7082,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 7082,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 7279,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 7279,
+          "direction": "up",
+          "accent": 0.354
+        },
+        {
+          "time_ms": 7430,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 7430,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 7779,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 7779,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 8150,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 8150,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 8499,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 8499,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 8696,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 8696,
+          "direction": "up",
+          "accent": 0.377
+        },
+        {
+          "time_ms": 8870,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 8870,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 9021,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 9021,
+          "direction": "up",
+          "accent": 0.234
+        },
+        {
+          "time_ms": 9218,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 9218,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 9567,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 9567,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 9915,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 9915,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 10112,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 10112,
+          "direction": "up",
+          "accent": 0.27
+        },
+        {
+          "time_ms": 10286,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 10286,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 10449,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 10449,
+          "direction": "up",
+          "accent": 0.356
+        },
+        {
+          "time_ms": 10635,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 10635,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 10983,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 10983,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 11331,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 11331,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 11529,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 11529,
+          "direction": "up",
+          "accent": 0.208
+        },
+        {
+          "time_ms": 11703,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 11703,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 12051,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 12051,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 12399,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 12399,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 12748,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 12748,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 12945,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 12945,
+          "direction": "up",
+          "accent": 0.247
+        },
+        {
+          "time_ms": 13096,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 13096,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 13468,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 13468,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 13816,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 13816,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 14164,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 14164,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 14373,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 14373,
+          "direction": "up",
+          "accent": 0.205
+        },
+        {
+          "time_ms": 14536,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 14536,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 14721,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 14721,
+          "direction": "up",
+          "accent": 0.262
+        },
+        {
+          "time_ms": 14884,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 14884,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 15058,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 15058,
+          "direction": "up",
+          "accent": 0.243
+        },
+        {
+          "time_ms": 15232,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 15232,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 15430,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 15430,
+          "direction": "up",
+          "accent": 0.36
+        },
+        {
+          "time_ms": 15581,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 15581,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 15952,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 15952,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 16103,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 16103,
+          "direction": "up",
+          "accent": 0.269
+        },
+        {
+          "time_ms": 16300,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 16300,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 16486,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 16486,
+          "direction": "up",
+          "accent": 0.213
+        },
+        {
+          "time_ms": 16649,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 16649,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 17020,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 17020,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 17206,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 17206,
+          "direction": "up",
+          "accent": 0.331
+        },
+        {
+          "time_ms": 17369,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 17369,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 17543,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 17543,
+          "direction": "up",
+          "accent": 0.287
+        },
+        {
+          "time_ms": 17717,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 17717,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 17903,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 17903,
+          "direction": "up",
+          "accent": 0.238
+        },
+        {
+          "time_ms": 18065,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 18065,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 18262,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 18262,
+          "direction": "up",
+          "accent": 0.24
+        },
+        {
+          "time_ms": 18413,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 18413,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 18622,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 18622,
+          "direction": "up",
+          "accent": 0.26
+        },
+        {
+          "time_ms": 18785,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 18785,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 18947,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 18947,
+          "direction": "up",
+          "accent": 0.283
+        },
+        {
+          "time_ms": 19133,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 19133,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 19482,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 19482,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 19853,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 19853,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 20039,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 20039,
+          "direction": "up",
+          "accent": 0.239
+        },
+        {
+          "time_ms": 20201,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 20201,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 20387,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 20387,
+          "direction": "up",
+          "accent": 0.232
+        },
+        {
+          "time_ms": 20573,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 20573,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 20735,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 20735,
+          "direction": "up",
+          "accent": 0.224
+        },
+        {
+          "time_ms": 20898,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 20898,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 21107,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 21107,
+          "direction": "up",
+          "accent": 0.304
+        },
+        {
+          "time_ms": 21269,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 21269,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 21467,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 21467,
+          "direction": "up",
+          "accent": 0.194
+        },
+        {
+          "time_ms": 21618,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 21618,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 21792,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 21792,
+          "direction": "up",
+          "accent": 0.292
+        },
+        {
+          "time_ms": 21966,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 21966,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 22314,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 22314,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 22663,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 22663,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 22872,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 22872,
+          "direction": "up",
+          "accent": 0.223
+        },
+        {
+          "time_ms": 23034,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 23034,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 23382,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 23382,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 23731,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 23731,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 23928,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 23928,
+          "direction": "up",
+          "accent": 0.201
+        },
+        {
+          "time_ms": 24079,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 24079,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 24288,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 24288,
+          "direction": "up",
+          "accent": 0.262
+        },
+        {
+          "time_ms": 24451,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 24451,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 24799,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 24799,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 25147,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 25147,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 25310,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 25310,
+          "direction": "up",
+          "accent": 0.231
+        },
+        {
+          "time_ms": 25496,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 25496,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 25867,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 25867,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 26064,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 26064,
+          "direction": "up",
+          "accent": 0.236
+        },
+        {
+          "time_ms": 26215,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 26215,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 26564,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 26564,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 26773,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 26773,
+          "direction": "up",
+          "accent": 0.283
+        },
+        {
+          "time_ms": 26912,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 26912,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 27121,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 27121,
+          "direction": "up",
+          "accent": 0.187
+        },
+        {
+          "time_ms": 27283,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 27283,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 27469,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 27469,
+          "direction": "up",
+          "accent": 0.242
+        },
+        {
+          "time_ms": 27632,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 27632,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 27841,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 27841,
+          "direction": "up",
+          "accent": 0.225
+        },
+        {
+          "time_ms": 27980,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 27980,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 28352,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 28352,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 28537,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 28537,
+          "direction": "up",
+          "accent": 0.272
+        },
+        {
+          "time_ms": 28723,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 28723,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 28886,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 28886,
+          "direction": "up",
+          "accent": 0.227
+        },
+        {
+          "time_ms": 29071,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 29071,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 29222,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 29222,
+          "direction": "up",
+          "accent": 0.287
+        },
+        {
+          "time_ms": 29420,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 29420,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 29605,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 29605,
+          "direction": "up",
+          "accent": 0.236
+        },
+        {
+          "time_ms": 29768,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 29768,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 29965,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 29965,
+          "direction": "up",
+          "accent": 0.349
+        },
+        {
+          "time_ms": 30116,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 30116,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 30465,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 30465,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 30813,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 30813,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 31184,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 31184,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 31370,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 31370,
+          "direction": "up",
+          "accent": 0.384
+        },
+        {
+          "time_ms": 31556,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 31556,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 31707,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 31707,
+          "direction": "up",
+          "accent": 0.227
+        },
+        {
+          "time_ms": 31904,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 31904,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 32253,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 32253,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 32450,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 32450,
+          "direction": "up",
+          "accent": 0.208
+        },
+        {
+          "time_ms": 32601,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 32601,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 32798,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 32798,
+          "direction": "up",
+          "accent": 0.291
+        },
+        {
+          "time_ms": 32972,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 32972,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 33135,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 33135,
+          "direction": "up",
+          "accent": 0.364
+        },
+        {
+          "time_ms": 33321,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 33321,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 33669,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 33669,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 34017,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 34017,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 34215,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 34215,
+          "direction": "up",
+          "accent": 0.191
+        },
+        {
+          "time_ms": 34389,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 34389,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 34737,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 34737,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 35085,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 35085,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 35434,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 35434,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 35631,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 35631,
+          "direction": "up",
+          "accent": 0.267
+        },
+        {
+          "time_ms": 35782,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 35782,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 36153,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 36153,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 36502,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 36502,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 36850,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 36850,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 37059,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 37059,
+          "direction": "up",
+          "accent": 0.2
+        },
+        {
+          "time_ms": 37198,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 37198,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 37407,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 37407,
+          "direction": "up",
+          "accent": 0.274
+        },
+        {
+          "time_ms": 37570,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 37570,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 37744,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 37744,
+          "direction": "up",
+          "accent": 0.227
+        },
+        {
+          "time_ms": 37918,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 37918,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 38116,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 38116,
+          "direction": "up",
+          "accent": 0.356
+        },
+        {
+          "time_ms": 38266,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 38266,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 38638,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 38638,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 38789,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 38789,
+          "direction": "up",
+          "accent": 0.273
+        },
+        {
+          "time_ms": 38986,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 38986,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 39172,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 39172,
+          "direction": "up",
+          "accent": 0.205
+        },
+        {
+          "time_ms": 39335,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 39335,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 39683,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 39683,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 39892,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 39892,
+          "direction": "up",
+          "accent": 0.337
+        },
+        {
+          "time_ms": 40054,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 40054,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 40229,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 40229,
+          "direction": "up",
+          "accent": 0.285
+        },
+        {
+          "time_ms": 40403,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 40403,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 40588,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 40588,
+          "direction": "up",
+          "accent": 0.228
+        },
+        {
+          "time_ms": 40751,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 40751,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 40948,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 40948,
+          "direction": "up",
+          "accent": 0.221
+        },
+        {
+          "time_ms": 41099,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 41099,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 41308,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 41308,
+          "direction": "up",
+          "accent": 0.316
+        },
+        {
+          "time_ms": 41471,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 41471,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 41633,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 41633,
+          "direction": "up",
+          "accent": 0.3
+        },
+        {
+          "time_ms": 41819,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 41819,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 42167,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 42167,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 42516,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 42516,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 42725,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 42725,
+          "direction": "up",
+          "accent": 0.236
+        },
+        {
+          "time_ms": 42887,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 42887,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 43073,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 43073,
+          "direction": "up",
+          "accent": 0.229
+        },
+        {
+          "time_ms": 43236,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 43236,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 43421,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 43421,
+          "direction": "up",
+          "accent": 0.237
+        },
+        {
+          "time_ms": 43584,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 43584,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 43793,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 43793,
+          "direction": "up",
+          "accent": 0.307
+        },
+        {
+          "time_ms": 43955,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 43955,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 44153,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 44153,
+          "direction": "up",
+          "accent": 0.183
+        },
+        {
+          "time_ms": 44304,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 44304,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 44478,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 44478,
+          "direction": "up",
+          "accent": 0.28
+        },
+        {
+          "time_ms": 44652,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 44652,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 45000,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 45000,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 45372,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 45372,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 45720,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 45720,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 46068,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 46068,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 46417,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 46417,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 46765,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 46765,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 47113,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 47113,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 47485,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 47485,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 47833,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 47833,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 47984,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 47984,
+          "direction": "up",
+          "accent": 0.217
+        },
+        {
+          "time_ms": 48181,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 48181,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 48553,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 48553,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 48739,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 48739,
+          "direction": "up",
+          "accent": 0.237
+        },
+        {
+          "time_ms": 48901,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 48901,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 49250,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 49250,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 49447,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 49447,
+          "direction": "up",
+          "accent": 0.307
+        },
+        {
+          "time_ms": 49598,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 49598,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 49969,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 49969,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 50143,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 50143,
+          "direction": "up",
+          "accent": 0.241
+        },
+        {
+          "time_ms": 50318,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 50318,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 50666,
+          "lane": 0,
+          "type": "tap",
+          "end_ms": 50666,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 51014,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 51014,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 51212,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 51212,
+          "direction": "up",
+          "accent": 0.275
+        },
+        {
+          "time_ms": 51386,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 51386,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 51572,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 51572,
+          "direction": "up",
+          "accent": 0.249
+        },
+        {
+          "time_ms": 51734,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 51734,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 51908,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 51908,
+          "direction": "up",
+          "accent": 0.276
+        },
+        {
+          "time_ms": 52082,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 52082,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 52291,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 52291,
+          "direction": "up",
+          "accent": 0.22
+        },
+        {
+          "time_ms": 52431,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 52431,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 52640,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 52640,
+          "direction": "up",
+          "accent": 0.403
+        },
+        {
+          "time_ms": 52802,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 52802,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 53150,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 53150,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 53499,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 53499,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 53870,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 53870,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 54056,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 54056,
+          "direction": "up",
+          "accent": 0.351
+        },
+        {
+          "time_ms": 54219,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 54219,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 54567,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 54567,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 54915,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 54915,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 55124,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 55124,
+          "direction": "up",
+          "accent": 0.204
+        },
+        {
+          "time_ms": 55287,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 55287,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 55484,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 55484,
+          "direction": "up",
+          "accent": 0.282
+        },
+        {
+          "time_ms": 55658,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 55658,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 55821,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 55821,
+          "direction": "up",
+          "accent": 0.348
+        },
+        {
+          "time_ms": 56007,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 56007,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 56332,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 56332,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 56703,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 56703,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 56900,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 56900,
+          "direction": "up",
+          "accent": 0.209
+        },
+        {
+          "time_ms": 57051,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 57051,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 57237,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 57237,
+          "direction": "up",
+          "accent": 0.206
+        },
+        {
+          "time_ms": 57400,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 57400,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 57771,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 57771,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 58120,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 58120,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 58317,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 58317,
+          "direction": "up",
+          "accent": 0.266
+        },
+        {
+          "time_ms": 58468,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 58468,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 58839,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 58839,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 59188,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 59188,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 59536,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 59536,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 59733,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 59733,
+          "direction": "up",
+          "accent": 0.191
+        },
+        {
+          "time_ms": 59907,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 59907,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 60082,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 60082,
+          "direction": "up",
+          "accent": 0.273
+        },
+        {
+          "time_ms": 60256,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 60256,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 60418,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 60418,
+          "direction": "up",
+          "accent": 0.235
+        },
+        {
+          "time_ms": 60604,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 60604,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 60801,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 60801,
+          "direction": "up",
+          "accent": 0.368
+        },
+        {
+          "time_ms": 60952,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 60952,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 61324,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 61324,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 61463,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 61463,
+          "direction": "up",
+          "accent": 0.25
+        },
+        {
+          "time_ms": 61672,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 61672,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 61846,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 61846,
+          "direction": "up",
+          "accent": 0.215
+        },
+        {
+          "time_ms": 62020,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 62020,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 62369,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 62369,
+          "direction": "up",
+          "accent": 0.58
+        }
+      ]
+    },
+    "Forge": {
+      "level": 12,
+      "notes": [
+        {
+          "time_ms": 186,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 186,
+          "direction": "up",
+          "accent": 0.235
+        },
+        {
+          "time_ms": 372,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 372,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 697,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 697,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 1045,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 1045,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 1242,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 1242,
+          "direction": "up",
+          "accent": 0.194
+        },
+        {
+          "time_ms": 1393,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 1393,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 1602,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 1602,
+          "direction": "up",
+          "accent": 0.296
+        },
+        {
+          "time_ms": 1765,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 1765,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 2113,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 2113,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 2461,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 2461,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 2624,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 2624,
+          "direction": "up",
+          "accent": 0.228
+        },
+        {
+          "time_ms": 2810,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 2810,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 2996,
+          "lane": 0,
+          "type": "tap",
+          "end_ms": 2996,
+          "direction": "up",
+          "accent": 0.319
+        },
+        {
+          "time_ms": 3181,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 3181,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 3379,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 3379,
+          "direction": "up",
+          "accent": 0.231
+        },
+        {
+          "time_ms": 3529,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 3529,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 3703,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 3703,
+          "direction": "up",
+          "accent": 0.319
+        },
+        {
+          "time_ms": 3878,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 3878,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 4087,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 4087,
+          "direction": "up",
+          "accent": 0.279
+        },
+        {
+          "time_ms": 4226,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 4226,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 4574,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 4574,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 4783,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 4783,
+          "direction": "up",
+          "accent": 0.246
+        },
+        {
+          "time_ms": 4946,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 4946,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 5155,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 5155,
+          "direction": "up",
+          "accent": 0.213
+        },
+        {
+          "time_ms": 5294,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 5294,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 5480,
+          "lane": 0,
+          "type": "tap",
+          "end_ms": 5480,
+          "direction": "up",
+          "accent": 0.319
+        },
+        {
+          "time_ms": 5666,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 5666,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 5851,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 5851,
+          "direction": "up",
+          "accent": 0.267
+        },
+        {
+          "time_ms": 6037,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 6037,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 6200,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 6200,
+          "direction": "up",
+          "accent": 0.237
+        },
+        {
+          "time_ms": 6385,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 6385,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 6536,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 6536,
+          "direction": "up",
+          "accent": 0.292
+        },
+        {
+          "time_ms": 6734,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 6734,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 6920,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 6920,
+          "direction": "up",
+          "accent": 0.251
+        },
+        {
+          "time_ms": 7082,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 7082,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 7279,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 7279,
+          "direction": "up",
+          "accent": 0.354
+        },
+        {
+          "time_ms": 7430,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 7430,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 7604,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 7604,
+          "direction": "up",
+          "accent": 0.319
+        },
+        {
+          "time_ms": 7779,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 7779,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 7965,
+          "lane": 0,
+          "type": "tap",
+          "end_ms": 7965,
+          "direction": "up",
+          "accent": 0.319
+        },
+        {
+          "time_ms": 8150,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 8150,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 8324,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 8324,
+          "direction": "up",
+          "accent": 0.319
+        },
+        {
+          "time_ms": 8499,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 8499,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 8696,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 8696,
+          "direction": "up",
+          "accent": 0.377
+        },
+        {
+          "time_ms": 8870,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 8870,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 9021,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 9021,
+          "direction": "up",
+          "accent": 0.234
+        },
+        {
+          "time_ms": 9218,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 9218,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 9392,
+          "lane": 0,
+          "type": "tap",
+          "end_ms": 9392,
+          "direction": "up",
+          "accent": 0.319
+        },
+        {
+          "time_ms": 9567,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 9567,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 9915,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 9915,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 10112,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 10112,
+          "direction": "up",
+          "accent": 0.27
+        },
+        {
+          "time_ms": 10286,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 10286,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 10449,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 10449,
+          "direction": "up",
+          "accent": 0.356
+        },
+        {
+          "time_ms": 10635,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 10635,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 10983,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 10983,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 11331,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 11331,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 11529,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 11529,
+          "direction": "up",
+          "accent": 0.208
+        },
+        {
+          "time_ms": 11703,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 11703,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 12051,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 12051,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 12399,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 12399,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 12573,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 12573,
+          "direction": "up",
+          "accent": 0.319
+        },
+        {
+          "time_ms": 12748,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 12748,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 12945,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 12945,
+          "direction": "up",
+          "accent": 0.247
+        },
+        {
+          "time_ms": 13096,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 13096,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 13282,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 13282,
+          "direction": "up",
+          "accent": 0.319
+        },
+        {
+          "time_ms": 13468,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 13468,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 13816,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 13816,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 14164,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 14164,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 14373,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 14373,
+          "direction": "up",
+          "accent": 0.205
+        },
+        {
+          "time_ms": 14536,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 14536,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 14721,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 14721,
+          "direction": "up",
+          "accent": 0.262
+        },
+        {
+          "time_ms": 14884,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 14884,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 15058,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 15058,
+          "direction": "up",
+          "accent": 0.243
+        },
+        {
+          "time_ms": 15232,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 15232,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 15430,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 15430,
+          "direction": "up",
+          "accent": 0.36
+        },
+        {
+          "time_ms": 15581,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 15581,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 15767,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 15767,
+          "direction": "up",
+          "accent": 0.319
+        },
+        {
+          "time_ms": 15952,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 15952,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 16103,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 16103,
+          "direction": "up",
+          "accent": 0.269
+        },
+        {
+          "time_ms": 16300,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 16300,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 16486,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 16486,
+          "direction": "up",
+          "accent": 0.213
+        },
+        {
+          "time_ms": 16649,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 16649,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 16835,
+          "lane": 0,
+          "type": "tap",
+          "end_ms": 16835,
+          "direction": "up",
+          "accent": 0.319
+        },
+        {
+          "time_ms": 17020,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 17020,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 17206,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 17206,
+          "direction": "up",
+          "accent": 0.331
+        },
+        {
+          "time_ms": 17369,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 17369,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 17543,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 17543,
+          "direction": "up",
+          "accent": 0.287
+        },
+        {
+          "time_ms": 17717,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 17717,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 17903,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 17903,
+          "direction": "up",
+          "accent": 0.238
+        },
+        {
+          "time_ms": 18065,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 18065,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 18262,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 18262,
+          "direction": "up",
+          "accent": 0.24
+        },
+        {
+          "time_ms": 18413,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 18413,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 18622,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 18622,
+          "direction": "up",
+          "accent": 0.26
+        },
+        {
+          "time_ms": 18785,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 18785,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 18947,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 18947,
+          "direction": "up",
+          "accent": 0.283
+        },
+        {
+          "time_ms": 19133,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 19133,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 19307,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 19307,
+          "direction": "up",
+          "accent": 0.319
+        },
+        {
+          "time_ms": 19482,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 19482,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 19668,
+          "lane": 0,
+          "type": "tap",
+          "end_ms": 19668,
+          "direction": "up",
+          "accent": 0.319
+        },
+        {
+          "time_ms": 19853,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 19853,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 20039,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 20039,
+          "direction": "up",
+          "accent": 0.239
+        },
+        {
+          "time_ms": 20201,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 20201,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 20387,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 20387,
+          "direction": "up",
+          "accent": 0.232
+        },
+        {
+          "time_ms": 20573,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 20573,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 20735,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 20735,
+          "direction": "up",
+          "accent": 0.224
+        },
+        {
+          "time_ms": 20898,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 20898,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 21107,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 21107,
+          "direction": "up",
+          "accent": 0.304
+        },
+        {
+          "time_ms": 21269,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 21269,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 21467,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 21467,
+          "direction": "up",
+          "accent": 0.194
+        },
+        {
+          "time_ms": 21618,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 21618,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 21792,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 21792,
+          "direction": "up",
+          "accent": 0.292
+        },
+        {
+          "time_ms": 21966,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 21966,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 22314,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 22314,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 22488,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 22488,
+          "direction": "up",
+          "accent": 0.319
+        },
+        {
+          "time_ms": 22663,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 22663,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 22872,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 22872,
+          "direction": "up",
+          "accent": 0.223
+        },
+        {
+          "time_ms": 23034,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 23034,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 23382,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 23382,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 23556,
+          "lane": 0,
+          "type": "tap",
+          "end_ms": 23556,
+          "direction": "up",
+          "accent": 0.319
+        },
+        {
+          "time_ms": 23731,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 23731,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 23928,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 23928,
+          "direction": "up",
+          "accent": 0.201
+        },
+        {
+          "time_ms": 24079,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 24079,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 24288,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 24288,
+          "direction": "up",
+          "accent": 0.262
+        },
+        {
+          "time_ms": 24451,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 24451,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 24799,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 24799,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 25147,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 25147,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 25310,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 25310,
+          "direction": "up",
+          "accent": 0.231
+        },
+        {
+          "time_ms": 25496,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 25496,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 25682,
+          "lane": 0,
+          "type": "tap",
+          "end_ms": 25682,
+          "direction": "up",
+          "accent": 0.319
+        },
+        {
+          "time_ms": 25867,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 25867,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 26064,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 26064,
+          "direction": "up",
+          "accent": 0.236
+        },
+        {
+          "time_ms": 26215,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 26215,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 26389,
+          "lane": 0,
+          "type": "tap",
+          "end_ms": 26389,
+          "direction": "up",
+          "accent": 0.319
+        },
+        {
+          "time_ms": 26564,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 26564,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 26773,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 26773,
+          "direction": "up",
+          "accent": 0.283
+        },
+        {
+          "time_ms": 26912,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 26912,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 27121,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 27121,
+          "direction": "up",
+          "accent": 0.187
+        },
+        {
+          "time_ms": 27283,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 27283,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 27469,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 27469,
+          "direction": "up",
+          "accent": 0.242
+        },
+        {
+          "time_ms": 27632,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 27632,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 27841,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 27841,
+          "direction": "up",
+          "accent": 0.225
+        },
+        {
+          "time_ms": 27980,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 27980,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 28166,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 28166,
+          "direction": "up",
+          "accent": 0.319
+        },
+        {
+          "time_ms": 28352,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 28352,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 28537,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 28537,
+          "direction": "up",
+          "accent": 0.272
+        },
+        {
+          "time_ms": 28723,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 28723,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 28886,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 28886,
+          "direction": "up",
+          "accent": 0.227
+        },
+        {
+          "time_ms": 29071,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 29071,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 29222,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 29222,
+          "direction": "up",
+          "accent": 0.287
+        },
+        {
+          "time_ms": 29420,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 29420,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 29605,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 29605,
+          "direction": "up",
+          "accent": 0.236
+        },
+        {
+          "time_ms": 29768,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 29768,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 29965,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 29965,
+          "direction": "up",
+          "accent": 0.349
+        },
+        {
+          "time_ms": 30116,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 30116,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 30290,
+          "lane": 0,
+          "type": "tap",
+          "end_ms": 30290,
+          "direction": "up",
+          "accent": 0.319
+        },
+        {
+          "time_ms": 30465,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 30465,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 30813,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 30813,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 30999,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 30999,
+          "direction": "up",
+          "accent": 0.319
+        },
+        {
+          "time_ms": 31184,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 31184,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 31370,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 31370,
+          "direction": "up",
+          "accent": 0.384
+        },
+        {
+          "time_ms": 31556,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 31556,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 31707,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 31707,
+          "direction": "up",
+          "accent": 0.227
+        },
+        {
+          "time_ms": 31904,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 31904,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 32078,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 32078,
+          "direction": "up",
+          "accent": 0.319
+        },
+        {
+          "time_ms": 32253,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 32253,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 32450,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 32450,
+          "direction": "up",
+          "accent": 0.208
+        },
+        {
+          "time_ms": 32601,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 32601,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 32798,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 32798,
+          "direction": "up",
+          "accent": 0.291
+        },
+        {
+          "time_ms": 32972,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 32972,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 33135,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 33135,
+          "direction": "up",
+          "accent": 0.364
+        },
+        {
+          "time_ms": 33321,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 33321,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 33669,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 33669,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 34017,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 34017,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 34215,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 34215,
+          "direction": "up",
+          "accent": 0.191
+        },
+        {
+          "time_ms": 34389,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 34389,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 34737,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 34737,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 35085,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 35085,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 35259,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 35259,
+          "direction": "up",
+          "accent": 0.319
+        },
+        {
+          "time_ms": 35434,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 35434,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 35631,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 35631,
+          "direction": "up",
+          "accent": 0.267
+        },
+        {
+          "time_ms": 35782,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 35782,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 35968,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 35968,
+          "direction": "up",
+          "accent": 0.319
+        },
+        {
+          "time_ms": 36153,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 36153,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 36327,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 36327,
+          "direction": "up",
+          "accent": 0.319
+        },
+        {
+          "time_ms": 36502,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 36502,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 36850,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 36850,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 37059,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 37059,
+          "direction": "up",
+          "accent": 0.2
+        },
+        {
+          "time_ms": 37198,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 37198,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 37407,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 37407,
+          "direction": "up",
+          "accent": 0.274
+        },
+        {
+          "time_ms": 37570,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 37570,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 37744,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 37744,
+          "direction": "up",
+          "accent": 0.227
+        },
+        {
+          "time_ms": 37918,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 37918,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 38116,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 38116,
+          "direction": "up",
+          "accent": 0.356
+        },
+        {
+          "time_ms": 38266,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 38266,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 38452,
+          "lane": 0,
+          "type": "tap",
+          "end_ms": 38452,
+          "direction": "up",
+          "accent": 0.319
+        },
+        {
+          "time_ms": 38638,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 38638,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 38789,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 38789,
+          "direction": "up",
+          "accent": 0.273
+        },
+        {
+          "time_ms": 38986,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 38986,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 39172,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 39172,
+          "direction": "up",
+          "accent": 0.205
+        },
+        {
+          "time_ms": 39335,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 39335,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 39683,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 39683,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 39892,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 39892,
+          "direction": "up",
+          "accent": 0.337
+        },
+        {
+          "time_ms": 40054,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 40054,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 40229,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 40229,
+          "direction": "up",
+          "accent": 0.285
+        },
+        {
+          "time_ms": 40403,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 40403,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 40588,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 40588,
+          "direction": "up",
+          "accent": 0.228
+        },
+        {
+          "time_ms": 40751,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 40751,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 40948,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 40948,
+          "direction": "up",
+          "accent": 0.221
+        },
+        {
+          "time_ms": 41099,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 41099,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 41308,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 41308,
+          "direction": "up",
+          "accent": 0.316
+        },
+        {
+          "time_ms": 41471,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 41471,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 41633,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 41633,
+          "direction": "up",
+          "accent": 0.3
+        },
+        {
+          "time_ms": 41819,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 41819,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 42167,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 42167,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 42341,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 42341,
+          "direction": "up",
+          "accent": 0.319
+        },
+        {
+          "time_ms": 42516,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 42516,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 42725,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 42725,
+          "direction": "up",
+          "accent": 0.236
+        },
+        {
+          "time_ms": 42887,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 42887,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 43073,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 43073,
+          "direction": "up",
+          "accent": 0.229
+        },
+        {
+          "time_ms": 43236,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 43236,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 43421,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 43421,
+          "direction": "up",
+          "accent": 0.237
+        },
+        {
+          "time_ms": 43584,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 43584,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 43793,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 43793,
+          "direction": "up",
+          "accent": 0.307
+        },
+        {
+          "time_ms": 43955,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 43955,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 44153,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 44153,
+          "direction": "up",
+          "accent": 0.183
+        },
+        {
+          "time_ms": 44304,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 44304,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 44478,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 44478,
+          "direction": "up",
+          "accent": 0.28
+        },
+        {
+          "time_ms": 44652,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 44652,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 45000,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 45000,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 45186,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 45186,
+          "direction": "up",
+          "accent": 0.319
+        },
+        {
+          "time_ms": 45372,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 45372,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 45720,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 45720,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 46068,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 46068,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 46242,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 46242,
+          "direction": "up",
+          "accent": 0.319
+        },
+        {
+          "time_ms": 46417,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 46417,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 46765,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 46765,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 47113,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 47113,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 47299,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 47299,
+          "direction": "up",
+          "accent": 0.319
+        },
+        {
+          "time_ms": 47485,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 47485,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 47833,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 47833,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 47984,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 47984,
+          "direction": "up",
+          "accent": 0.217
+        },
+        {
+          "time_ms": 48181,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 48181,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 48367,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 48367,
+          "direction": "up",
+          "accent": 0.319
+        },
+        {
+          "time_ms": 48553,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 48553,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 48739,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 48739,
+          "direction": "up",
+          "accent": 0.237
+        },
+        {
+          "time_ms": 48901,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 48901,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 49075,
+          "lane": 0,
+          "type": "tap",
+          "end_ms": 49075,
+          "direction": "up",
+          "accent": 0.319
+        },
+        {
+          "time_ms": 49250,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 49250,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 49447,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 49447,
+          "direction": "up",
+          "accent": 0.307
+        },
+        {
+          "time_ms": 49598,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 49598,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 49784,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 49784,
+          "direction": "up",
+          "accent": 0.319
+        },
+        {
+          "time_ms": 49969,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 49969,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 50143,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 50143,
+          "direction": "up",
+          "accent": 0.241
+        },
+        {
+          "time_ms": 50318,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 50318,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 50666,
+          "lane": 0,
+          "type": "tap",
+          "end_ms": 50666,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 51014,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 51014,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 51212,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 51212,
+          "direction": "up",
+          "accent": 0.275
+        },
+        {
+          "time_ms": 51386,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 51386,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 51572,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 51572,
+          "direction": "up",
+          "accent": 0.249
+        },
+        {
+          "time_ms": 51734,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 51734,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 51908,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 51908,
+          "direction": "up",
+          "accent": 0.276
+        },
+        {
+          "time_ms": 52082,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 52082,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 52291,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 52291,
+          "direction": "up",
+          "accent": 0.22
+        },
+        {
+          "time_ms": 52431,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 52431,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 52640,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 52640,
+          "direction": "up",
+          "accent": 0.403
+        },
+        {
+          "time_ms": 52802,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 52802,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 53150,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 53150,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 53324,
+          "lane": 0,
+          "type": "tap",
+          "end_ms": 53324,
+          "direction": "up",
+          "accent": 0.319
+        },
+        {
+          "time_ms": 53499,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 53499,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 53685,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 53685,
+          "direction": "up",
+          "accent": 0.319
+        },
+        {
+          "time_ms": 53870,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 53870,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 54056,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 54056,
+          "direction": "up",
+          "accent": 0.351
+        },
+        {
+          "time_ms": 54219,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 54219,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 54567,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 54567,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 54915,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 54915,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 55124,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 55124,
+          "direction": "up",
+          "accent": 0.204
+        },
+        {
+          "time_ms": 55287,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 55287,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 55484,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 55484,
+          "direction": "up",
+          "accent": 0.282
+        },
+        {
+          "time_ms": 55658,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 55658,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 55821,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 55821,
+          "direction": "up",
+          "accent": 0.348
+        },
+        {
+          "time_ms": 56007,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 56007,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 56332,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 56332,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 56518,
+          "lane": 0,
+          "type": "tap",
+          "end_ms": 56518,
+          "direction": "up",
+          "accent": 0.319
+        },
+        {
+          "time_ms": 56703,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 56703,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 56900,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 56900,
+          "direction": "up",
+          "accent": 0.209
+        },
+        {
+          "time_ms": 57051,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 57051,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 57237,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 57237,
+          "direction": "up",
+          "accent": 0.206
+        },
+        {
+          "time_ms": 57400,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 57400,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 57586,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 57586,
+          "direction": "up",
+          "accent": 0.319
+        },
+        {
+          "time_ms": 57771,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 57771,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 57945,
+          "lane": 0,
+          "type": "tap",
+          "end_ms": 57945,
+          "direction": "up",
+          "accent": 0.319
+        },
+        {
+          "time_ms": 58120,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 58120,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 58317,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 58317,
+          "direction": "up",
+          "accent": 0.266
+        },
+        {
+          "time_ms": 58468,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 58468,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 58654,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 58654,
+          "direction": "up",
+          "accent": 0.319
+        },
+        {
+          "time_ms": 58839,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 58839,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 59013,
+          "lane": 0,
+          "type": "tap",
+          "end_ms": 59013,
+          "direction": "up",
+          "accent": 0.319
+        },
+        {
+          "time_ms": 59188,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 59188,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 59536,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 59536,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 59733,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 59733,
+          "direction": "up",
+          "accent": 0.191
+        },
+        {
+          "time_ms": 59907,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 59907,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 60082,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 60082,
+          "direction": "up",
+          "accent": 0.273
+        },
+        {
+          "time_ms": 60256,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 60256,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 60418,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 60418,
+          "direction": "up",
+          "accent": 0.235
+        },
+        {
+          "time_ms": 60604,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 60604,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 60801,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 60801,
+          "direction": "up",
+          "accent": 0.368
+        },
+        {
+          "time_ms": 60952,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 60952,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 61138,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 61138,
+          "direction": "up",
+          "accent": 0.319
+        },
+        {
+          "time_ms": 61324,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 61324,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 61463,
+          "lane": 3,
+          "type": "tap",
+          "end_ms": 61463,
+          "direction": "up",
+          "accent": 0.25
+        },
+        {
+          "time_ms": 61672,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 61672,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 61846,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 61846,
+          "direction": "up",
+          "accent": 0.215
+        },
+        {
+          "time_ms": 62020,
+          "lane": 1,
+          "type": "tap",
+          "end_ms": 62020,
+          "direction": "up",
+          "accent": 0.58
+        },
+        {
+          "time_ms": 62194,
+          "lane": 0,
+          "type": "tap",
+          "end_ms": 62194,
+          "direction": "up",
+          "accent": 0.319
+        },
+        {
+          "time_ms": 62369,
+          "lane": 2,
+          "type": "tap",
+          "end_ms": 62369,
+          "direction": "up",
+          "accent": 0.58
+        }
+      ]
+    }
+  }
+}

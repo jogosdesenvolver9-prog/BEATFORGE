@@ -1,0 +1,70 @@
+{
+  "catalog_version": 1,
+  "tracks": [
+    {
+      "track_id": "bf_track_001",
+      "title": "Faixa 01",
+      "artist": "Não identificado nos metadados do arquivo",
+      "bpm": 107.67,
+      "duration_ms": 322534,
+      "preview_start_ms": 8000,
+      "audio_path": "res://Assets/Audio/track_001.mp3",
+      "chart_path": "res://Assets/Charts/track_001.bfchart",
+      "cover_art": "res://Assets/Covers/cover_001.svg",
+      "genre": "Não identificado",
+      "favorite": false
+    },
+    {
+      "track_id": "bf_track_002",
+      "title": "Faixa 02",
+      "artist": "Não identificado nos metadados do arquivo",
+      "bpm": 172.27,
+      "duration_ms": 62537,
+      "preview_start_ms": 6251,
+      "audio_path": "res://Assets/Audio/track_002.mp3",
+      "chart_path": "res://Assets/Charts/track_002.bfchart",
+      "cover_art": "res://Assets/Covers/cover_002.svg",
+      "genre": "Não identificado",
+      "favorite": false
+    },
+    {
+      "track_id": "bf_track_imported_001",
+      "title": "Música enviada 01",
+      "artist": "Não identificado nos metadados",
+      "bpm": 112.35,
+      "duration_ms": 45140,
+      "preview_start_ms": 5639,
+      "audio_path": "res://Assets/Audio/imported_001.mp3",
+      "chart_path": "res://Assets/Charts/imported_001.bfchart",
+      "cover_art": "res://Assets/Covers/cover_001.svg",
+      "genre": "Não identificado",
+      "favorite": false
+    },
+    {
+      "track_id": "bf_track_imported_002",
+      "title": "Música enviada 02",
+      "artist": "Não identificado nos metadados",
+      "bpm": 161.5,
+      "duration_ms": 26331,
+      "preview_start_ms": 3291,
+      "audio_path": "res://Assets/Audio/imported_002.mp3",
+      "chart_path": "res://Assets/Charts/imported_002.bfchart",
+      "cover_art": "res://Assets/Covers/cover_001.svg",
+      "genre": "Não identificado",
+      "favorite": false
+    },
+    {
+      "track_id": "bf_track_imported_003",
+      "title": "Música enviada 03",
+      "artist": "Não identificado nos metadados",
+      "bpm": 120.19,
+      "duration_ms": 32444,
+      "preview_start_ms": 4052,
+      "audio_path": "res://Assets/Audio/imported_003.mp3",
+      "chart_path": "res://Assets/Charts/imported_003.bfchart",
+      "cover_art": "res://Assets/Covers/cover_001.svg",
+      "genre": "Não identificado",
+      "favorite": false
+    }
+  ]
+}

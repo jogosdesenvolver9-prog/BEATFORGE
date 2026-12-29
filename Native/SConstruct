@@ -1,0 +1,33 @@
+#!/usr/bin/env python
+"""Build the BeatForge GDExtension using the official godot-cpp 4.4 SCons env."""
+import os
+from SCons.Script import ARGUMENTS, Environment, Glob, SConscript
+
+local_env = Environment(tools=["default"], PLATFORM="")
+customs = []
+env = SConscript(
+    "godot-cpp/SConstruct",
+    {"api_version": 4.4, "env": local_env, "customs": customs},
+)
+
+env.Append(CPPPATH=["include"])
+env.Append(CXXFLAGS=["-fvisibility=hidden", "-std=c++17"])
+if ARGUMENTS.get("target", "template_release") == "template_release":
+    env.Append(CXXFLAGS=["-O3"], CPPDEFINES=["NDEBUG"])
+else:
+    env.Append(CXXFLAGS=["-O0", "-g"])
+
+sources = Glob("src/*.cpp")
+if not sources:
+    raise RuntimeError("No C++ sources found under Native/src")
+
+# Match the filename convention used by godot-cpp-template. The .gdextension
+# descriptor points to bin/<platform>/<libname><suffix><shared-library-suffix>.
+suffix = env["suffix"].replace(".dev", "").replace(".universal", "")
+lib_filename = "{}{}{}{}".format(
+    env.subst("$SHLIBPREFIX"), "beatforge_dsp", suffix, env.subst("$SHLIBSUFFIX")
+)
+output_dir = os.path.join("bin", env["platform"])
+os.makedirs(output_dir, exist_ok=True)
+library = env.SharedLibrary(os.path.join(output_dir, lib_filename), source=sources)
+Default(library)
