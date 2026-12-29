@@ -836,7 +836,6 @@ public partial class GameRoot : Control
         string label = result.Tier.ToString().ToUpperInvariant();
         _feedbackColor = result.Tier switch
         {
-            JudgmentTier.Forged => Cyan,
             JudgmentTier.Perfect => Colors.White,
             JudgmentTier.Great => Violet,
             JudgmentTier.Good => Lime,
@@ -1190,7 +1189,7 @@ public partial class GameRoot : Control
                 else if (_screen == Screen.Gameplay) _inputRouter.TouchDown(touch.Index, p.X, p.Y);
                 else HandleUiTap(p);
             }
-            else if (_screen == Screen.Gameplay) _inputRouter.TouchUp(touch.Index, p.X, p.Y);
+            else if (_screen is Screen.Gameplay or Screen.Pause or Screen.Countdown) _inputRouter.TouchUp(touch.Index, p.X, p.Y);
         }
         else if (inputEvent is InputEventScreenDrag drag)
         {
