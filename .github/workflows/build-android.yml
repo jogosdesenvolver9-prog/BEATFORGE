@@ -99,6 +99,19 @@ jobs:
           "$GODOT_BIN" --version
           echo "GODOT_BIN=$GODOT_BIN" >> "$GITHUB_ENV"
 
+      - name: Install Android Gradle build template
+        shell: bash
+        run: |
+          set -euo pipefail
+          TEMPLATE="$HOME/.local/share/godot/export_templates/4.4.1.stable.mono/android_source.zip"
+          test -s "$TEMPLATE" || { echo "Missing Android Gradle source template: $TEMPLATE"; find "$HOME/.local/share/godot/export_templates" -maxdepth 3 -type f -print; exit 1; }
+          mkdir -p android/build
+          unzip -q "$TEMPLATE" -d android/build
+          printf '4.4.1.stable.mono\\n' > android/.build_version
+          chmod +x android/build/gradlew
+          test -f android/build/gradlew
+          test -s android/build/build.gradle
+
       - name: Verify source assets, manifest, catalog and charts
         run: |
           set -euo pipefail
