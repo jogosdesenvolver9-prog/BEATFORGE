@@ -59,16 +59,17 @@ public static class PcmOnsetFallback
         List<ChartNote> notes = new();
         if (maximumFlux <= 1e-8) return notes;
 
+        // Reuse one median scratch buffer; do not allocate a new array for every FFT frame.
+        double[] localWindow = new double[25];
         long lastTimeMs = -MinimumGapMs;
         for (int frame = 2; frame + 2 < frameCount; frame++)
         {
             int begin = Math.Max(1, frame - 12);
             int end = Math.Min(frameCount - 1, frame + 13);
-            int length = end - begin;
-            double[] local = new double[length];
-            Array.Copy(flux, begin, local, 0, length);
-            Array.Sort(local);
-            double median = local[length / 2];
+            int length = 0;
+            for (int k = begin; k < end; k++) localWindow[length++] = flux[k];
+            Array.Sort(localWindow, 0, length);
+            double median = localWindow[length / 2];
             double threshold = median * 1.6 + maximumFlux * 0.025;
             if (flux[frame] < threshold || flux[frame] < flux[frame - 1] || flux[frame] <= flux[frame + 1])
                 continue;
